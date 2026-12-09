@@ -111,7 +111,7 @@ def build(tipps, cands):
 
 def main():
     today = dt.datetime.now(ZoneInfo(TZ)).date().isoformat()
-       alle = api("fixtures", date=today, timezone=TZ)
+    alle = api("fixtures", date=today, timezone=TZ)
     print("Spiele laut API heute:", len(alle))
     fixtures = [f for f in alle
                 if f["league"]["id"] in LEAGUES and f["fixture"]["status"]["short"] == "NS"]
@@ -121,7 +121,7 @@ def main():
     for f in fixtures:
         if len(cands) >= MAX_CAND:
             break
-                c = candidate(f)
+        c = candidate(f)
         print(f["teams"]["home"]["name"], "-", f["teams"]["away"]["name"], "Quoten:", "ja" if c else "nein")
         if c:
             cands.append(c)
