@@ -6,7 +6,8 @@ from zoneinfo import ZoneInfo
 import requests
 from openai import OpenAI
 
-AF_KEY = os.environ["APIFOOTBALL_KEY"]
+AF_KEY = os.environ["APIFOOTBALL_KEY"].strip()
+os.environ["OPENAI_API_KEY"] = os.environ["OPENAI_API_KEY"].strip()
 MODEL = os.environ.get("OPENAI_MODEL", "gpt-4o")  # Modellname bei OpenAI prüfen
 TZ = "Europe/Berlin"
 BASE = "https://v3.football.api-sports.io"
