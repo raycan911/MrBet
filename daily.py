@@ -111,14 +111,18 @@ def build(tipps, cands):
 
 def main():
     today = dt.datetime.now(ZoneInfo(TZ)).date().isoformat()
-    fixtures = [f for f in api("fixtures", date=today, timezone=TZ)
+       alle = api("fixtures", date=today, timezone=TZ)
+    print("Spiele laut API heute:", len(alle))
+    fixtures = [f for f in alle
                 if f["league"]["id"] in LEAGUES and f["fixture"]["status"]["short"] == "NS"]
+    print("Davon in den eingestellten Ligen, noch nicht gestartet:", len(fixtures))
     fixtures.sort(key=lambda f: list(LEAGUES).index(f["league"]["id"]))
     cands = []
     for f in fixtures:
         if len(cands) >= MAX_CAND:
             break
-        c = candidate(f)
+                c = candidate(f)
+        print(f["teams"]["home"]["name"], "-", f["teams"]["away"]["name"], "Quoten:", "ja" if c else "nein")
         if c:
             cands.append(c)
     if len(cands) < 3:
