@@ -1,0 +1,25 @@
+name: Tagesschein
+on:
+  schedule:
+    - cron: "0 6 * * *"   # 06:00 UTC = 07:00 (Winter) / 08:00 (Sommer) deutscher Zeit
+  workflow_dispatch:       # Knopf zum manuellen Start
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests openai
+      - run: python daily.py
+        env:
+          APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      - run: |
+          git config user.name "tippbot"
+          git config user.email "bot@users.noreply.github.com"
+          git add tips.json archiv
+          git diff --cached --quiet || (git commit -m "Tipps $(date +%F)" && git push)
