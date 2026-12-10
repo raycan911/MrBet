@@ -136,6 +136,15 @@ footer,footer a{color:#999bb5}
 .match-card-teams span:last-child{text-align:right}
 .match-status{font-size:.76rem;color:#c4b5fd;margin-top:8px}
 .match-league-title{font-size:.9rem;font-weight:900;color:#ddd6fe;margin:16px 0 7px}
+.poll-card{background:linear-gradient(145deg,#201a39,#14182a);border:1px solid #514779;border-radius:20px;padding:17px;margin:12px 0}
+.poll-option{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#101426;color:#f4f3ff;border:1px solid #393653;border-radius:13px;padding:12px;margin:8px 0;font:inherit;cursor:pointer}
+.poll-option:disabled{cursor:default;opacity:1}
+.poll-option.selected{border-color:#a78bfa;background:#30234f}
+.poll-bar{height:8px;border-radius:99px;background:#302b45;overflow:hidden;margin-top:7px}
+.poll-bar span{display:block;height:100%;background:linear-gradient(90deg,#7047db,#b69aff);border-radius:99px}
+.poll-meta{font-size:.78rem;color:#a5a9c5;margin-top:12px}
+.poll-action{margin-top:12px;width:100%}
+
 @media(min-width:620px){.app{padding-left:22px;padding-right:22px}.top{margin-left:-22px;margin-right:-22px;padding-left:24px;padding-right:24px}.hub-hero{padding:25px}.hub-hero h1{font-size:2rem}}
 @media(max-width:390px){.hub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hub-stat{padding:9px}.hub-stat strong{font-size:1.08rem}}
 
@@ -167,9 +176,11 @@ footer,footer a{color:#999bb5}
   <button class="view-btn" data-view="matches">⚽ Spiele</button>
   <button class="view-btn" data-view="tips">✦ KI-Tipps</button>
   <button class="view-btn" data-view="bilanz">▥ Bilanz</button>
+  <button class="view-btn" data-view="community">◎ Community</button>
 </nav>
 <section id="homePanel"></section>
 <section id="matchPanel" hidden></section>
+<section id="communityPanel" hidden></section>
 <div class="chips" id="chips"></div>
 <div id="main"></div>
 <div id="mem"></div>
@@ -190,7 +201,7 @@ function h(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls
 function add(p){for(var i=1;i<arguments.length;i++)p.appendChild(arguments[i]);return p}
 var SUPABASE_URL="https://skmmfbedublrdhkkcmql.supabase.co";
 var SUPABASE_ANON_KEY="sb_publishable_a5DfX5Ou6s1Wt15ssrfJPA_qjZkS2IV"; /* öffentlicher Publishable Key; niemals service_role im Frontend */
-var sbc=null,SES=null,MEM=null,MBIL=null,memBusy=false;
+var sbc=null,SES=null,MEM=null,MBIL=null,POLL=null,memBusy=false,pollBusy=false;
 try{if(SUPABASE_URL&&SUPABASE_ANON_KEY&&window.supabase)sbc=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)}catch(e){sbc=null}
 var DATA=null,BIL=null,MATCHES=null,day=0,cur="alle",matchFilter="alle",stake=10,timer=null,currentView="home";
 $("cta").href=AFFILIATE;
@@ -350,6 +361,7 @@ function renderHub(){
   card.appendChild(h("strong","",v[0]));card.appendChild(h("div","focus-market",v[1]));card.onclick=function(){setView(v[2])};actions.appendChild(card);
  });
  home.appendChild(actions);
+ var communityCard=h("button","focus-card");communityCard.type="button";communityCard.style.textAlign="left";communityCard.style.color="inherit";communityCard.style.font="inherit";communityCard.style.cursor="pointer";communityCard.appendChild(h("strong","","◎ Community-Umfrage"));communityCard.appendChild(h("div","focus-market","Stimme ab und sieh, wie die Community entscheidet."));communityCard.onclick=function(){setView("community")};home.appendChild(communityCard);
  matches.appendChild(h("div","hub-section-title"));matches.lastChild.appendChild(h("h2","","Match Center · Fußball"));
  var snapshot=matchRows.length>0;
  var stamp=MATCHES&&MATCHES.stand?new Date(MATCHES.stand).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"}):"";
@@ -382,6 +394,49 @@ function renderHub(){
  }
  matches.appendChild(h("p","mini","Quelle: API-Football. Berücksichtigt werden die in MrBet hinterlegten Wettbewerbe: Bundesliga, 2. Bundesliga, Premier League, La Liga, Serie A, Ligue 1, Champions League und Europa League. Status und Anstoß können sich nach dem täglichen Datenstand ändern."));
 }
+function renderPoll(){
+ var box=$("communityPanel");box.textContent="";
+ box.appendChild(h("div","hub-section-title", ""));
+ box.lastChild.appendChild(h("h2","","Community · Deine Stimme zählt"));
+ if(!sbc){box.appendChild(h("div","hub-empty","Die Community-Funktion ist derzeit nicht erreichbar."));return}
+ if(!SES){
+  var intro=h("div","poll-card");intro.appendChild(h("h3","","Werde Teil der MrBet-Community"));intro.appendChild(h("p","mini","Melde dich kostenlos an, um an der aktuellen Umfrage teilzunehmen und die Ergebnisse zu sehen."));
+  var login=h("button","btn pri poll-action","Zum Login");login.type="button";login.onclick=function(){setView("tips")};intro.appendChild(login);box.appendChild(intro);return;
+ }
+ if(pollBusy){box.appendChild(h("div","hub-empty","Umfrage wird geladen …"));return}
+ if(!POLL||!POLL.poll){box.appendChild(h("div","hub-empty","Aktuell gibt es keine aktive Umfrage. Schau bald wieder vorbei."));return}
+ var p=POLL.poll,opts=Array.isArray(p.options)?p.options:[],counts=Array.isArray(POLL.counts)?POLL.counts:[],total=Number(POLL.total_votes)||0;
+ var card=h("div","poll-card");card.appendChild(h("div","hub-kicker","Aktuelle Community-Umfrage"));
+ card.appendChild(h("h3","",p.question||"Community-Frage"));
+ card.appendChild(h("p","mini",POLL.my_vote===null||POLL.my_vote===undefined?"Wähle deine Antwort. Du kannst einmal abstimmen.":"Danke für deine Stimme! Hier siehst du das aktuelle Ergebnis."));
+ opts.forEach(function(option,i){
+  var count=Number(counts[i])||0,pct=total?Math.round(count*100/total):0;
+  if(POLL.my_vote===null||POLL.my_vote===undefined){
+   var b=h("button","poll-option",String(option));b.type="button";b.disabled=pollBusy;b.onclick=function(){sendPollVote(i)};card.appendChild(b);
+  }else{
+   var row=h("div","poll-option"+(Number(POLL.my_vote)===i?" selected":""),String(option)+" · "+pct+" % ("+count+")");row.style.display="block";row.appendChild(add(h("div","poll-bar"),h("span")));row.lastChild.firstChild.style.width=pct+"%";card.appendChild(row);
+  }
+ });
+ if(POLL.my_vote!==null&&POLL.my_vote!==undefined)card.appendChild(h("p","poll-meta",""+total+" Stimmen insgesamt · Eine Stimme pro Konto."));
+ else card.appendChild(h("p","poll-meta","Deine Stimme ist endgültig. Ergebnisse werden nach deiner Abstimmung angezeigt."));
+ box.appendChild(card);
+}
+function loadPoll(){
+ if(!sbc||!SES){POLL=null;renderPoll();return}
+ pollBusy=true;renderPoll();
+ sbc.rpc("get_active_community_poll").then(function(r){
+  if(r.error){POLL=null;console.error("Community-Umfrage konnte nicht geladen werden:",r.error.message)}
+  else POLL=r.data;
+ }).catch(function(){POLL=null}).then(function(){pollBusy=false;renderPoll()});
+}
+function sendPollVote(optionIndex){
+ if(!sbc||!SES||!POLL||!POLL.poll)return;
+ pollBusy=true;renderPoll();
+ sbc.rpc("vote_community_poll",{p_poll_id:POLL.poll.id,p_option_index:optionIndex}).then(function(r){
+  if(r.error){alert(r.error.message.indexOf("already voted")>=0?"Du hast bereits abgestimmt.":"Deine Stimme konnte nicht gespeichert werden. Bitte versuche es erneut.");}
+  else POLL=r.data;
+ }).catch(function(){alert("Die Stimme konnte nicht gespeichert werden. Bitte versuche es später erneut.")}).then(function(){pollBusy=false;renderPoll()});
+}
 function setView(view){
  currentView=view;
  document.querySelectorAll(".view-btn").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-view")===view)});
@@ -391,7 +446,9 @@ function setView(view){
  $("main").hidden=view!=="tips";
  $("mem").hidden=view!=="tips";
  $("bil").hidden=view!=="bilanz";
- if(view==="matches"||view==="tips")window.scrollTo({top:0,behavior:"smooth"});
+ $("communityPanel").hidden=view!=="community";
+ if(view==="community")renderPoll();
+ if(view==="matches"||view==="tips"||view==="community")window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll(".view-btn").forEach(function(b){b.addEventListener("click",function(){setView(b.getAttribute("data-view"))})});
 
@@ -446,8 +503,9 @@ function loadMember(){
  ]).then(function(r){MEM=(r[0].data&&r[0].data[0])||null;MBIL=(r[1].data&&r[1].data[0]&&r[1].data[0].daten)||null}).catch(function(){MEM=null}).then(function(){memBusy=false;renderMember()})}
 if(sbc){
  sbc.auth.getSession().then(function(r){SES=r.data.session;loadMember()});
- sbc.auth.onAuthStateChange(function(ev,ses){var had=!!SES;SES=ses;if(!!ses!==had)loadMember()})
+ sbc.auth.onAuthStateChange(function(ev,ses){var had=!!SES;SES=ses;if(!!ses!==had){loadMember();loadPoll()}})
 }else renderMember();
+loadPoll();
 
 Promise.all([get("tips.json"),get("archiv/bilanz.json"),get("spiele.json")]).then(function(r){DATA=r[0];BIL=r[1];MATCHES=r[2];render()});
 render();
