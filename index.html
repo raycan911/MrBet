@@ -35,6 +35,15 @@ h3{margin:22px 0 4px;font-size:1.25rem}
 .atabs{display:flex;gap:6px;overflow-x:auto;margin-top:10px}
 .at{flex:none;border:2px solid var(--line);background:#ece6ff;color:var(--muted);font:inherit;font-size:.82rem;font-weight:800;padding:6px 10px;border-radius:12px;cursor:pointer}.at.on{background:var(--pu);color:#fff}
 .apanel{background:#ece6ff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:6px;font-size:.9rem;min-height:3.2em}
+.form-teams{display:grid;gap:10px}
+.form-team{background:#fff;border:1px solid #d8cff5;border-radius:12px;padding:9px 10px}
+.form-team-head{font-weight:900;font-size:.88rem;margin-bottom:7px}
+.form-seq{display:flex;gap:5px;margin-bottom:7px}
+.form-result{width:27px;height:27px;border-radius:7px;display:grid;place-items:center;font-size:.78rem;font-weight:900;border:1px solid transparent}
+.form-result.win{background:#d9f7e7;color:#087443;border-color:#72d6a5}
+.form-result.loss{background:#ffe0e0;color:#b42318;border-color:#f1a0a0}
+.form-result.draw{background:#eeeaf8;color:#62558c;border-color:#d2c8e8}
+.form-meta{font-size:.78rem;color:var(--muted);font-weight:800}
 .fazit{margin-top:8px;background:rgba(255,212,59,.14);border-radius:12px;padding:8px 12px;font-size:.9rem;font-weight:700}
 .tot{background:var(--card);border:3px solid var(--line);border-radius:28px;box-shadow:0 7px 0 var(--line);padding:18px;text-align:center;margin:22px 0}
 .big{font-size:3.2rem;font-weight:900;line-height:1;background:linear-gradient(90deg,#b794ff,var(--pk),var(--or));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -115,10 +124,37 @@ var DATA=null,BIL=null,day=0,cur="alle",stake=10,timer=null;
 $("cta").href=AFFILIATE;
 window.addEventListener("scroll",function(){$("dock").className="dock"+(window.scrollY>250?" show":"")});
 function spInfo(k){for(var i=0;i<SP.length;i++)if(SP[i][0]===k)return SP[i];return["","🎯",k]}
-function analyse(a){
+function formPanel(t){
+ var stats=t&&t.fakten&&t.fakten.stats;
+ if(!stats||!stats.form_heim||!stats.form_gast)return h("div","","Formdaten nicht verfügbar.");
+ var wrap=h("div","form-teams");
+ [[t.heim,stats.form_heim],[t.gast,stats.form_gast]].forEach(function(pair){
+  var name=pair[0],s=pair[1],card=h("div","form-team");
+  card.appendChild(h("div","form-team-head",name));
+  var seq=h("div","form-seq");
+  (s.serie||"").split("-").forEach(function(v){
+   var cls=v==="S"?"win":v==="N"?"loss":"draw";
+   var symbol=v==="S"?"S":v==="N"?"V":"U";
+   var item=h("span","form-result "+cls,symbol);
+   item.title=v==="S"?"Sieg":v==="N"?"Verloren":"Unentschieden";
+   seq.appendChild(item);
+  });
+  card.appendChild(seq);
+  var wins=(s.serie.match(/S/g)||[]).length,draws=(s.serie.match(/U/g)||[]).length,losses=(s.serie.match(/N/g)||[]).length;
+  card.appendChild(h("div","form-meta",wins+" S · "+draws+" U · "+losses+" V  |  Tore "+s.tore+":"+s.gegentore));
+  wrap.appendChild(card);
+ });
+ return wrap;
+}
+function analyse(a,t){
  var box=h("div",""),tabs=h("div","atabs"),panel=h("div","apanel");
  var T=[["📈 Form","form"],["⚔️ Duelle","direktvergleich"],["🩹 Personal","personal"],["⚠️ Risiko","risiko"]];
- function sel(i){Array.prototype.forEach.call(tabs.children,function(b,j){b.className="at"+(i==j?" on":"")});panel.textContent=a[T[i][1]]||"Keine Angabe."}
+ function sel(i){
+  Array.prototype.forEach.call(tabs.children,function(b,j){b.className="at"+(i==j?" on":"")});
+  panel.textContent="";
+  if(i===0)panel.appendChild(formPanel(t));
+  else panel.textContent=a[T[i][1]]||"Keine Angabe.";
+ }
  T.forEach(function(t,i){var b=h("button","at",t[0]);b.onclick=function(){sel(i)};tabs.appendChild(b)});
  sel(0);add(box,tabs,panel);
  if(a.fazit)box.appendChild(h("div","fazit","💡 "+a.fazit));
@@ -155,7 +191,7 @@ function leg(t,i){var s=spInfo(t.sport);
   add(h("div","vs"),h("div","team",t.heim),h("div","vsb","VS"),h("div","team",t.gast)),
   add(h("div","pr"),h("span","pk","👉 "+t.tipp),h("span","odd","⚡ x"+fx(t.quote))),
   h("p","why",t.kurz),
-  analyse(t.analyse||{}),fakten(t.fakten,t))}
+  analyse(t.analyse||{},t),fakten(t.fakten,t))}
 function countdown(el){
  var ts=DATA.kombi.map(function(t){return t.anstoss_iso?Date.parse(t.anstoss_iso):NaN}).filter(function(x){return x===x});
  if(!ts.length)return;var t0=Math.min.apply(null,ts);
