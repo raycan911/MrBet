@@ -123,7 +123,7 @@ SYSTEM = (
     "Spielstile, Trainerwechsel, Wetter, Motivation oder Verletzungen, die nicht in den Daten stehen. "
     "Fehlen Daten, sage das offen (z. B. 'keine Ausfälle gemeldet, die Datenlage kann unvollständig sein'). "
     "Wähle Spiele und Märkte nach der Datenlage. Die Quoten zeigen nur, welche Märkte angeboten werden; "
-    "nenne Quoten oder Wahrscheinlichkeiten nie als Begründung. Wähle genau 3 verschiedene Spiele (fixture_id), "
+    "nenne Quoten oder Wahrscheinlichkeiten nie als Begründung. Wähle genau {n} verschiedene Spiele (fixture_id), "
     "pro Spiel einen Markt aus: home, draw, away, btts, over25 (nur wenn eine Quote geliefert wurde). "
     "Nüchterner Ton, keine Gewinngarantien, keine Superlative. Antworte nur mit JSON: "
     '{"tipps":[{"fixture_id":0,"markt":"home","kurz":"1-2 Sätze","form":"","direktvergleich":"",'
@@ -146,11 +146,11 @@ def chat(system, payload):
     return json.loads(resp.choices[0].message.content)
 
 
-def ask_openai(cands, today, hinweis=""):
+def ask_openai(cands, today, hinweis="", n=3, extra=""):
     payload = {"datum": today, "spiele": cands}
     if hinweis:
         payload["hinweis_vom_faktencheck"] = "Behebe diese Probleme: " + hinweis
-    return chat(SYSTEM, payload)["tipps"]
+    return chat(SYSTEM.replace("{n}", str(n)) + extra, payload)["tipps"]
 
 
 def pruefen(tipps, cands):
@@ -161,10 +161,10 @@ def pruefen(tipps, cands):
     return r.get("ok") is True, r.get("probleme", [])
 
 
-def build(tipps, cands):
+def build(tipps, cands, n=3):
     by_id = {c["fixture_id"]: c for c in cands}
-    if len(tipps) != 3 or len({t["fixture_id"] for t in tipps}) != 3:
-        raise ValueError("Es müssen genau 3 verschiedene Spiele sein")
+    if len(tipps) != n or len({t["fixture_id"] for t in tipps}) != n:
+        raise ValueError(f"Es müssen genau {n} verschiedene Spiele sein")
     stand = dt.datetime.now(dt.timezone.utc).strftime("%d.%m.%Y %H:%M UTC")
     out = []
     for t in tipps:
@@ -199,34 +199,43 @@ def speichere(p, d):
         json.dump(d, fh, ensure_ascii=False, indent=1)
 
 
+def offen(d, today):
+    return d["datum"] < today and any(k.get("treffer") is None and "fixture_id" in k for k in d["kombi"])
+
+
+def loese(d):
+    """Trägt für einen Schein nach, ob die Tipps getroffen haben (verändert d)."""
+    ids = [k["fixture_id"] for k in d["kombi"] if k.get("treffer") is None and "fixture_id" in k]
+    if not ids:
+        return
+    res = {f["fixture"]["id"]: f for f in api("fixtures", ids="-".join(map(str, ids)))}
+    for k in d["kombi"]:
+        f = res.get(k.get("fixture_id"))
+        if not f or k.get("treffer") is not None:
+            continue
+        st = f["fixture"]["status"]["short"]
+        if st in ("FT", "AET", "PEN"):
+            ft = f["score"]["fulltime"]
+            k["treffer"] = pruefe(k["markt"], ft["home"], ft["away"])
+            k["ergebnis"] = f'{ft["home"]}:{ft["away"]}'
+        elif st in ("PST", "CANC", "ABD", "AWD", "WO"):
+            k["treffer"] = "void"
+
+
 def ergebnisse(today):
-    """Trägt für vergangene Scheine nach, ob die Tipps getroffen haben."""
     todo = []
     for p in sorted(glob.glob("archiv/20*.json")):
         d = lade(p)
-        if d["datum"] < today and any(k.get("treffer") is None and "fixture_id" in k for k in d["kombi"]):
+        if offen(d, today):
             todo.append((p, d))
     for p, d in todo[-10:]:
-        ids = [k["fixture_id"] for k in d["kombi"] if k.get("treffer") is None and "fixture_id" in k]
-        res = {f["fixture"]["id"]: f for f in api("fixtures", ids="-".join(map(str, ids)))}
-        for k in d["kombi"]:
-            f = res.get(k.get("fixture_id"))
-            if not f or k.get("treffer") is not None:
-                continue
-            st = f["fixture"]["status"]["short"]
-            if st in ("FT", "AET", "PEN"):
-                ft = f["score"]["fulltime"]
-                k["treffer"] = pruefe(k["markt"], ft["home"], ft["away"])
-                k["ergebnis"] = f'{ft["home"]}:{ft["away"]}'
-            elif st in ("PST", "CANC", "ABD", "AWD", "WO"):
-                k["treffer"] = "void"
+        loese(d)
         speichere(p, d)
 
 
-def bilanz(today):
+def rechne(scheine, today):
     verlauf, s_all, s_ok, e_all, e_ok = [], 0, 0, 0, 0
-    for p in sorted(glob.glob("archiv/20*.json"))[-30:]:
-        d = lade(p)
+    for d in scheine[-30:]:
         legs = [k.get("treffer") for k in d["kombi"] if "fixture_id" in k]
         if not legs or d["datum"] >= today:
             continue
@@ -244,8 +253,56 @@ def bilanz(today):
             s_all += 1
             s_ok += status == "gewonnen"
         verlauf.append({"datum": d["datum"], "status": status})
-    speichere("archiv/bilanz.json", {"stand": today, "scheine": s_all, "scheine_treffer": s_ok,
-                                     "tipps": e_all, "tipps_treffer": e_ok, "verlauf": verlauf[-14:]})
+    return {"stand": today, "scheine": s_all, "scheine_treffer": s_ok,
+            "tipps": e_all, "tipps_treffer": e_ok, "verlauf": verlauf[-14:]}
+
+
+def bilanz(today):
+    scheine = [lade(p) for p in sorted(glob.glob("archiv/20*.json"))]
+    speichere("archiv/bilanz.json", rechne(scheine, today))
+
+
+# --- Mitglieder-Tipp (liegt in Supabase, nicht im öffentlichen Repository) ---
+SB_URL = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+SB_KEY = os.environ.get("SUPABASE_SERVICE_KEY", "").strip()
+ZUSATZ_M = (" Zusatz für diese Anfrage: Das ist eine Außenseiter-Kombi. Wähle Märkte mit höherer Quote "
+            "(bevorzugt ab etwa 2,0), aber nur, wenn die Datenlage sie stützt; sonst den am besten durch "
+            "die Daten gestützten Markt. Nenne im Feld 'risiko' offen, warum dieser Tipp riskanter ist.")
+
+
+def sb(method, path, headers=None, **kw):
+    hd = {"apikey": SB_KEY, "Authorization": f"Bearer {SB_KEY}", "Content-Type": "application/json"}
+    hd.update(headers or {})
+    r = requests.request(method, f"{SB_URL}/rest/v1/{path}", headers=hd, timeout=30, **kw)
+    r.raise_for_status()
+    return r.json() if r.text else None
+
+
+def mitglieder_ergebnisse(today):
+    rows = sb("GET", "member_tips?order=datum.desc&limit=30&select=datum,kombi") or []
+    rows.reverse()
+    for row in rows:
+        if offen(row, today):
+            loese(row)
+            sb("PATCH", f"member_tips?datum=eq.{row['datum']}", json={"kombi": row["kombi"]})
+    sb("POST", "member_bilanz?on_conflict=id", json={"id": 1, "daten": rechne(rows, today)},
+       headers={"Prefer": "resolution=merge-duplicates,return=minimal"})
+
+
+def erstelle(cands, today, n, extra=""):
+    hinweis = ""
+    for _ in range(3):
+        try:
+            tipps = ask_openai(cands, today, hinweis, n, extra)
+            kombi = build(tipps, cands, n)
+            ok, probleme = pruefen(tipps, cands)
+            if ok:
+                return kombi
+            print("Faktencheck:", probleme)
+            hinweis = "; ".join(map(str, probleme))[:1500]
+        except (ValueError, KeyError, json.JSONDecodeError) as e:
+            print("Prüfung fehlgeschlagen:", e)
+    return None
 
 
 def main():
@@ -256,6 +313,8 @@ def main():
     try:
         ergebnisse(today)
         bilanz(today)
+        if SB_URL and SB_KEY:
+            mitglieder_ergebnisse(today)
     except Exception as e:  # Bilanz darf den Tagesschein nie verhindern
         print("Bilanz-Fehler:", e)
 
@@ -276,26 +335,29 @@ def main():
     if len(cands) < 3:
         print(f"Nur {len(cands)} Spiele mit Quoten heute – kein neuer Schein, tips.json bleibt unverändert.")
         return
-    kombi, hinweis = None, ""
-    for _ in range(3):
-        try:
-            tipps = ask_openai(cands, today, hinweis)
-            kombi = build(tipps, cands)
-            ok, probleme = pruefen(tipps, cands)
-            if ok:
-                break
-            print("Faktencheck:", probleme)
-            hinweis = "; ".join(map(str, probleme))[:1500]
-            kombi = None
-        except (ValueError, KeyError, json.JSONDecodeError) as e:
-            print("Prüfung fehlgeschlagen:", e)
-            kombi = None
+    kombi = erstelle(cands, today, 3)
     if not kombi:
         sys.exit("Analysen nach 3 Versuchen nicht faktengeprüft – tips.json bleibt unverändert.")
     data = {"datum": today, "kombi": kombi}
     speichere("tips.json", data)
     speichere(f"archiv/{today}.json", data)
     print("Fertig:", [k["heim"] + " - " + k["gast"] for k in kombi])
+    if SB_URL and SB_KEY:
+        try:
+            belegt = {k["fixture_id"] for k in kombi}
+            rest = [c for c in cands if c["fixture_id"] not in belegt]
+            if len(rest) < 2:
+                print("Zu wenige weitere Spiele für einen Mitglieder-Tipp.")
+                return
+            m = erstelle(rest, today, 2, ZUSATZ_M)
+            if m:
+                sb("POST", "member_tips?on_conflict=datum", json={"datum": today, "kombi": m},
+                   headers={"Prefer": "resolution=merge-duplicates,return=minimal"})
+                print("Mitglieder-Tipp gespeichert.")
+            else:
+                print("Kein Mitglieder-Tipp heute (Faktencheck nicht bestanden).")
+        except requests.RequestException as e:
+            print("Supabase-Fehler:", e)
 
 
 if __name__ == "__main__":
