@@ -1,6 +1,7 @@
 -- MrBet Community-Umfrage
 -- Einmal im Supabase-Dashboard unter SQL Editor ausführen.
 -- Abstimmen dürfen nur angemeldete Konten; pro Umfrage ist eine Stimme pro Konto möglich.
+-- Vor einer neuen Umfrage die bisherige mit UPDATE community_polls SET is_active = false WHERE is_active = true deaktivieren.
 -- Die Stimmen-Tabelle ist nicht direkt lesbar. Ergebnisse kommen ausschließlich über RPC.
 
 create table if not exists public.community_polls (
