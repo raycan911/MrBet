@@ -374,10 +374,36 @@ def main():
 
     alle = api("fixtures", date=today, timezone=TZ)
     print("Spiele laut API heute:", len(alle))
-    fixtures = [f for f in alle
-                if f["league"]["id"] in LEAGUES and f["fixture"]["status"]["short"] == "NS"]
-    print("Davon in den eingestellten Ligen, noch nicht gestartet:", len(fixtures))
-    fixtures.sort(key=lambda f: list(LEAGUES).index(f["league"]["id"]))
+    liga_spiele = [f for f in alle if f["league"]["id"] in LEAGUES]
+    liga_spiele.sort(key=lambda f: (f["fixture"]["timestamp"], list(LEAGUES).index(f["league"]["id"])))
+    snapshot = []
+    for f in liga_spiele:
+        fixture = f["fixture"]
+        status = fixture.get("status", {})
+        goals = f.get("goals", {})
+        snapshot.append({
+            "fixture_id": fixture["id"],
+            "datum": fixture["date"],
+            "anstoss": dt.datetime.fromisoformat(fixture["date"]).strftime("%H:%M"),
+            "liga": LEAGUES[f["league"]["id"]],
+            "land": f["league"].get("country", ""),
+            "heim": f["teams"]["home"]["name"],
+            "gast": f["teams"]["away"]["name"],
+            "status": status.get("short", "TBD"),
+            "status_text": status.get("long", "Noch nicht terminiert"),
+            "minute": status.get("elapsed"),
+            "tore_heim": goals.get("home"),
+            "tore_gast": goals.get("away"),
+        })
+    speichere("spiele.json", {
+        "datum": today,
+        "stand": dt.datetime.now(ZoneInfo(TZ)).isoformat(timespec="minutes"),
+        "quelle": "API-Football",
+        "spiele": snapshot,
+    })
+    fixtures = [f for f in liga_spiele if f["fixture"]["status"]["short"] == "NS"]
+    print("Spiele in den eingestellten Ligen:", len(liga_spiele))
+    print("Davon noch nicht gestartet:", len(fixtures))
     cands = []
     for f in fixtures:
         if len(cands) >= MAX_CAND:
