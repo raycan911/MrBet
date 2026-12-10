@@ -77,6 +77,7 @@ footer{margin:24px 0;font-size:.8rem;color:var(--muted);text-align:center}footer
 .cta small{display:block;font-weight:700;font-size:.7rem;opacity:.75}
 
 /* MrBet Sport Hub – premium dark visual layer */
+[hidden]{display:none!important}
 :root{--bg:#090b16;--card:#14182a;--ink:#f4f3ff;--muted:#a5a9c5;--line:#39316f;--pu:#8b5cf6;--pu2:#5b35c9;--or:#ffb547;--y:#f5d35e;--pk:#fb7185;--gr:#34d399;color-scheme:dark}
 body{background:radial-gradient(ellipse at 50% -12%,#28204f 0%,#0b0d1b 48%,#090b16 100%);color:var(--ink)}
 .app{max-width:760px;padding-bottom:138px}
@@ -357,7 +358,7 @@ function setView(view){
  document.querySelectorAll(".view-btn").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-view")===view)});
  $("homePanel").hidden=view!=="home";
  $("matchPanel").hidden=view!=="matches";
- $("chips").hidden=view!=="tips"&&view!=="matches";
+ $("chips").hidden=view!=="tips";
  $("main").hidden=view!=="tips";
  $("mem").hidden=view!=="tips";
  $("bil").hidden=view!=="bilanz";
