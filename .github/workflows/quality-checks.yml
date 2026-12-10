@@ -19,5 +19,7 @@ jobs:
         run: python -m compileall -q daily.py
       - name: Validate tip data JSON
         run: python -m json.tool tips.json >/dev/null
+      - name: Validate fixture snapshot when present
+        run: if [ -f spiele.json ]; then python -m json.tool spiele.json >/dev/null; fi
       - name: Check whitespace errors
         run: git diff --check
