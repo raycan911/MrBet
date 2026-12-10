@@ -6,7 +6,8 @@ MrBet ist eine deutschsprachige Sportanalyse- und Tipster-Affiliate-Plattform. D
 ## Aktueller Bestand
 - `index.html`: statisches Frontend (HTML/CSS/Vanilla JS), aktuell mit Sportfiltern für Fußball, Basketball, Eishockey und Tennis.
 - `daily.py`: tägliche Datenbeschaffung und Tippgenerierung. Der aktuelle Implementierungsstand verarbeitet ausschließlich Fußball.
-- `tips.json`: vom Generator erzeugte Tagesdaten.
+- `tips.json`: vom Generator erzeugte KI-Tipps des Tages.
+- `spiele.json`: tägliche Momentaufnahme der Fußballspiele in den hinterlegten Wettbewerben; keine Live-Daten.
 - `archiv/`: historische Scheine und Bilanz.
 - `.github/workflows/daily.yml`: geplanter GitHub-Actions-Lauf und Commit der Tagesdaten.
 - Hosting: GitHub Pages.

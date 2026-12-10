@@ -126,6 +126,16 @@ footer,footer a{color:#999bb5}
 .focus-teams span:nth-child(2){color:#9b8bc7;font-size:.75rem}
 .focus-market{font-size:.82rem;color:#d9d3f0;margin-top:8px}
 .hub-empty{padding:18px;border:1px dashed #514779;border-radius:16px;color:#b7b2cf;font-size:.88rem}
+.match-filters{display:flex;gap:7px;overflow-x:auto;padding:8px 0 12px}
+.match-filter{flex:none;border:1px solid #393653;border-radius:99px;background:#14182a;color:#c3bddc;padding:8px 12px;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}
+.match-filter.active{background:#7047db;color:#fff;border-color:#9b7beb}
+.match-card{background:#14182a;border:1px solid #393653;border-radius:16px;padding:13px}
+.match-card+.match-card{margin-top:8px}
+.match-card-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.75rem;color:#a5a9c5;margin-bottom:8px}
+.match-card-teams{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;font-weight:850}
+.match-card-teams span:last-child{text-align:right}
+.match-status{font-size:.76rem;color:#c4b5fd;margin-top:8px}
+.match-league-title{font-size:.9rem;font-weight:900;color:#ddd6fe;margin:16px 0 7px}
 @media(min-width:620px){.app{padding-left:22px;padding-right:22px}.top{margin-left:-22px;margin-right:-22px;padding-left:24px;padding-right:24px}.hub-hero{padding:25px}.hub-hero h1{font-size:2rem}}
 @media(max-width:390px){.hub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hub-stat{padding:9px}.hub-stat strong{font-size:1.08rem}}
 
@@ -182,7 +192,7 @@ var SUPABASE_URL="https://skmmfbedublrdhkkcmql.supabase.co";
 var SUPABASE_ANON_KEY="sb_publishable_a5DfX5Ou6s1Wt15ssrfJPA_qjZkS2IV"; /* öffentlicher Publishable Key; niemals service_role im Frontend */
 var sbc=null,SES=null,MEM=null,MBIL=null,memBusy=false;
 try{if(SUPABASE_URL&&SUPABASE_ANON_KEY&&window.supabase)sbc=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)}catch(e){sbc=null}
-var DATA=null,BIL=null,day=0,cur="alle",stake=10,timer=null,currentView="home";
+var DATA=null,BIL=null,MATCHES=null,day=0,cur="alle",matchFilter="alle",stake=10,timer=null,currentView="home";
 $("cta").href=AFFILIATE;
 window.addEventListener("scroll",function(){$("dock").className="dock"+(window.scrollY>250?" show":"")});
 function spInfo(k){for(var i=0;i<SP.length;i++)if(SP[i][0]===k)return SP[i];return["","🎯",k]}
@@ -309,8 +319,9 @@ function renderHub(){
  hero.appendChild(h("div","hub-kicker","MrBet · Dein täglicher Sportüberblick"));
  hero.appendChild(h("h1","", "Sport verstehen. Spiele entdecken."));
  hero.appendChild(h("p","", "KI-gestützte Analysen, ausgewählte Spiele und eine transparente Bilanz – alles an einem Ort."));
+ var matchRows=MATCHES&&Array.isArray(MATCHES.spiele)?MATCHES.spiele:[];
  var grid=h("div","hub-grid");
- [[String(tips.length),"KI-Tipps heute"],[String(tips.length),"Spiele im Fokus"],[completed?hit+"/"+completed:"–","Scheine getroffen"]].forEach(function(v){
+ [[String(tips.length),"KI-Tipps heute"],[String(matchRows.length||tips.length),"Spiele im Fokus"],[completed?hit+"/"+completed:"–","Scheine getroffen"]].forEach(function(v){
   var box=h("div","hub-stat");box.appendChild(h("strong","",v[0]));box.appendChild(h("span","",v[1]));grid.appendChild(box);
  });
  hero.appendChild(grid);home.appendChild(hero);
@@ -328,7 +339,9 @@ function renderHub(){
   });
   home.appendChild(list);
  }
- var note=h("p","mini","Hinweis: Der aktuelle Datenbestand enthält die ausgewählten Fußballspiele des Tagesscheins, noch nicht den vollständigen Spielplan aller Ligen.");
+ var note=h("p","mini",matchRows.length
+  ?"Match Center: "+matchRows.length+" Spiele aus den hinterlegten Wettbewerben. Datenquelle: API-Football."
+  :"Der vollständige Spielplan wird mit der nächsten täglichen Datenaktualisierung ergänzt.");
  home.appendChild(note);
  var next=h("div","hub-section-title");next.appendChild(h("h2","","Deine MrBet-Bereiche"));home.appendChild(next);
  var actions=h("div","focus-list");
@@ -337,21 +350,37 @@ function renderHub(){
   card.appendChild(h("strong","",v[0]));card.appendChild(h("div","focus-market",v[1]));card.onclick=function(){setView(v[2])};actions.appendChild(card);
  });
  home.appendChild(actions);
- matches.appendChild(h("div","hub-section-title"));matches.lastChild.appendChild(h("h2","","Spiele im Fokus"));
- matches.appendChild(h("p","mini","Ausgewählte Begegnungen aus dem heutigen KI-Tagesschein. Der vollständige Spielplan wird in einer späteren Ausbaustufe ergänzt."));
- if(!tips.length)matches.appendChild(h("div","hub-empty","Noch keine Spieldaten verfügbar."));
+ matches.appendChild(h("div","hub-section-title"));matches.lastChild.appendChild(h("h2","","Match Center · Fußball"));
+ var snapshot=matchRows.length>0;
+ var stamp=MATCHES&&MATCHES.stand?new Date(MATCHES.stand).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"}):"";
+ matches.appendChild(h("p","mini",snapshot
+  ?"Spielplan der hinterlegten Wettbewerbe. Datenstand: "+stamp+". Dies ist eine tägliche Momentaufnahme, keine Live-Anzeige."
+  :"Der vollständige Spielplan wird nach der nächsten täglichen Datenaktualisierung angezeigt. Bis dahin siehst du die Spiele aus dem aktuellen KI-Tagesschein."));
+ var rows=snapshot?matchRows:tips.map(function(t){return {liga:t.liga,anstoss:t.anstoss,heim:t.heim,gast:t.gast,status:"NS",status_text:"Ausgewähltes Spiel",fixture_id:t.fixture_id}});
+ var filters=[["alle","Alle"],["NS","Anstehend"],["LIVE","Laufend"],["FT","Beendet"],["sonstige","Weitere"]];
+ var fb=h("div","match-filters");
+ function statusGroup(s){if(s==="NS"||s==="TBD")return "NS";if(["1H","HT","2H","ET","BT","P","LIVE"].indexOf(s)>=0)return "LIVE";if(["FT","AET","PEN"].indexOf(s)>=0)return "FT";return "sonstige"}
+ filters.forEach(function(item){
+  var count=item[0]==="alle"?rows.length:rows.filter(function(x){return statusGroup(x.status)===item[0]}).length;
+  var b=h("button","match-filter"+(matchFilter===item[0]?" active":""),item[1]+" · "+count);
+  b.type="button";b.onclick=function(){matchFilter=item[0];renderHub()};fb.appendChild(b);
+ });
+ matches.appendChild(fb);
+ var shown=rows.filter(function(x){return matchFilter==="alle"||statusGroup(x.status)===matchFilter});
+ if(!shown.length)matches.appendChild(h("div","hub-empty","Für diesen Status sind im aktuellen Datenstand keine Spiele vorhanden."));
  else{
   var ml=h("div","focus-list");
-  tips.forEach(function(t){
-   var card=h("div","focus-card");
-   card.appendChild(h("div","focus-meta",(t.liga||"Fußball")+" · "+(t.anstoss||"Anstoß offen")+" Uhr"));
-   card.appendChild(add(h("div","focus-teams"),h("span","",t.heim),h("span","","VS"),h("span","",t.gast)));
-   card.appendChild(h("div","focus-market",(t.tipp||"KI-Auswahl")+" · Quote "+fx(Number(t.quote||0))));
-   if(t.kurz)card.appendChild(h("p","mini",t.kurz));
+  shown.forEach(function(x){
+   var card=h("div","match-card");
+   card.appendChild(h("div","match-card-meta",(x.liga||"Fußball")+" · "+(x.anstoss||"Anstoß offen")+" Uhr"));
+   card.appendChild(add(h("div","match-card-teams"),h("span","",x.heim),h("span","","VS"),h("span","",x.gast)));
+   var status=({"NS":"Anstehend","TBD":"Termin offen","1H":"1. Halbzeit","HT":"Halbzeit","2H":"2. Halbzeit","ET":"Verlängerung","BT":"Pause","P":"Elfmeterschießen","LIVE":"Live","FT":"Beendet","AET":"Nach Verlängerung beendet","PEN":"Nach Elfmeterschießen beendet","PST":"Verlegt","CANC":"Abgesagt","ABD":"Abgebrochen","AWD":"Wertung","WO":"Walkover","SUSP":"Unterbrochen","INT":"Unterbrochen"}[x.status]||x.status_text||"Status unbekannt");
+   card.appendChild(h("div","match-status",status));
    ml.appendChild(card);
   });
   matches.appendChild(ml);
  }
+ matches.appendChild(h("p","mini","Quelle: API-Football. Berücksichtigt werden die in MrBet hinterlegten Wettbewerbe: Bundesliga, 2. Bundesliga, Premier League, La Liga, Serie A, Ligue 1, Champions League und Europa League. Status und Anstoß können sich nach dem täglichen Datenstand ändern."));
 }
 function setView(view){
  currentView=view;
@@ -420,7 +449,7 @@ if(sbc){
  sbc.auth.onAuthStateChange(function(ev,ses){var had=!!SES;SES=ses;if(!!ses!==had)loadMember()})
 }else renderMember();
 
-Promise.all([get("tips.json"),get("archiv/bilanz.json")]).then(function(r){DATA=r[0];BIL=r[1];render()});
+Promise.all([get("tips.json"),get("archiv/bilanz.json"),get("spiele.json")]).then(function(r){DATA=r[0];BIL=r[1];MATCHES=r[2];render()});
 render();
 </script>
 </body>
