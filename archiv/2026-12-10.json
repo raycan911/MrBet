@@ -1,0 +1,68 @@
+{
+ "datum": "2026-12-10",
+ "kombi": [
+  {
+   "sport": "fussball",
+   "fixture_id": 1636221,
+   "markt": "home",
+   "liga": "Europa League",
+   "anstoss": "18:45",
+   "anstoss_iso": "2026-12-10T18:45:00+01:00",
+   "heim": "AZ Alkmaar",
+   "gast": "Sturm Graz",
+   "tipp": "Sieg AZ Alkmaar",
+   "quote": 1.4,
+   "kurz": "AZ Alkmaar ist in starker Form und empfängt Sturm Graz.",
+   "treffer": null,
+   "analyse": {
+    "form": "AZ Alkmaar hat aus den letzten 5 Spielen 4 Siege und 1 Unentschieden.",
+    "direktvergleich": "Bisher keine direkten Begegnungen zwischen den Teams.",
+    "personal": "Mehrere Verletzte auf beiden Seiten, jedoch keine Meldungen über Schlüsselspieler-Ausfälle.",
+    "risiko": "Die Quote auf Heimteam ist niedrig, was ein geringes Risiko darstellt.",
+    "fazit": "Angesichts der Formstärke von AZ Alkmaar ist ein Heimsieg naheliegend."
+   }
+  },
+  {
+   "sport": "fussball",
+   "fixture_id": 1636323,
+   "markt": "home",
+   "liga": "Europa League",
+   "anstoss": "18:45",
+   "anstoss_iso": "2026-12-10T18:45:00+01:00",
+   "heim": "Rennes",
+   "gast": "Dinamo Zagreb",
+   "tipp": "Sieg Rennes",
+   "quote": 1.75,
+   "kurz": "Rennes hat das Heimspiel gegen Dinamo Zagreb.",
+   "treffer": null,
+   "analyse": {
+    "form": "Rennes hat zuletzt eine durchwachsene Bilanz mit 2 Siegen und 3 Niederlagen.",
+    "direktvergleich": "Keine historischen Duelle der beiden Teams.",
+    "personal": "Rennes hat einige Verletzungen, jedoch ohne erhebliche Beeinträchtigung der Startelf.",
+    "risiko": "Dinamo Zagreb ist auswärts nicht zu unterschätzen, trotz guter Rennes-Quote bleibt ein Risiko.",
+    "fazit": "Rennes gilt als leichter Favorit, insbesondere im Heimspiel."
+   }
+  },
+  {
+   "sport": "fussball",
+   "fixture_id": 1636209,
+   "markt": "over25",
+   "liga": "Europa League",
+   "anstoss": "21:00",
+   "anstoss_iso": "2026-12-10T21:00:00+01:00",
+   "heim": "AC Milan",
+   "gast": "Sunderland",
+   "tipp": "Über 2,5 Tore",
+   "quote": 1.91,
+   "kurz": "Tore in der Partie zwischen AC Milan und Sunderland wahrscheinlich.",
+   "treffer": null,
+   "analyse": {
+    "form": "AC Milan ist torhungrig mit 13 erzielten Toren in den letzten 5 Spielen.",
+    "direktvergleich": "Bisher keine direkten Spiele registriert.",
+    "personal": "AC Milan hat mehrere verletzte Spieler, darunter Schlüsselspieler im Angriff.",
+    "risiko": "Potentielles Risiko durch Sunderlands defensiven Ansatz, aber Milans Offensivkraft entscheidend.",
+    "fazit": "Angesichts von Milans starker Offensive könnten mehr als 2,5 Tore fallen."
+   }
+  }
+ ]
+}
