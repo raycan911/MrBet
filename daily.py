@@ -191,12 +191,27 @@ def analysis_from_stats(c, market):
     market_labels = {"home": f"Sieg {c['heim']}", "draw": "Unentschieden",
                      "away": f"Sieg {c['gast']}", "btts": "Beide Teams treffen",
                      "over25": "Über 2,5 Tore"}
-    risk = ("Die Auswahl ist quotenbedingt risikoreicher. Die Quote ist keine Garantie; "
-            "Formdaten beschreiben nur die vergangenen Spiele.")
+    # Kurze, eigenständige Begründung statt einer Wiederholung der vollständigen Formstatistik.
+    if market == "home":
+        kurz = (f"{c['heim']}: {sh['serie'].count('S')} Siege aus {sh['n']} Spielen; "
+                f"{c['gast']} kassierte {sa['gegentore']} Gegentore in {sa['n']} Spielen.")
+    elif market == "away":
+        kurz = (f"{c['gast']}: {sa['serie'].count('S')} Siege aus {sa['n']} Spielen; "
+                f"{c['heim']} kassierte {sh['gegentore']} Gegentore in {sh['n']} Spielen.")
+    elif market == "btts":
+        kurz = (f"Beide Teams trafen in {sh['btts']} von {sh['n']} Spielen bei {c['heim']} "
+                f"und {sa['btts']} von {sa['n']} Spielen bei {c['gast']}.")
+    elif market == "over25":
+        kurz = (f"Über 2,5 Tore gab es in {sh['over25']} von {sh['n']} Spielen bei {c['heim']} "
+                f"und {sa['over25']} von {sa['n']} Spielen bei {c['gast']}.")
+    else:
+        kurz = (f"{c['heim']}: {sh['serie'].count('S')} Siege und {sh['serie'].count('U')} Remis; "
+                f"{c['gast']}: {sa['serie'].count('S')} Siege und {sa['serie'].count('U')} Remis "
+                f"in den jeweils letzten {min(sh['n'], sa['n'])} ausgewerteten Spielen.")
+    risk = ("Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.")
     conclusion = (f"Ausgewählter Markt: {market_labels[market]}. "
-                  "Die genannten Zahlen beziehen sich ausschließlich auf die letzten ausgewerteten Spiele "
-                  "und sind keine Prognosegarantie.")
-    return {"form": form, "direktvergleich": direct, "personal": personal,
+                  "Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie.")
+    return {"kurz": kurz, "form": form, "direktvergleich": direct, "personal": personal,
             "risiko": risk, "fazit": conclusion}
 
 
@@ -219,7 +234,7 @@ def build(tipps, cands, n=3):
                     "liga": c["liga"], "anstoss": c["anstoss"], "anstoss_iso": c["anstoss_iso"],
                     "heim": c["heim"], "gast": c["gast"], "tipp": label,
                     "quote": c["quoten"][t["markt"]],  # Quote immer aus den API-Daten, nie von der KI
-                    "kurz": analyse["form"], "treffer": None, "fakten": fakten,
+                    "kurz": analyse["kurz"], "treffer": None, "fakten": fakten,
                     "analyse": {k: analyse[k] for k in ("form", "direktvergleich", "personal", "risiko", "fazit")}})
     return out
 
