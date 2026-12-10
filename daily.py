@@ -119,11 +119,13 @@ SYSTEM = (
     "Du bist Analyst einer deutschen Tippseite. Nutze AUSSCHLIESSLICH die gelieferten Daten: Form der letzten 5 "
     "Spiele, Direktvergleich, gemeldete Ausfälle und die daraus berechneten Kennzahlen unter 'stats' "
     "('serie' ist neueste zuerst; S=Sieg, U=Unentschieden, N=Niederlage). Jede Aussage muss durch diese Daten "
-    "gedeckt sein und konkrete Zahlen oder Ergebnisse daraus nennen. Erfinde nichts: keine Tabellenplätze, "
-    "Spielstile, Trainerwechsel, Wetter, Motivation oder Verletzungen, die nicht in den Daten stehen. "
-    "Fehlen Daten, sage das offen (z. B. 'keine Ausfälle gemeldet, die Datenlage kann unvollständig sein'). "
-    "Wähle Spiele und Märkte nach der Datenlage. Die Quoten zeigen nur, welche Märkte angeboten werden; "
-    "nenne Quoten oder Wahrscheinlichkeiten nie als Begründung. Wähle genau {n} verschiedene Spiele (fixture_id), "
+    "gedeckt sein. Verwende ausschließlich konkrete, direkt ablesbare Zahlen oder Ergebnisse aus den gelieferten "
+    "Daten. Vermeide pauschale oder wertende Formulierungen wie 'oft', 'regelmäßig', 'stark', 'zuletzt häufig', "
+    "'in der Regel' oder 'hohe Wahrscheinlichkeit', sofern die Daten diese Aussage nicht exakt belegen. "
+    "Wenn ein Feld nicht sicher belegbar ist, lasse es kurz und neutral oder leer. Erfinde nichts: keine "
+    "Tabellenplätze, Spielstile, Trainerwechsel, Wetter, Motivation oder Verletzungen, die nicht in den Daten stehen. "
+    "Fehlen Daten, sage das offen. Wähle Spiele und Märkte nach der Datenlage. Die Quoten zeigen nur, welche Märkte "
+    "angeboten werden; nenne Quoten oder Wahrscheinlichkeiten nie als Begründung. Wähle genau {n} verschiedene Spiele (fixture_id), "
     "pro Spiel einen Markt aus: home, draw, away, btts, over25 (nur wenn eine Quote geliefert wurde). "
     "Nüchterner Ton, keine Gewinngarantien, keine Superlative. Antworte nur mit JSON: "
     '{"tipps":[{"fixture_id":0,"markt":"home","kurz":"1-2 Sätze","form":"","direktvergleich":"",'
@@ -131,9 +133,11 @@ SYSTEM = (
 )
 
 CHECK = (
-    "Du bist Faktenprüfer. Prüfe, ob jede Aussage der Analysen durch die gelieferten Daten gedeckt ist "
-    "(Zahlen, Ergebnisse, Ausfälle). Probleme sind: erfundene Details, falsche Zahlen, Verletzungen oder Fakten "
-    "ohne Beleg in den Daten, Quoten oder Wahrscheinlichkeiten als Argument. Antworte nur mit JSON: "
+    "Du bist ein strenger, aber sachlicher Faktenprüfer. Prüfe jede konkrete Tatsachenbehauptung der Analyse "
+    "gegen die gelieferten Spieldaten. Beanstande erfundene Details, falsche Zahlen/Ergebnisse, nicht belegte "
+    "Verletzungen sowie Quoten oder Wahrscheinlichkeiten als Begründung. Beanstande keine vorsichtige, neutrale "
+    "Formulierung und verlange keine zusätzlichen Aussagen. Eine Aussage wie 'in den letzten 5 Spielen 3 Siege' "
+    "ist nur zulässig, wenn sie exakt aus den Daten folgt. Leere Felder sind erlaubt. Antworte nur mit JSON: "
     '{"ok":true,"probleme":["..."]}  (ok=false, sobald es mindestens ein Problem gibt)'
 )
 
@@ -332,35 +336,46 @@ def main():
         print(f["teams"]["home"]["name"], "-", f["teams"]["away"]["name"], "Quoten:", "ja" if c else "nein")
         if c:
             cands.append(c)
-    if len(cands) < 3:
-        print(f"Nur {len(cands)} Spiele mit Quoten heute – kein neuer Schein, tips.json bleibt unverändert.")
+    # Mitglieder-Tipp zuerst und unabhängig vom öffentlichen Schein versuchen.
+    # Ein fehlgeschlagener öffentlicher Faktencheck darf den Mitglieder-Tipp nicht blockieren.
+    public_kombi = None
+    if len(cands) >= 3:
+        public_kombi = erstelle(cands, today, 3)
+        if public_kombi:
+            data = {"datum": today, "kombi": public_kombi}
+            speichere("tips.json", data)
+            speichere(f"archiv/{today}.json", data)
+            print("Öffentlicher Tipp gespeichert:",
+                  [k["heim"] + " - " + k["gast"] for k in public_kombi])
+        else:
+            print("Öffentlicher Tipp heute nicht veröffentlicht (Faktencheck nicht bestanden).")
+    else:
+        print(f"Nur {len(cands)} Spiele mit Quoten heute – öffentlicher 3er-Schein nicht möglich.")
+
+    if not (SB_URL and SB_KEY):
+        print("Mitglieder-Tipp übersprungen: Supabase-Zugangsdaten fehlen.")
         return
-    kombi = erstelle(cands, today, 3)
-    if not kombi:
-        sys.exit("Analysen nach 3 Versuchen nicht faktengeprüft – tips.json bleibt unverändert.")
-    data = {"datum": today, "kombi": kombi}
-    speichere("tips.json", data)
-    speichere(f"archiv/{today}.json", data)
-    print("Fertig:", [k["heim"] + " - " + k["gast"] for k in kombi])
-    if SB_URL and SB_KEY:
-        try:
-            belegt = {k["fixture_id"] for k in kombi}
-            rest = [c for c in cands if c["fixture_id"] not in belegt]
-            # Möglichst andere Spiele als im öffentlichen Schein verwenden.
-            # Wenn dafür weniger als zwei Kandidaten übrig sind, darf der
-            # Mitglieder-Tipp auf den vollständigen geprüften Kandidatenpool zurückgreifen.
-            pool_mitglieder = rest if len(rest) >= 2 else cands
-            if pool_mitglieder is cands:
-                print("Hinweis: Mitglieder-Tipp nutzt mangels weiterer Spiele auch Kandidaten des öffentlichen Scheins.")
-            m = erstelle(pool_mitglieder, today, 2, ZUSATZ_M)
-            if m:
-                sb("POST", "member_tips?on_conflict=datum", json={"datum": today, "kombi": m},
-                   headers={"Prefer": "resolution=merge-duplicates,return=minimal"})
-                print("Mitglieder-Tipp gespeichert.")
-            else:
-                print("Kein Mitglieder-Tipp heute (Faktencheck nicht bestanden).")
-        except requests.RequestException as e:
-            print("Supabase-Fehler:", e)
+    if len(cands) < 2:
+        print("Mitglieder-Tipp heute nicht möglich: weniger als zwei Spiele mit Quoten.")
+        return
+
+    try:
+        belegt = {k["fixture_id"] for k in public_kombi} if public_kombi else set()
+        rest = [c for c in cands if c["fixture_id"] not in belegt]
+        # Möglichst andere Spiele als im öffentlichen Schein verwenden.
+        # Wenn dafür weniger als zwei Kandidaten übrig sind, den geprüften Gesamtpool nutzen.
+        pool_mitglieder = rest if len(rest) >= 2 else cands
+        if pool_mitglieder is cands:
+            print("Hinweis: Mitglieder-Tipp nutzt den vollständigen geprüften Kandidatenpool.")
+        m = erstelle(pool_mitglieder, today, 2, ZUSATZ_M)
+        if m:
+            sb("POST", "member_tips?on_conflict=datum", json={"datum": today, "kombi": m},
+               headers={"Prefer": "resolution=merge-duplicates,return=minimal"})
+            print("Mitglieder-Tipp gespeichert.")
+        else:
+            print("Kein Mitglieder-Tipp heute (Faktencheck nicht bestanden).")
+    except requests.RequestException as e:
+        print("Supabase-Fehler beim Mitglieder-Tipp:", e)
 
 
 if __name__ == "__main__":
