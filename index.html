@@ -502,7 +502,7 @@ function loadMember(){
   sbc.from("member_bilanz").select("daten").eq("id",1)
  ]).then(function(r){MEM=(r[0].data&&r[0].data[0])||null;MBIL=(r[1].data&&r[1].data[0]&&r[1].data[0].daten)||null}).catch(function(){MEM=null}).then(function(){memBusy=false;renderMember()})}
 if(sbc){
- sbc.auth.getSession().then(function(r){SES=r.data.session;loadMember()});
+ sbc.auth.getSession().then(function(r){SES=r.data.session;loadMember();loadPoll()});
  sbc.auth.onAuthStateChange(function(ev,ses){var had=!!SES;SES=ses;if(!!ses!==had){loadMember();loadPoll()}})
 }else renderMember();
 loadPoll();
