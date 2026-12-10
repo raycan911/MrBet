@@ -3,65 +3,229 @@
  "kombi": [
   {
    "sport": "fussball",
-   "fixture_id": 1636221,
-   "markt": "home",
+   "fixture_id": 1636214,
+   "markt": "btts",
    "liga": "Europa League",
    "anstoss": "18:45",
    "anstoss_iso": "2026-12-10T18:45:00+01:00",
-   "heim": "AZ Alkmaar",
-   "gast": "Sturm Graz",
-   "tipp": "Sieg AZ Alkmaar",
+   "heim": "Anderlecht",
+   "gast": "1899 Hoffenheim",
+   "tipp": "Beide Teams treffen",
    "quote": 1.4,
-   "kurz": "AZ Alkmaar ist in starker Form und empfängt Sturm Graz.",
+   "kurz": "Anderlecht: 4 Siege, 1 Unentschieden und 0 Niederlagen in den letzten 5 ausgewerteten Spielen; 8 Tore erzielt, 2 Gegentore. 1899 Hoffenheim: 2 Siege, 1 Unentschieden und 2 Niederlagen in den letzten 5 ausgewerteten Spielen; 6 Tore erzielt, 8 Gegentore.",
    "treffer": null,
+   "fakten": {
+    "form_heim": [
+     "2026-11-29: Antwerp 0:1 Anderlecht",
+     "2026-11-26: OFI 1:3 Anderlecht",
+     "2026-11-22: Anderlecht 1:0 OH Leuven",
+     "2026-11-08: Club Brugge KV 1:1 Anderlecht",
+     "2026-11-05: Anderlecht 2:0 Red Bull Salzburg"
+    ],
+    "form_gast": [
+     "2026-12-05: SC Freiburg 1:1 1899 Hoffenheim",
+     "2026-11-29: 1899 Hoffenheim 0:4 FC Augsburg",
+     "2026-11-26: 1899 Hoffenheim 3:1 Sturm Graz",
+     "2026-11-21: Eintracht Frankfurt 1:0 1899 Hoffenheim",
+     "2026-11-08: 1899 Hoffenheim 2:1 FC Schalke 04"
+    ],
+    "direktvergleich": [
+     "2025-01-30: Anderlecht 3:4 1899 Hoffenheim"
+    ],
+    "verletzungen_gemeldet": [
+     "T. Bentayeb (Anderlecht): Inactive",
+     "I. Camara (Anderlecht): Foot Injury",
+     "L. Hey (Anderlecht): Broken Leg",
+     "I. Koutsoupias (Anderlecht): Off the Roster",
+     "Bernardo (1899 Hoffenheim): Muscle Injury",
+     "N. De Cat (1899 Hoffenheim): Knee Injury",
+     "L. Engelns (1899 Hoffenheim): Off the Roster",
+     "V. Gendrey (1899 Hoffenheim): Ankle Injury",
+     "K. Gjasula (1899 Hoffenheim): Off the Roster",
+     "A. Hajdari (1899 Hoffenheim): Foot Injury"
+    ],
+    "stats": {
+     "form_heim": {
+      "n": 5,
+      "serie": "S-S-S-U-S",
+      "tore": 8,
+      "gegentore": 2,
+      "btts": 2,
+      "over25": 1
+     },
+     "form_gast": {
+      "n": 5,
+      "serie": "U-N-S-N-S",
+      "tore": 6,
+      "gegentore": 8,
+      "btts": 3,
+      "over25": 3
+     },
+     "direktvergleich": {
+      "n": 1,
+      "heim_siege": 0,
+      "remis": 0,
+      "gast_siege": 1,
+      "btts": 1,
+      "over25": 1
+     }
+    },
+    "stand": "10.12.2026 12:16 UTC"
+   },
    "analyse": {
-    "form": "AZ Alkmaar hat aus den letzten 5 Spielen 4 Siege und 1 Unentschieden.",
-    "direktvergleich": "Bisher keine direkten Begegnungen zwischen den Teams.",
-    "personal": "Mehrere Verletzte auf beiden Seiten, jedoch keine Meldungen über Schlüsselspieler-Ausfälle.",
-    "risiko": "Die Quote auf Heimteam ist niedrig, was ein geringes Risiko darstellt.",
-    "fazit": "Angesichts der Formstärke von AZ Alkmaar ist ein Heimsieg naheliegend."
+    "form": "Anderlecht: 4 Siege, 1 Unentschieden und 0 Niederlagen in den letzten 5 ausgewerteten Spielen; 8 Tore erzielt, 2 Gegentore. 1899 Hoffenheim: 2 Siege, 1 Unentschieden und 2 Niederlagen in den letzten 5 ausgewerteten Spielen; 6 Tore erzielt, 8 Gegentore.",
+    "direktvergleich": "In 1 ausgewerteten direkten Duellen: 0 Siege des heutigen Heimteams, 0 Unentschieden und 1 Siege des heutigen Auswärtsteams; beide Teams trafen 1 Mal, über 2,5 Tore gab es 1 Mal.",
+    "personal": "Die API meldet folgende Ausfälle: T. Bentayeb (Anderlecht): Inactive; I. Camara (Anderlecht): Foot Injury; L. Hey (Anderlecht): Broken Leg; I. Koutsoupias (Anderlecht): Off the Roster",
+    "risiko": "Die Auswahl ist quotenbedingt risikoreicher. Die Quote ist keine Garantie; Formdaten beschreiben nur die vergangenen Spiele.",
+    "fazit": "Ausgewählter Markt: Beide Teams treffen. Die genannten Zahlen beziehen sich ausschließlich auf die letzten ausgewerteten Spiele und sind keine Prognosegarantie."
    }
   },
   {
    "sport": "fussball",
-   "fixture_id": 1636323,
+   "fixture_id": 1636313,
+   "markt": "away",
+   "liga": "Europa League",
+   "anstoss": "18:45",
+   "anstoss_iso": "2026-12-10T18:45:00+01:00",
+   "heim": "Omonia Nicosia",
+   "gast": "Celtic",
+   "tipp": "Sieg Celtic",
+   "quote": 2.15,
+   "kurz": "Omonia Nicosia: 2 Siege, 2 Unentschieden und 1 Niederlagen in den letzten 5 ausgewerteten Spielen; 10 Tore erzielt, 6 Gegentore. Celtic: 4 Siege, 0 Unentschieden und 1 Niederlagen in den letzten 5 ausgewerteten Spielen; 15 Tore erzielt, 7 Gegentore.",
+   "treffer": null,
+   "fakten": {
+    "form_heim": [
+     "2026-12-07: Omonia 29is Maiou 1:6 Omonia Nicosia",
+     "2026-12-03: Omonia Nicosia 0:0 Pafos",
+     "2026-11-30: Nea Salamis 0:2 Omonia Nicosia",
+     "2026-11-26: Juventus 4:1 Omonia Nicosia",
+     "2026-11-21: Omonia Nicosia 1:1 Apoel Nicosia"
+    ],
+    "form_gast": [
+     "2026-12-05: Celtic 5:1 ST Johnstone",
+     "2026-12-02: Dundee 1:3 Celtic",
+     "2026-11-29: Heart Of Midlothian 3:1 Celtic",
+     "2026-11-26: Torreense 1:2 Celtic",
+     "2026-11-21: Celtic 4:1 ST Mirren"
+    ],
+    "direktvergleich": [],
+    "verletzungen_gemeldet": [
+     "B. Akintola (Omonia Nicosia): Inactive",
+     "L. Brouwers (Omonia Nicosia): Inactive",
+     "A. Christou (Omonia Nicosia): Inactive",
+     "C. Eiting (Omonia Nicosia): Knee Injury",
+     "F. Kitsos (Omonia Nicosia): Inactive",
+     "M. Odubajo (Omonia Nicosia): Inactive",
+     "L. Satka (Omonia Nicosia): Inactive",
+     "M. Mayambela (Omonia Nicosia): Inactive",
+     "F. Tanase (Omonia Nicosia): Inactive",
+     "M. Baur (Celtic): Ankle Injury"
+    ],
+    "stats": {
+     "form_heim": {
+      "n": 5,
+      "serie": "S-U-S-N-U",
+      "tore": 10,
+      "gegentore": 6,
+      "btts": 3,
+      "over25": 2
+     },
+     "form_gast": {
+      "n": 5,
+      "serie": "S-S-N-S-S",
+      "tore": 15,
+      "gegentore": 7,
+      "btts": 5,
+      "over25": 5
+     },
+     "direktvergleich": {
+      "n": 0,
+      "heim_siege": 0,
+      "remis": 0,
+      "gast_siege": 0,
+      "btts": 0,
+      "over25": 0
+     }
+    },
+    "stand": "10.12.2026 12:16 UTC"
+   },
+   "analyse": {
+    "form": "Omonia Nicosia: 2 Siege, 2 Unentschieden und 1 Niederlagen in den letzten 5 ausgewerteten Spielen; 10 Tore erzielt, 6 Gegentore. Celtic: 4 Siege, 0 Unentschieden und 1 Niederlagen in den letzten 5 ausgewerteten Spielen; 15 Tore erzielt, 7 Gegentore.",
+    "direktvergleich": "Keine verwertbaren Direktvergleichsdaten vorhanden.",
+    "personal": "Die API meldet folgende Ausfälle: B. Akintola (Omonia Nicosia): Inactive; L. Brouwers (Omonia Nicosia): Inactive; A. Christou (Omonia Nicosia): Inactive; C. Eiting (Omonia Nicosia): Knee Injury",
+    "risiko": "Die Auswahl ist quotenbedingt risikoreicher. Die Quote ist keine Garantie; Formdaten beschreiben nur die vergangenen Spiele.",
+    "fazit": "Ausgewählter Markt: Sieg Celtic. Die genannten Zahlen beziehen sich ausschließlich auf die letzten ausgewerteten Spiele und sind keine Prognosegarantie."
+   }
+  },
+  {
+   "sport": "fussball",
+   "fixture_id": 1636297,
    "markt": "home",
    "liga": "Europa League",
    "anstoss": "18:45",
    "anstoss_iso": "2026-12-10T18:45:00+01:00",
-   "heim": "Rennes",
-   "gast": "Dinamo Zagreb",
-   "tipp": "Sieg Rennes",
-   "quote": 1.75,
-   "kurz": "Rennes hat das Heimspiel gegen Dinamo Zagreb.",
+   "heim": "Marseille",
+   "gast": "Celta Vigo",
+   "tipp": "Sieg Marseille",
+   "quote": 2.3,
+   "kurz": "Marseille: 4 Siege, 0 Unentschieden und 1 Niederlagen in den letzten 5 ausgewerteten Spielen; 8 Tore erzielt, 4 Gegentore. Celta Vigo: 0 Siege, 0 Unentschieden und 5 Niederlagen in den letzten 5 ausgewerteten Spielen; 4 Tore erzielt, 11 Gegentore.",
    "treffer": null,
+   "fakten": {
+    "form_heim": [
+     "2026-12-06: Marseille 1:0 Nice",
+     "2026-11-29: Auxerre 0:2 Marseille",
+     "2026-11-26: Marseille 1:0 Levski Sofia",
+     "2026-11-22: Marseille 2:3 Le Mans",
+     "2026-11-08: Lens 1:2 Marseille"
+    ],
+    "form_gast": [
+     "2026-12-05: Barcelona 4:1 Celta Vigo",
+     "2026-12-02: Arosa 1:0 Celta Vigo",
+     "2026-11-29: Celta Vigo 1:2 Villarreal",
+     "2026-11-26: Celta Vigo 1:2 Bournemouth",
+     "2026-11-21: Real Madrid 2:1 Celta Vigo"
+    ],
+    "direktvergleich": [],
+    "verletzungen_gemeldet": [
+     "D. Cornelius (Marseille): Hip Injury",
+     "Emerson (Marseille): Knee Injury",
+     "I. Aspas (Celta Vigo): Muscle Injury",
+     "A. Nunez (Celta Vigo): Surgery"
+    ],
+    "stats": {
+     "form_heim": {
+      "n": 5,
+      "serie": "S-S-S-N-S",
+      "tore": 8,
+      "gegentore": 4,
+      "btts": 2,
+      "over25": 2
+     },
+     "form_gast": {
+      "n": 5,
+      "serie": "N-N-N-N-N",
+      "tore": 4,
+      "gegentore": 11,
+      "btts": 4,
+      "over25": 4
+     },
+     "direktvergleich": {
+      "n": 0,
+      "heim_siege": 0,
+      "remis": 0,
+      "gast_siege": 0,
+      "btts": 0,
+      "over25": 0
+     }
+    },
+    "stand": "10.12.2026 12:16 UTC"
+   },
    "analyse": {
-    "form": "Rennes hat zuletzt eine durchwachsene Bilanz mit 2 Siegen und 3 Niederlagen.",
-    "direktvergleich": "Keine historischen Duelle der beiden Teams.",
-    "personal": "Rennes hat einige Verletzungen, jedoch ohne erhebliche Beeinträchtigung der Startelf.",
-    "risiko": "Dinamo Zagreb ist auswärts nicht zu unterschätzen, trotz guter Rennes-Quote bleibt ein Risiko.",
-    "fazit": "Rennes gilt als leichter Favorit, insbesondere im Heimspiel."
-   }
-  },
-  {
-   "sport": "fussball",
-   "fixture_id": 1636209,
-   "markt": "over25",
-   "liga": "Europa League",
-   "anstoss": "21:00",
-   "anstoss_iso": "2026-12-10T21:00:00+01:00",
-   "heim": "AC Milan",
-   "gast": "Sunderland",
-   "tipp": "Über 2,5 Tore",
-   "quote": 1.91,
-   "kurz": "Tore in der Partie zwischen AC Milan und Sunderland wahrscheinlich.",
-   "treffer": null,
-   "analyse": {
-    "form": "AC Milan ist torhungrig mit 13 erzielten Toren in den letzten 5 Spielen.",
-    "direktvergleich": "Bisher keine direkten Spiele registriert.",
-    "personal": "AC Milan hat mehrere verletzte Spieler, darunter Schlüsselspieler im Angriff.",
-    "risiko": "Potentielles Risiko durch Sunderlands defensiven Ansatz, aber Milans Offensivkraft entscheidend.",
-    "fazit": "Angesichts von Milans starker Offensive könnten mehr als 2,5 Tore fallen."
+    "form": "Marseille: 4 Siege, 0 Unentschieden und 1 Niederlagen in den letzten 5 ausgewerteten Spielen; 8 Tore erzielt, 4 Gegentore. Celta Vigo: 0 Siege, 0 Unentschieden und 5 Niederlagen in den letzten 5 ausgewerteten Spielen; 4 Tore erzielt, 11 Gegentore.",
+    "direktvergleich": "Keine verwertbaren Direktvergleichsdaten vorhanden.",
+    "personal": "Die API meldet folgende Ausfälle: D. Cornelius (Marseille): Hip Injury; Emerson (Marseille): Knee Injury; I. Aspas (Celta Vigo): Muscle Injury; A. Nunez (Celta Vigo): Surgery",
+    "risiko": "Die Auswahl ist quotenbedingt risikoreicher. Die Quote ist keine Garantie; Formdaten beschreiben nur die vergangenen Spiele.",
+    "fazit": "Ausgewählter Markt: Sieg Marseille. Die genannten Zahlen beziehen sich ausschließlich auf die letzten ausgewerteten Spiele und sind keine Prognosegarantie."
    }
   }
  ]
