@@ -346,10 +346,13 @@ def main():
         try:
             belegt = {k["fixture_id"] for k in kombi}
             rest = [c for c in cands if c["fixture_id"] not in belegt]
-            if len(rest) < 2:
-                print("Zu wenige weitere Spiele für einen Mitglieder-Tipp.")
-                return
-            m = erstelle(rest, today, 2, ZUSATZ_M)
+            # Möglichst andere Spiele als im öffentlichen Schein verwenden.
+            # Wenn dafür weniger als zwei Kandidaten übrig sind, darf der
+            # Mitglieder-Tipp auf den vollständigen geprüften Kandidatenpool zurückgreifen.
+            pool_mitglieder = rest if len(rest) >= 2 else cands
+            if pool_mitglieder is cands:
+                print("Hinweis: Mitglieder-Tipp nutzt mangels weiterer Spiele auch Kandidaten des öffentlichen Scheins.")
+            m = erstelle(pool_mitglieder, today, 2, ZUSATZ_M)
             if m:
                 sb("POST", "member_tips?on_conflict=datum", json={"datum": today, "kombi": m},
                    headers={"Prefer": "resolution=merge-duplicates,return=minimal"})
