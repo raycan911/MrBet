@@ -374,7 +374,7 @@ function renderHub(){
    var card=h("div","match-card");
    card.appendChild(h("div","match-card-meta",(x.liga||"Fußball")+" · "+(x.anstoss||"Anstoß offen")+" Uhr"));
    card.appendChild(add(h("div","match-card-teams"),h("span","",x.heim),h("span","","VS"),h("span","",x.gast)));
-   var status=x.status_text||({"NS":"Anstehend","TBD":"Termin offen","FT":"Beendet","AET":"Nach Verlängerung","PEN":"Nach Elfmeterschießen","PST":"Verlegt","CANC":"Abgesagt"}[x.status]||"Status: "+(x.status||"unbekannt"));
+   var status=({"NS":"Anstehend","TBD":"Termin offen","1H":"1. Halbzeit","HT":"Halbzeit","2H":"2. Halbzeit","ET":"Verlängerung","BT":"Pause","P":"Elfmeterschießen","LIVE":"Live","FT":"Beendet","AET":"Nach Verlängerung beendet","PEN":"Nach Elfmeterschießen beendet","PST":"Verlegt","CANC":"Abgesagt","ABD":"Abgebrochen","AWD":"Wertung","WO":"Walkover","SUSP":"Unterbrochen","INT":"Unterbrochen"}[x.status]||x.status_text||"Status unbekannt");
    card.appendChild(h("div","match-status",status));
    ml.appendChild(card);
   });
