@@ -126,16 +126,29 @@ function analyse(a){
 function fakten(f,t){
  if(!f)return h("span");
  var d=h("details","an"),u=h("ul"),S=f.stats||{};
- d.appendChild(h("summary","","📋 Datengrundlage (nachprüfbar)"));
+ d.appendChild(h("summary","","📋 Datenbasis"));
  function li(label,arr){if(!arr||!arr.length)return;var x=h("li");x.appendChild(h("b","",label+": "));x.appendChild(document.createTextNode(arr.join(" · ")));u.appendChild(x)}
- function fs(s){return s&&s.n?["Serie (neueste zuerst) "+s.serie,s.tore+":"+s.gegentore+" Tore","beide trafen "+s.btts+"/"+s.n,"über 2,5 Tore "+s.over25+"/"+s.n]:[]}
- li("Letzte Spiele "+t.heim,f.form_heim);li("Kennzahlen "+t.heim,fs(S.form_heim));
- li("Letzte Spiele "+t.gast,f.form_gast);li("Kennzahlen "+t.gast,fs(S.form_gast));
- li("Direktvergleich",f.direktvergleich);
- var q=S.direktvergleich;if(q&&q.n)li("Kennzahlen Direktvergleich",[t.heim+" "+q.heim_siege+" S",q.remis+" U",t.gast+" "+q.gast_siege+" S","beide trafen "+q.btts+"/"+q.n,"über 2,5 Tore "+q.over25+"/"+q.n]);
- li("Gemeldete Ausfälle",f.verletzungen_gemeldet&&f.verletzungen_gemeldet.length?f.verletzungen_gemeldet:["keine Meldungen vorhanden"]);
- d.appendChild(u);d.appendChild(h("p","mini","Quelle: API-Football, Stand "+(f.stand||"unbekannt")+". Die Daten können unvollständig sein, zum Beispiel bei Ausfällen."));
+ function fs(s){return s&&s.n?[
+  s.serie+" ("+s.n+" Spiele)",
+  s.tore+":"+s.gegentore+" Tore",
+  "BTTS "+s.btts+"/"+s.n,
+  "Ü2,5 "+s.over25+"/"+s.n
+ ]:[]}
+ li(t.heim+" – Form",fs(S.form_heim));
+ li(t.gast+" – Form",fs(S.form_gast));
+ var q=S.direktvergleich;
+ if(q&&q.n)li("Direktduelle",[
+  t.heim+" "+q.heim_siege+" S",
+  q.remis+" U",
+  t.gast+" "+q.gast_siege+" S",
+  "BTTS "+q.btts+"/"+q.n,
+  "Ü2,5 "+q.over25+"/"+q.n
+ ]);
+ li("Ausfälle",f.verletzungen_gemeldet&&f.verletzungen_gemeldet.length?f.verletzungen_gemeldet:["Keine gemeldet"]);
+ d.appendChild(u);
+ d.appendChild(h("p","mini","Quelle: API-Football. Daten können unvollständig sein."));
  return d}
+
 function leg(t,i){var s=spInfo(t.sport);
  return add(h("div","leg"),
   add(h("div","lh"),h("span","sp",s[1]),h("span","",i+". "+s[2]+" · "+t.liga+" · "+t.anstoss+" Uhr")),
