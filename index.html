@@ -428,7 +428,7 @@ function loadPoll(){
  sbc.rpc("get_active_community_poll").then(function(r){
   if(r.error){POLL=null;POLL_ERROR=true;console.error("Community-Umfrage konnte nicht geladen werden:",r.error.message)}
   else{POLL=r.data;POLL_ERROR=false;}
- }).catch(function(){POLL=null}).then(function(){pollBusy=false;renderPoll()});
+ }).catch(function(){POLL=null;POLL_ERROR=true}).then(function(){pollBusy=false;renderPoll()});
 }
 function sendPollVote(optionIndex){
  if(!sbc||!SES||!POLL||!POLL.poll)return;
