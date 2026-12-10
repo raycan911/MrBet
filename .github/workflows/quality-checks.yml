@@ -1,0 +1,23 @@
+name: MrBet Quality Checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate Python syntax
+        run: python -m compileall -q daily.py
+      - name: Validate tip data JSON
+        run: python -m json.tool tips.json >/dev/null
+      - name: Check whitespace errors
+        run: git diff --check

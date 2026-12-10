@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <title>TippTäglich – KI-Kombi des Tages</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <style>
-:root{--bg:#130a38;--card:#231a55;--ink:#fff6e6;--muted:#b9b0e8;--line:#0b0524;--pu:#7c3aed;--pu2:#4a22b8;--or:#ff9a1f;--y:#ffd43b;--pk:#ff4d8d;--gr:#12b886;
-color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#ffffff;--card:#f6f2ff;--ink:#251a5c;--muted:#6a5fa0;--line:#2b1670;--pu:#7c3aed;--pu2:#4a22b8;--or:#ff9a1f;--y:#ffd43b;--pk:#ff4d8d;--gr:#12b886;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.45}
 .app{max-width:560px;margin:0 auto;padding:0 14px 120px}
 .top{background:linear-gradient(160deg,#5b2be0,#2b1670);margin:0 -14px;padding:18px 18px 20px;border-radius:0 0 36px 36px;display:flex;gap:10px;align-items:center;justify-content:space-between}
-.logo{font-size:2rem;font-weight:900;letter-spacing:-1px;text-shadow:0 3px 0 var(--line)}.logo b{color:var(--y)}
+.logo{font-size:2rem;font-weight:900;letter-spacing:-1px;color:#fff;text-shadow:0 3px 0 var(--line)}.logo b{color:var(--y)}
 .days{display:flex;gap:18px;font-weight:900;font-size:1.1rem;margin-top:8px}
 .day{background:none;border:0;color:#fff;opacity:.6;font:inherit;cursor:pointer;padding:4px 0}.day.on{opacity:1;border-bottom:4px solid var(--y)}
 .dt{font-size:.82rem;opacity:.85;margin-top:6px}
@@ -33,8 +33,8 @@ h3{margin:22px 0 4px;font-size:1.25rem}
 .odd{background:linear-gradient(90deg,var(--or),var(--y));color:#2b1670;font-weight:900;border:3px solid var(--line);border-radius:99px;padding:4px 14px}
 .why{margin:4px 0;color:var(--muted);font-size:.92rem}
 .atabs{display:flex;gap:6px;overflow-x:auto;margin-top:10px}
-.at{flex:none;border:2px solid var(--line);background:#1a1244;color:var(--muted);font:inherit;font-size:.82rem;font-weight:800;padding:6px 10px;border-radius:12px;cursor:pointer}.at.on{background:var(--pu);color:#fff}
-.apanel{background:#1a1244;border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:6px;font-size:.9rem;min-height:3.2em}
+.at{flex:none;border:2px solid var(--line);background:#ece6ff;color:var(--muted);font:inherit;font-size:.82rem;font-weight:800;padding:6px 10px;border-radius:12px;cursor:pointer}.at.on{background:var(--pu);color:#fff}
+.apanel{background:#ece6ff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:6px;font-size:.9rem;min-height:3.2em}
 .fazit{margin-top:8px;background:rgba(255,212,59,.14);border-radius:12px;padding:8px 12px;font-size:.9rem;font-weight:700}
 .tot{background:var(--card);border:3px solid var(--line);border-radius:28px;box-shadow:0 7px 0 var(--line);padding:18px;text-align:center;margin:22px 0}
 .big{font-size:3.2rem;font-weight:900;line-height:1;background:linear-gradient(90deg,#b794ff,var(--pk),var(--or));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -47,9 +47,19 @@ h3{margin:22px 0 4px;font-size:1.25rem}
 .bil{background:var(--card);border:3px solid var(--line);border-radius:26px;padding:14px 16px;margin:22px 0}.bil h3{margin:0 0 6px}
 .bigsm{font-size:1.3rem;font-weight:900}
 .dots{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
-.dot{width:18px;height:18px;border-radius:50%;border:3px solid var(--line);background:#5b5290}
+.dot{width:18px;height:18px;border-radius:50%;border:3px solid var(--line);background:#cfc8ee}
 .dot.gewonnen{background:var(--gr)}.dot.verloren{background:var(--pk)}
 .mini{font-size:.85rem;color:var(--muted)}
+.mem{background:linear-gradient(160deg,#efe7ff,#fff3dc);border:3px solid var(--line);border-radius:28px;box-shadow:0 7px 0 var(--line);padding:16px;margin:26px 0}
+.mem h3{margin:0 0 4px}
+.blur{filter:blur(6px);pointer-events:none;user-select:none;margin:12px 0;opacity:.8}
+.blur .team{padding:12px 6px}
+.fm{display:grid;gap:8px;margin-top:6px}
+.fm input[type=email]{width:100%;font:inherit;padding:12px 14px;border:3px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.fm label{font-size:.85rem;display:flex;gap:8px;align-items:flex-start;color:var(--ink)}
+.btn{font:inherit;font-weight:900;border:3px solid var(--line);border-radius:99px;padding:12px;cursor:pointer;box-shadow:0 5px 0 var(--line);background:#fff;color:var(--ink)}
+.btn.pri{background:linear-gradient(90deg,var(--or),var(--y));color:#2b1670}
+.msg{font-size:.88rem;font-weight:700;min-height:1.2em}
 .soon{text-align:center;padding:36px 16px;border:3px dashed var(--pu);border-radius:26px;margin:22px 0;font-weight:800}
 footer{margin:24px 0;font-size:.8rem;color:var(--muted);text-align:center}footer b{color:var(--ink)}footer a{color:var(--muted)}
 .dock{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,var(--bg) 70%,transparent);transform:translateY(120%);transition:transform .25s}
@@ -81,6 +91,7 @@ footer{margin:24px 0;font-size:.8rem;color:var(--muted);text-align:center}footer
 </div>
 <div class="chips" id="chips"></div>
 <div id="main"></div>
+<div id="mem"></div>
 <div id="bil"></div>
 <details class="an" style="margin:0 0 14px"><summary>🧠 So entstehen die Analysen</summary><p class="mini">Täglich laden wir Spielpläne, die Form der letzten 5 Spiele, Direktvergleiche und gemeldete Ausfälle von API-Football und berechnen daraus Kennzahlen. Eine KI (OpenAI) wertet diese Daten aus und begründet die Auswahl. In einem zweiten Durchlauf wird geprüft, ob jede Aussage durch die Daten gedeckt ist. Quoten zeigen nur, welche Wetten angeboten werden, sie sind keine Begründung. Trotzdem kann die KI sich irren, und kein Tipp ist sicher.</p></details>
 <footer><b>18+ · Glücksspiel kann süchtig machen.</b> Wetten Sie nur mit Geld, dessen Verlust Sie verkraften können. Hilfe bieten die Beratungsstellen Ihres Landes.<br>
@@ -88,13 +99,18 @@ Werbung: Diese Seite enthält Affiliate-Links; bei Anmeldung erhalten wir ggf. e
 <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
 </div>
 <div class="dock" id="dock"><a class="cta" id="cta" rel="sponsored noopener" target="_blank" href="#">🎁 Kombi beim Anbieter tippen<small>Werbung · 18+</small></a></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 var AFFILIATE="https://stake.com/?c=cashdrop247&offer=cashdrop";
-var SP=[["alle","🌈","Alle"],["fussball","⚽","Fußball"],["basketball","🏀","Basketball"],["eishockey","🏒","Eishockey"],["tennis","🎾","Tennis"]];
+var SP=[["alle","⭐","Alle"],["fussball","⚽","Fußball"],["basketball","🏀","Basketball"],["eishockey","🏒","Eishockey"],["tennis","🎾","Tennis"]];
 var $=function(i){return document.getElementById(i)};
 var fx=function(n){return n.toFixed(2).replace(".",",")};
 function h(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 function add(p){for(var i=1;i<arguments.length;i++)p.appendChild(arguments[i]);return p}
+var SUPABASE_URL="https://skmmfbedublrdhkkcmql.supabase.co";
+var SUPABASE_ANON_KEY="sb_publishable_a5DfX5Ou6s1Wt15ssrfJPA_qjZkS2IV"; /* öffentlicher Publishable Key; niemals service_role im Frontend */
+var sbc=null,SES=null,MEM=null,MBIL=null,memBusy=false;
+try{if(SUPABASE_URL&&SUPABASE_ANON_KEY&&window.supabase)sbc=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)}catch(e){sbc=null}
 var DATA=null,BIL=null,day=0,cur="alle",stake=10,timer=null;
 $("cta").href=AFFILIATE;
 window.addEventListener("scroll",function(){$("dock").className="dock"+(window.scrollY>250?" show":"")});
@@ -174,6 +190,57 @@ function render(){
 $("d0").onclick=function(){day=0;render()};$("d1").onclick=function(){day=1;render()};
 $("date").textContent="📅 "+new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 function get(u){return fetch(u+"?v="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
+function redirectUrl(){return location.href.split("#")[0].split("?")[0]}
+function bilCard(B,title){
+ var c=h("div","bil");c.appendChild(h("h3","",title));
+ if(!B||!B.scheine){c.appendChild(h("p","mini","Die Bilanz startet, sobald die ersten Ergebnisse da sind. Auch schlechte Tage zeigen wir vollständig."));return c}
+ c.appendChild(h("div","bigsm",B.scheine_treffer+" von "+B.scheine+" Scheinen getroffen ("+Math.round(100*B.scheine_treffer/B.scheine)+" %)"));
+ var d=h("div","dots");(B.verlauf||[]).forEach(function(v){var x=h("span","dot "+v.status);x.title=v.datum+": "+v.status;d.appendChild(x)});
+ c.appendChild(d);return c}
+function teaser(box){
+ var fake=add(h("div","blur"),add(h("div","vs"),h("div","team","Team A"),h("div","vsb","VS"),h("div","team","Team B")),h("div","pr","👉 Tipp ·  ⚡ x2,40"));
+ box.appendChild(fake);
+ if(!sbc){box.appendChild(h("p","mini","Die Anmeldung wird gerade eingerichtet."));return}
+ var f=h("div","fm"),g=h("button","btn","🔑 Mit Google weiter"),em=h("input"),cb=h("input"),lab=h("label"),b=h("button","btn pri","✉️ Link per E-Mail senden"),msg=h("div","msg");
+ em.type="email";em.placeholder="deine@email.de";em.autocomplete="email";em.setAttribute("aria-label","E-Mail-Adresse");
+ cb.type="checkbox";lab.appendChild(cb);
+ var sp=h("span","");sp.appendChild(document.createTextNode("Ich bin mindestens 18 Jahre alt und habe die "));
+ var a=h("a","","Datenschutzerklärung");a.href="datenschutz.html";a.target="_blank";sp.appendChild(a);sp.appendChild(document.createTextNode(" gelesen."));lab.appendChild(sp);
+ function ok(){if(!cb.checked){msg.textContent="Bitte bestätige zuerst, dass du 18 oder älter bist.";return false}return true}
+ g.onclick=function(){if(!ok())return;sbc.auth.signInWithOAuth({provider:"google",options:{redirectTo:redirectUrl()}}).then(function(r){if(r.error)msg.textContent="Google-Anmeldung ist noch nicht eingerichtet."})};
+ b.onclick=function(){if(!ok())return;var v=em.value.trim();if(!/^\S+@\S+\.\S+$/.test(v)){msg.textContent="Bitte gib eine gültige E-Mail-Adresse ein.";return}
+  b.disabled=true;sbc.auth.signInWithOtp({email:v,options:{emailRedirectTo:redirectUrl()}}).then(function(r){b.disabled=false;msg.textContent=r.error?"Das hat nicht geklappt. Bitte versuche es später noch einmal.":"✅ Link gesendet. Schau in dein Postfach (auch im Spam-Ordner) und klicke auf den Link."})};
+ add(f,g,em,lab,b,msg);box.appendChild(f)}
+function renderMember(){
+ var m=$("mem");m.textContent="";
+ var box=h("div","mem");m.appendChild(box);
+ box.appendChild(h("h3","","🔓 Mitglieder-Tipp: Außenseiter-Kombi"));
+ box.appendChild(h("p","mini","2 Spiele, höhere Quote, aber auch ein höheres Verlustrisiko. Kostenlos nach einer kurzen Anmeldung."));
+ if(!SES){teaser(box);return}
+ var out=h("button","btn","Abmelden");out.onclick=function(){sbc.auth.signOut().then(function(){SES=null;MEM=null;MBIL=null;renderMember()})};
+ if(memBusy){box.appendChild(h("p","mini","Lade …"));box.appendChild(out);return}
+ if(!MEM||!MEM.kombi||!MEM.kombi.length){box.appendChild(h("div","soon","Heute gibt es noch keinen Mitglieder-Tipp. Schau später noch einmal vorbei. ⏳"))}
+ else{
+  var today=new Date().toLocaleDateString("sv-SE");
+  if(MEM.datum!==today)box.appendChild(h("p","mini","Hinweis: Das ist der Tipp vom "+MEM.datum+". Der heutige folgt in Kürze."));
+  var tot=1;MEM.kombi.forEach(function(t,i){tot*=t.quote;box.appendChild(leg(t,i+1))});
+  box.appendChild(add(h("div","tot"),h("div","lbl","Gesamtquote"),h("div","big","x"+fx(tot)),h("p","mini","Höhere Quote heißt: Das Ergebnis ist unwahrscheinlicher. Verliert ein Spiel, ist der ganze Schein verloren.")));
+ }
+ box.appendChild(bilCard(MBIL,"📊 Bilanz Mitglieder-Tipp"));
+ var note=h("p","mini","Du bist angemeldet als "+((SES.user&&SES.user.email)||"Mitglied")+". Kontolöschung auf Anfrage über das Impressum.");
+ box.appendChild(note);box.appendChild(out)}
+function loadMember(){
+ if(!sbc||!SES){renderMember();return}
+ memBusy=true;renderMember();
+ Promise.all([
+  sbc.from("member_tips").select("datum,kombi").order("datum",{ascending:false}).limit(1),
+  sbc.from("member_bilanz").select("daten").eq("id",1)
+ ]).then(function(r){MEM=(r[0].data&&r[0].data[0])||null;MBIL=(r[1].data&&r[1].data[0]&&r[1].data[0].daten)||null}).catch(function(){MEM=null}).then(function(){memBusy=false;renderMember()})}
+if(sbc){
+ sbc.auth.getSession().then(function(r){SES=r.data.session;loadMember()});
+ sbc.auth.onAuthStateChange(function(ev,ses){var had=!!SES;SES=ses;if(!!ses!==had)loadMember()})
+}else renderMember();
+
 Promise.all([get("tips.json"),get("archiv/bilanz.json")]).then(function(r){DATA=r[0];BIL=r[1];render()});
 render();
 </script>
