@@ -101,14 +101,14 @@ Werbung: Diese Seite enthält Affiliate-Links; bei Anmeldung erhalten wir ggf. e
 <div class="dock" id="dock"><a class="cta" id="cta" rel="sponsored noopener" target="_blank" href="#">🎁 Kombi beim Anbieter tippen<small>Werbung · 18+</small></a></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var AFFILIATE="#dein-affiliate-link"; /* hier deinen Partnerlink eintragen */
+var AFFILIATE="https://stake.com/?c=cashdrop247&offer=cashdrop";
 var SP=[["alle","⭐","Alle"],["fussball","⚽","Fußball"],["basketball","🏀","Basketball"],["eishockey","🏒","Eishockey"],["tennis","🎾","Tennis"]];
 var $=function(i){return document.getElementById(i)};
 var fx=function(n){return n.toFixed(2).replace(".",",")};
 function h(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 function add(p){for(var i=1;i<arguments.length;i++)p.appendChild(arguments[i]);return p}
-var SUPABASE_URL="";      /* z. B. https://abcd1234.supabase.co */
-var SUPABASE_ANON_KEY=""; /* der öffentliche "anon"-Schlüssel, NIEMALS den service_role-Schlüssel */
+var SUPABASE_URL="https://skmmfbedublrdhkkcmql.supabase.co";
+var SUPABASE_ANON_KEY="sb_publishable_a5DfX5Ou6s1Wt15ssrfJPA_qjZkS2IV"; /* öffentlicher Publishable Key; niemals service_role im Frontend */
 var sbc=null,SES=null,MEM=null,MBIL=null,memBusy=false;
 try{if(SUPABASE_URL&&SUPABASE_ANON_KEY&&window.supabase)sbc=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)}catch(e){sbc=null}
 var DATA=null,BIL=null,day=0,cur="alle",stake=10,timer=null;
