@@ -275,7 +275,9 @@ ZUSATZ_M = (" Zusatz für diese Anfrage: Das ist eine Außenseiter-Kombi. Wähle
 
 
 def sb(method, path, headers=None, **kw):
-    hd = {"apikey": SB_KEY, "Authorization": f"Bearer {SB_KEY}", "Content-Type": "application/json"}
+    # Neue Supabase sb_secret_*-Keys sind keine JWTs.
+    # Daher ausschließlich im apikey-Header senden, nicht als Bearer-Token.
+    hd = {"apikey": SB_KEY, "Content-Type": "application/json"}
     hd.update(headers or {})
     r = requests.request(method, f"{SB_URL}/rest/v1/{path}", headers=hd, timeout=30, **kw)
     r.raise_for_status()
