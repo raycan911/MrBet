@@ -157,12 +157,47 @@ def ask_openai(cands, today, hinweis="", n=3, extra=""):
     return chat(SYSTEM.replace("{n}", str(n)) + extra, payload)["tipps"]
 
 
-def pruefen(tipps, cands):
-    by_id = {c["fixture_id"]: c for c in cands}
-    material = [{"daten": {k: v for k, v in by_id[t["fixture_id"]].items() if k != "quoten"}, "analyse": t}
-                for t in tipps if t["fixture_id"] in by_id]
-    r = chat(CHECK, {"spiele": material})
-    return r.get("ok") is True, r.get("probleme", [])
+def form_text(team, st):
+    """Erzeugt eine überprüfbare Kurzform ausschließlich aus berechneten Kennzahlen."""
+    n = st["n"]
+    if not n:
+        return f"Für {team} liegen keine verwertbaren Formdaten vor."
+    siege = st["serie"].count("S")
+    remis = st["serie"].count("U")
+    niederlagen = st["serie"].count("N")
+    return (f"{team}: {siege} Siege, {remis} Unentschieden und {niederlagen} Niederlagen "
+            f"in den letzten {n} ausgewerteten Spielen; {st['tore']} Tore erzielt, "
+            f"{st['gegentore']} Gegentore.")
+
+
+def h2h_text(st):
+    n = st["n"]
+    if not n:
+        return "Keine verwertbaren Direktvergleichsdaten vorhanden."
+    return (f"In {n} ausgewerteten direkten Duellen: {st['heim_siege']} Siege des heutigen Heimteams, "
+            f"{st['remis']} Unentschieden und {st['gast_siege']} Siege des heutigen Auswärtsteams; "
+            f"beide Teams trafen {st['btts']} Mal, über 2,5 Tore gab es {st['over25']} Mal.")
+
+
+def analysis_from_stats(c, market):
+    """Keine KI-Prosa übernehmen: alle sichtbaren Aussagen deterministisch aus API-Stats."""
+    sh, sa = c["stats"]["form_heim"], c["stats"]["form_gast"]
+    h2h = c["stats"]["direktvergleich"]
+    form = form_text(c["heim"], sh) + " " + form_text(c["gast"], sa)
+    direct = h2h_text(h2h)
+    injuries = c.get("verletzungen_gemeldet") or []
+    personal = ("Die API meldet folgende Ausfälle: " + "; ".join(injuries[:4])
+                if injuries else "Für diese Partie sind in den gelieferten API-Daten keine Ausfälle gemeldet.")
+    market_labels = {"home": f"Sieg {c['heim']}", "draw": "Unentschieden",
+                     "away": f"Sieg {c['gast']}", "btts": "Beide Teams treffen",
+                     "over25": "Über 2,5 Tore"}
+    risk = ("Die Auswahl ist quotenbedingt risikoreicher. Die Quote ist keine Garantie; "
+            "Formdaten beschreiben nur die vergangenen Spiele.")
+    conclusion = (f"Ausgewählter Markt: {market_labels[market]}. "
+                  "Die genannten Zahlen beziehen sich ausschließlich auf die letzten ausgewerteten Spiele "
+                  "und sind keine Prognosegarantie.")
+    return {"form": form, "direktvergleich": direct, "personal": personal,
+            "risiko": risk, "fazit": conclusion}
 
 
 def build(tipps, cands, n=3):
@@ -179,12 +214,13 @@ def build(tipps, cands, n=3):
                  "btts": "Beide Teams treffen", "over25": "Über 2,5 Tore"}[t["markt"]]
         fakten = {k: c[k] for k in ("form_heim", "form_gast", "direktvergleich", "verletzungen_gemeldet", "stats")}
         fakten["stand"] = stand
+        analyse = analysis_from_stats(c, t["markt"])
         out.append({"sport": "fussball", "fixture_id": c["fixture_id"], "markt": t["markt"],
                     "liga": c["liga"], "anstoss": c["anstoss"], "anstoss_iso": c["anstoss_iso"],
                     "heim": c["heim"], "gast": c["gast"], "tipp": label,
                     "quote": c["quoten"][t["markt"]],  # Quote immer aus den API-Daten, nie von der KI
-                    "kurz": t["kurz"], "treffer": None, "fakten": fakten,
-                    "analyse": {k: t.get(k, "") for k in ("form", "direktvergleich", "personal", "risiko", "fazit")}})
+                    "kurz": analyse["form"], "treffer": None, "fakten": fakten,
+                    "analyse": {k: analyse[k] for k in ("form", "direktvergleich", "personal", "risiko", "fazit")}})
     return out
 
 
@@ -296,19 +332,16 @@ def mitglieder_ergebnisse(today):
 
 
 def erstelle(cands, today, n, extra=""):
-    hinweis = ""
-    for _ in range(3):
-        try:
-            tipps = ask_openai(cands, today, hinweis, n, extra)
-            kombi = build(tipps, cands, n)
-            ok, probleme = pruefen(tipps, cands)
-            if ok:
-                return kombi
-            print("Faktencheck:", probleme)
-            hinweis = "; ".join(map(str, probleme))[:1500]
-        except (ValueError, KeyError, json.JSONDecodeError) as e:
-            print("Prüfung fehlgeschlagen:", e)
-    return None
+    # Die KI wählt nur Spiele und Märkte. Alle veröffentlichten Analyse-Texte
+    # werden danach deterministisch aus den API-Statistiken erzeugt.
+    try:
+        tipps = ask_openai(cands, today, "", n, extra)
+        kombi = build(tipps, cands, n)
+        print(f"Auswahl strukturell geprüft: genau {n} unterschiedliche Spiele; Märkte und Quoten in API-Daten vorhanden.")
+        return kombi
+    except (ValueError, KeyError, json.JSONDecodeError) as e:
+        print("Auswahlprüfung fehlgeschlagen:", e)
+        return None
 
 
 def main():
