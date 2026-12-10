@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>TippTäglich – KI-Kombi des Tages</title>
+<title>MrBet – Dein tägliches KI-Sportzentrum</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <style>
@@ -75,13 +75,67 @@ footer{margin:24px 0;font-size:.8rem;color:var(--muted);text-align:center}footer
 .dock.show{transform:none}
 .cta{display:block;max-width:532px;margin:0 auto;text-align:center;background:linear-gradient(90deg,var(--or),var(--y));color:#2b1670;font-weight:900;font-size:1.05rem;text-decoration:none;padding:12px;border-radius:99px;border:3px solid var(--line);box-shadow:0 6px 0 var(--line)}
 .cta small{display:block;font-weight:700;font-size:.7rem;opacity:.75}
+
+/* MrBet Sport Hub – premium dark visual layer */
+[hidden]{display:none!important}
+:root{--bg:#090b16;--card:#14182a;--ink:#f4f3ff;--muted:#a5a9c5;--line:#39316f;--pu:#8b5cf6;--pu2:#5b35c9;--or:#ffb547;--y:#f5d35e;--pk:#fb7185;--gr:#34d399;color-scheme:dark}
+body{background:radial-gradient(ellipse at 50% -12%,#28204f 0%,#0b0d1b 48%,#090b16 100%);color:var(--ink)}
+.app{max-width:760px;padding-bottom:138px}
+.top{background:linear-gradient(125deg,#211849,#111629 72%);border:1px solid #39316f;border-top:0;border-radius:0 0 28px 28px;box-shadow:0 14px 40px #0005;padding:20px}
+.logo{font-size:2.1rem;text-shadow:none;letter-spacing:-1.5px}
+.bub{background:#292044;color:#f5eefe;border:1px solid #6950a9}
+.chips{padding:14px 2px 8px}
+.chip{background:#171a2c;color:#ddd9f7;border:1px solid #39316f;box-shadow:none}
+.chip.on{background:#7047db;border-color:#a78bfa}
+.leg,.tot,.bil,.mem{background:linear-gradient(145deg,#171b30,#111526);border:1px solid #393653;box-shadow:0 8px 26px #0003;transform:none!important;border-radius:20px}
+.team{background:linear-gradient(145deg,#6840cf,#392078);border:1px solid #8a6ce0;border-radius:14px}
+.odd{border:1px solid #d59a2c}
+.apanel{background:#101426;border:1px solid #393653;color:#e8e5f7}
+.at{background:#171a2c;border:1px solid #393653;color:#c3bddc}
+.at.on{background:#7047db;color:white;border-color:#9c80ee}
+.form-team{background:#101426;border-color:#393653}
+.form-meta,.mini,.why{color:#a5a9c5}
+.fazit{background:#28213a;color:#f5e8c8}
+.cd{background:#292044;color:#f7d976;border:1px solid #8c6b36}
+.stats{background:linear-gradient(145deg,#29204f,#17182c);border:1px solid #4b3b78}
+.mem{background:linear-gradient(145deg,#201a39,#17182c)}
+.fm input[type=email]{background:#0d1120;color:#fff;border:1px solid #554b79}
+.btn{background:#1b1d32;color:#fff;border:1px solid #514779;box-shadow:none}
+.btn.pri,.cta{background:linear-gradient(90deg,#ffb547,#f5d35e);color:#24183e;border:1px solid #d6a53f;box-shadow:0 5px 18px #f5b94222}
+.soon{border:1px dashed #7658c7;background:#14182a;color:#e8e4fa}
+footer,footer a{color:#999bb5}
+.dock{background:linear-gradient(0deg,#090b16 65%,transparent)}
+#viewNav{display:flex;gap:7px;overflow-x:auto;padding:14px 0 4px;position:sticky;top:0;z-index:5;background:#090b16eF;backdrop-filter:blur(14px)}
+.view-btn{flex:none;border:1px solid #393653;border-radius:99px;background:#14182a;color:#b9b5d1;padding:9px 14px;font:inherit;font-size:.86rem;font-weight:800}
+.view-btn.active{background:#7047db;color:#fff;border-color:#9b7beb}
+.hub-hero{margin:14px 0 18px;padding:20px;border-radius:22px;background:linear-gradient(130deg,#31215e,#171b32 72%);border:1px solid #54417f;box-shadow:0 12px 30px #0003}
+.hub-kicker{color:#c4b5fd;font-size:.75rem;font-weight:900;letter-spacing:1.2px;text-transform:uppercase}
+.hub-hero h1{font-size:1.65rem;line-height:1.15;margin:7px 0}
+.hub-hero p{color:#c1bfd7;margin:6px 0 14px;font-size:.92rem}
+.hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.hub-stat{background:#ffffff0d;border:1px solid #ffffff18;border-radius:14px;padding:11px}
+.hub-stat strong{display:block;font-size:1.25rem;color:#fff}
+.hub-stat span{font-size:.72rem;color:#c1bfd7}
+.hub-section-title{display:flex;align-items:center;justify-content:space-between;margin:18px 0 8px}
+.hub-section-title h2{font-size:1.12rem;margin:0}
+.hub-link{color:#c4b5fd;font-size:.82rem;font-weight:800;text-decoration:none}
+.focus-list{display:grid;gap:9px;margin:10px 0 18px}
+.focus-card{background:#14182a;border:1px solid #393653;border-radius:16px;padding:13px}
+.focus-meta{font-size:.75rem;color:#a5a9c5;margin-bottom:7px}
+.focus-teams{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:900}
+.focus-teams span:nth-child(2){color:#9b8bc7;font-size:.75rem}
+.focus-market{font-size:.82rem;color:#d9d3f0;margin-top:8px}
+.hub-empty{padding:18px;border:1px dashed #514779;border-radius:16px;color:#b7b2cf;font-size:.88rem}
+@media(min-width:620px){.app{padding-left:22px;padding-right:22px}.top{margin-left:-22px;margin-right:-22px;padding-left:24px;padding-right:24px}.hub-hero{padding:25px}.hub-hero h1{font-size:2rem}}
+@media(max-width:390px){.hub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hub-stat{padding:9px}.hub-stat strong{font-size:1.08rem}}
+
 </style>
 </head>
 <body>
 <div class="app">
 <div class="top">
   <div>
-    <div class="logo">Tipp<b>Täglich</b> 🎯</div>
+    <div class="logo">Mr<b>Bet</b> <span style="font-size:.8rem;color:#c4b5fd;letter-spacing:0">SPORT INTELLIGENCE</span></div>
     <div class="days"><button class="day on" id="d0">Heute</button><button class="day" id="d1">Morgen</button></div>
     <div class="dt" id="date"></div>
   </div>
@@ -98,6 +152,14 @@ footer{margin:24px 0;font-size:.8rem;color:var(--muted);text-align:center}footer
     </svg>
   </div>
 </div>
+<nav id="viewNav" aria-label="Hauptnavigation">
+  <button class="view-btn active" data-view="home">⌂ Home</button>
+  <button class="view-btn" data-view="matches">⚽ Spiele</button>
+  <button class="view-btn" data-view="tips">✦ KI-Tipps</button>
+  <button class="view-btn" data-view="bilanz">▥ Bilanz</button>
+</nav>
+<section id="homePanel"></section>
+<section id="matchPanel" hidden></section>
 <div class="chips" id="chips"></div>
 <div id="main"></div>
 <div id="mem"></div>
@@ -120,7 +182,7 @@ var SUPABASE_URL="https://skmmfbedublrdhkkcmql.supabase.co";
 var SUPABASE_ANON_KEY="sb_publishable_a5DfX5Ou6s1Wt15ssrfJPA_qjZkS2IV"; /* öffentlicher Publishable Key; niemals service_role im Frontend */
 var sbc=null,SES=null,MEM=null,MBIL=null,memBusy=false;
 try{if(SUPABASE_URL&&SUPABASE_ANON_KEY&&window.supabase)sbc=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)}catch(e){sbc=null}
-var DATA=null,BIL=null,day=0,cur="alle",stake=10,timer=null;
+var DATA=null,BIL=null,day=0,cur="alle",stake=10,timer=null,currentView="home";
 $("cta").href=AFFILIATE;
 window.addEventListener("scroll",function(){$("dock").className="dock"+(window.scrollY>250?" show":"")});
 function spInfo(k){for(var i=0;i<SP.length;i++)if(SP[i][0]===k)return SP[i];return["","🎯",k]}
@@ -211,19 +273,19 @@ function render(){
  $("d0").className="day"+(day==0?" on":"");$("d1").className="day"+(day==1?" on":"");
  var cs=$("chips");cs.textContent="";
  SP.forEach(function(s){var b=h("button","chip"+(s[0]===cur?" on":""),s[1]+" "+s[2]);b.onclick=function(){cur=s[0];render()};cs.appendChild(b)});
- var m=$("main");m.textContent="";var bl=$("bil");bl.textContent="";bl.appendChild(bilanz());
+ var m=$("main");m.textContent="";var bl=$("bil");bl.textContent="";bl.appendChild(bilanz());renderHub();
  var has=DATA&&DATA.kombi&&DATA.kombi.length;
  $("bub").textContent=has?"Hi, ich bin Tippi! Heute habe ich "+DATA.kombi.length+" Spiele für dich.":"Hi, ich bin Tippi! Ich suche noch Spiele …";
- if(day==1){m.appendChild(h("div","soon","🌙 Der Kombischein für morgen erscheint am Morgen."));return}
- if(!has){m.appendChild(h("div","soon","Heute ist noch kein Kombischein da. Schau später noch einmal vorbei. ⏳"));return}
+ if(day==1){m.appendChild(h("div","soon","🌙 Der Kombischein für morgen erscheint am Morgen."));setView(currentView);return}
+ if(!has){m.appendChild(h("div","soon","Heute ist noch kein Kombischein da. Schau später noch einmal vorbei. ⏳"));setView(currentView);return}
  var today=new Date().toLocaleDateString("sv-SE");
  if(DATA.datum!==today)m.appendChild(h("p","mini","Hinweis: Das ist der Schein vom "+DATA.datum+". Der heutige folgt in Kürze."));
  var legs=DATA.kombi.filter(function(t){return cur==="alle"||t.sport===cur});
- if(!legs.length){m.appendChild(h("div","soon","Für diese Sportart gibt es noch keine Tipps. Kommt bald! 🚧"));return}
+ if(!legs.length){m.appendChild(h("div","soon","Für diese Sportart gibt es noch keine Tipps. Kommt bald! 🚧"));setView(currentView);return}
  m.appendChild(h("h3","",cur==="alle"?"⭐ Kombi des Tages · "+legs.length+" Spiele":"Tipps · "+spInfo(cur)[2]));
  var cd=h("div","cd","");m.appendChild(cd);countdown(cd);
  var tot=1;legs.forEach(function(t,i){tot*=t.quote;m.appendChild(leg(t,i+1))});
- if(cur!=="alle")return;
+ if(cur!=="alle"){setView(currentView);return;}
  var win=h("div","big",""),sk=h("span","",""),mi=h("button","","−"),pl=h("button","","+");
  win.style.fontSize="2rem";
  function up(){sk.textContent=stake+" €";win.textContent=fx(stake*tot)+" €"}up();
@@ -235,7 +297,75 @@ function render(){
  [[legs.length,"Spiele"],["x"+fx(tot),"Quote"],[BIL&&BIL.scheine?BIL.scheine_treffer+"/"+BIL.scheine:"–","Scheine bisher getroffen"]].forEach(function(r){s.appendChild(add(h("div","",String(r[0])),h("small","",r[1])))});
  m.appendChild(s);
  m.appendChild(h("p","mini","Die Quote ist keine Wahrscheinlichkeit. Je mehr Spiele im Schein, desto höher die Quote, aber desto geringer die Chance, dass alle eintreffen. Verliert ein Spiel, ist der ganze Schein verloren."));
+ setView(currentView);
 }
+
+function renderHub(){
+ var home=$("homePanel"),matches=$("matchPanel");home.textContent="";matches.textContent="";
+ var tips=DATA&&Array.isArray(DATA.kombi)?DATA.kombi:[];
+ var completed=BIL&&Number(BIL.scheine)||0;
+ var hit=BIL&&Number(BIL.scheine_treffer)||0;
+ var hero=h("div","hub-hero");
+ hero.appendChild(h("div","hub-kicker","MrBet · Dein täglicher Sportüberblick"));
+ hero.appendChild(h("h1","", "Sport verstehen. Spiele entdecken."));
+ hero.appendChild(h("p","", "KI-gestützte Analysen, ausgewählte Spiele und eine transparente Bilanz – alles an einem Ort."));
+ var grid=h("div","hub-grid");
+ [[String(tips.length),"KI-Tipps heute"],[String(tips.length),"Spiele im Fokus"],[completed?hit+"/"+completed:"–","Scheine getroffen"]].forEach(function(v){
+  var box=h("div","hub-stat");box.appendChild(h("strong","",v[0]));box.appendChild(h("span","",v[1]));grid.appendChild(box);
+ });
+ hero.appendChild(grid);home.appendChild(hero);
+ var sh=h("div","hub-section-title");sh.appendChild(h("h2","","Heute im Fokus"));
+ var go=h("a","hub-link","Alle Spiele →");go.href="#matchPanel";go.onclick=function(e){e.preventDefault();setView("matches")};sh.appendChild(go);home.appendChild(sh);
+ if(!tips.length){home.appendChild(h("div","hub-empty","Der heutige Spielüberblick wird geladen. Sobald Tagesdaten vorliegen, erscheinen hier die ausgewählten Spiele."))}
+ else{
+  var list=h("div","focus-list");
+  tips.slice(0,3).forEach(function(t){
+   var card=h("div","focus-card");
+   card.appendChild(h("div","focus-meta",(t.liga||"Fußball")+" · "+(t.anstoss||"Anstoß offen")));
+   card.appendChild(add(h("div","focus-teams"),h("span","",t.heim),h("span","","VS"),h("span","",t.gast)));
+   card.appendChild(h("div","focus-market",(t.tipp||"Analyse verfügbar")+" · Quote "+fx(Number(t.quote||0))));
+   list.appendChild(card);
+  });
+  home.appendChild(list);
+ }
+ var note=h("p","mini","Hinweis: Der aktuelle Datenbestand enthält die ausgewählten Fußballspiele des Tagesscheins, noch nicht den vollständigen Spielplan aller Ligen.");
+ home.appendChild(note);
+ var next=h("div","hub-section-title");next.appendChild(h("h2","","Deine MrBet-Bereiche"));home.appendChild(next);
+ var actions=h("div","focus-list");
+ [["✦ KI-Tipps","Die heutigen Analysen und den Mitglieder-Tipp ansehen.","tips"],["▥ Ergebnisse & Bilanz","Vergangene Ergebnisse transparent verfolgen.","bilanz"],["⚽ Spiele im Fokus","Die ausgewählten Begegnungen des Tagesscheins ansehen.","matches"]].forEach(function(v){
+  var card=h("button","focus-card");card.type="button";card.style.textAlign="left";card.style.color="inherit";card.style.font="inherit";card.style.cursor="pointer";
+  card.appendChild(h("strong","",v[0]));card.appendChild(h("div","focus-market",v[1]));card.onclick=function(){setView(v[2])};actions.appendChild(card);
+ });
+ home.appendChild(actions);
+ matches.appendChild(h("div","hub-section-title"));matches.lastChild.appendChild(h("h2","","Spiele im Fokus"));
+ matches.appendChild(h("p","mini","Ausgewählte Begegnungen aus dem heutigen KI-Tagesschein. Der vollständige Spielplan wird in einer späteren Ausbaustufe ergänzt."));
+ if(!tips.length)matches.appendChild(h("div","hub-empty","Noch keine Spieldaten verfügbar."));
+ else{
+  var ml=h("div","focus-list");
+  tips.forEach(function(t){
+   var card=h("div","focus-card");
+   card.appendChild(h("div","focus-meta",(t.liga||"Fußball")+" · "+(t.anstoss||"Anstoß offen")+" Uhr"));
+   card.appendChild(add(h("div","focus-teams"),h("span","",t.heim),h("span","","VS"),h("span","",t.gast)));
+   card.appendChild(h("div","focus-market",(t.tipp||"KI-Auswahl")+" · Quote "+fx(Number(t.quote||0))));
+   if(t.kurz)card.appendChild(h("p","mini",t.kurz));
+   ml.appendChild(card);
+  });
+  matches.appendChild(ml);
+ }
+}
+function setView(view){
+ currentView=view;
+ document.querySelectorAll(".view-btn").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-view")===view)});
+ $("homePanel").hidden=view!=="home";
+ $("matchPanel").hidden=view!=="matches";
+ $("chips").hidden=view!=="tips";
+ $("main").hidden=view!=="tips";
+ $("mem").hidden=view!=="tips";
+ $("bil").hidden=view!=="bilanz";
+ if(view==="matches"||view==="tips")window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".view-btn").forEach(function(b){b.addEventListener("click",function(){setView(b.getAttribute("data-view"))})});
+
 $("d0").onclick=function(){day=0;render()};$("d1").onclick=function(){day=1;render()};
 $("date").textContent="📅 "+new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 function get(u){return fetch(u+"?v="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
