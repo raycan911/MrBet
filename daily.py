@@ -1,6 +1,7 @@
-"""Tagesschein: holt Fußball-Spiele + Quoten (API-Football), lässt OpenAI einen
-Kombischein mit 3 Spielen schreiben, prüft ihn, speichert tips.json + Archiv,
-trägt Ergebnisse vergangener Scheine nach und baut archiv/bilanz.json.
+"""Tagesschein: holt Fußball-Spiele, Quoten, Form, Direktvergleiche und Ausfälle
+(API-Football), berechnet Kennzahlen, lässt OpenAI daraus einen Kombischein mit
+Analysen schreiben, prüft die Analysen in einem zweiten Durchlauf gegen die Daten,
+speichert tips.json + Archiv, trägt Ergebnisse nach und baut archiv/bilanz.json.
 Schlüssel kommen NUR aus Umgebungsvariablen."""
 import os, sys, json, glob, datetime as dt
 from zoneinfo import ZoneInfo
@@ -45,9 +46,47 @@ def odds_for(fid):
     return out
 
 
+def newest_first(ms):
+    return sorted(ms, key=lambda x: x["fixture"]["timestamp"], reverse=True)
+
+
 def match_line(f):
     g = f["goals"]
-    return f'{f["teams"]["home"]["name"]} {g["home"]}:{g["away"]} {f["teams"]["away"]["name"]}'
+    d = f["fixture"]["date"][:10]
+    return f'{d}: {f["teams"]["home"]["name"]} {g["home"]}:{g["away"]} {f["teams"]["away"]["name"]}'
+
+
+def form_stats(team_id, matches):
+    st = {"n": 0, "serie": [], "tore": 0, "gegentore": 0, "btts": 0, "over25": 0}
+    for f in matches:
+        gh, ga = f["goals"]["home"], f["goals"]["away"]
+        if gh is None or ga is None:
+            continue
+        gf, gg = (gh, ga) if f["teams"]["home"]["id"] == team_id else (ga, gh)
+        st["n"] += 1
+        st["tore"] += gf
+        st["gegentore"] += gg
+        st["btts"] += int(gf > 0 and gg > 0)
+        st["over25"] += int(gh + ga > 2)
+        st["serie"].append("S" if gf > gg else "U" if gf == gg else "N")
+    st["serie"] = "-".join(st["serie"])  # neueste zuerst
+    return st
+
+
+def h2h_stats(home_id, matches):
+    st = {"n": 0, "heim_siege": 0, "remis": 0, "gast_siege": 0, "btts": 0, "over25": 0}
+    for f in matches:
+        gh, ga = f["goals"]["home"], f["goals"]["away"]
+        if gh is None or ga is None:
+            continue
+        gf, gg = (gh, ga) if f["teams"]["home"]["id"] == home_id else (ga, gh)  # Sicht des heutigen Heimteams
+        st["n"] += 1
+        st["heim_siege"] += int(gf > gg)
+        st["remis"] += int(gf == gg)
+        st["gast_siege"] += int(gf < gg)
+        st["btts"] += int(gf > 0 and gg > 0)
+        st["over25"] += int(gh + ga > 2)
+    return st
 
 
 def candidate(f):
@@ -56,6 +95,9 @@ def candidate(f):
     if "home" not in odds:
         return None
     hid, aid = f["teams"]["home"]["id"], f["teams"]["away"]["id"]
+    fh = newest_first(api("fixtures", team=hid, last=5))
+    fg = newest_first(api("fixtures", team=aid, last=5))
+    hh = newest_first(api("fixtures/headtohead", h2h=f"{hid}-{aid}", last=5))
     inj = [f'{i["player"]["name"]} ({i["team"]["name"]}): {i["player"].get("reason")}'
            for i in api("injuries", fixture=fid)][:10]
     kick = dt.datetime.fromisoformat(f["fixture"]["date"]).strftime("%H:%M")
@@ -64,38 +106,66 @@ def candidate(f):
         "anstoss_iso": f["fixture"]["date"],
         "heim": f["teams"]["home"]["name"], "gast": f["teams"]["away"]["name"],
         "quoten": odds,
-        "form_heim": [match_line(x) for x in api("fixtures", team=hid, last=5)],
-        "form_gast": [match_line(x) for x in api("fixtures", team=aid, last=5)],
-        "direktvergleich": [match_line(x) for x in api("fixtures/headtohead", h2h=f"{hid}-{aid}", last=5)],
+        "form_heim": [match_line(x) for x in fh],
+        "form_gast": [match_line(x) for x in fg],
+        "direktvergleich": [match_line(x) for x in hh],
         "verletzungen_gemeldet": inj,
+        "stats": {"form_heim": form_stats(hid, fh), "form_gast": form_stats(aid, fg),
+                  "direktvergleich": h2h_stats(hid, hh)},
     }
 
 
 SYSTEM = (
-    "Du bist Redakteur einer deutschen Tippseite. Nutze AUSSCHLIESSLICH die gelieferten Daten. "
-    "Erfinde keine Fakten, Zahlen, Verletzungen oder Statistiken. Fehlen Daten, schreibe das offen "
-    "(z. B. 'keine Verletzungsmeldungen vorliegend'). Wähle genau 3 verschiedene Spiele (fixture_id) "
-    "für einen Kombischein. Pro Spiel ein Markt aus: home, draw, away, btts, over25 "
-    "(nur Märkte, für die Quoten geliefert wurden). Bevorzuge gute Datenlage und moderate Quoten. "
-    "Nüchterner Ton, keine Gewinngarantien. Antworte nur mit JSON: "
+    "Du bist Analyst einer deutschen Tippseite. Nutze AUSSCHLIESSLICH die gelieferten Daten: Form der letzten 5 "
+    "Spiele, Direktvergleich, gemeldete Ausfälle und die daraus berechneten Kennzahlen unter 'stats' "
+    "('serie' ist neueste zuerst; S=Sieg, U=Unentschieden, N=Niederlage). Jede Aussage muss durch diese Daten "
+    "gedeckt sein und konkrete Zahlen oder Ergebnisse daraus nennen. Erfinde nichts: keine Tabellenplätze, "
+    "Spielstile, Trainerwechsel, Wetter, Motivation oder Verletzungen, die nicht in den Daten stehen. "
+    "Fehlen Daten, sage das offen (z. B. 'keine Ausfälle gemeldet, die Datenlage kann unvollständig sein'). "
+    "Wähle Spiele und Märkte nach der Datenlage. Die Quoten zeigen nur, welche Märkte angeboten werden; "
+    "nenne Quoten oder Wahrscheinlichkeiten nie als Begründung. Wähle genau 3 verschiedene Spiele (fixture_id), "
+    "pro Spiel einen Markt aus: home, draw, away, btts, over25 (nur wenn eine Quote geliefert wurde). "
+    "Nüchterner Ton, keine Gewinngarantien, keine Superlative. Antworte nur mit JSON: "
     '{"tipps":[{"fixture_id":0,"markt":"home","kurz":"1-2 Sätze","form":"","direktvergleich":"",'
     '"personal":"","risiko":"","fazit":""}]}'
 )
 
+CHECK = (
+    "Du bist Faktenprüfer. Prüfe, ob jede Aussage der Analysen durch die gelieferten Daten gedeckt ist "
+    "(Zahlen, Ergebnisse, Ausfälle). Probleme sind: erfundene Details, falsche Zahlen, Verletzungen oder Fakten "
+    "ohne Beleg in den Daten, Quoten oder Wahrscheinlichkeiten als Argument. Antworte nur mit JSON: "
+    '{"ok":true,"probleme":["..."]}  (ok=false, sobald es mindestens ein Problem gibt)'
+)
 
-def ask_openai(cands, today):
-    client = OpenAI()
-    resp = client.chat.completions.create(
+
+def chat(system, payload):
+    resp = OpenAI().chat.completions.create(
         model=MODEL, response_format={"type": "json_object"},
-        messages=[{"role": "system", "content": SYSTEM},
-                  {"role": "user", "content": json.dumps({"datum": today, "spiele": cands}, ensure_ascii=False)}])
-    return json.loads(resp.choices[0].message.content)["tipps"]
+        messages=[{"role": "system", "content": system},
+                  {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}])
+    return json.loads(resp.choices[0].message.content)
+
+
+def ask_openai(cands, today, hinweis=""):
+    payload = {"datum": today, "spiele": cands}
+    if hinweis:
+        payload["hinweis_vom_faktencheck"] = "Behebe diese Probleme: " + hinweis
+    return chat(SYSTEM, payload)["tipps"]
+
+
+def pruefen(tipps, cands):
+    by_id = {c["fixture_id"]: c for c in cands}
+    material = [{"daten": {k: v for k, v in by_id[t["fixture_id"]].items() if k != "quoten"}, "analyse": t}
+                for t in tipps if t["fixture_id"] in by_id]
+    r = chat(CHECK, {"spiele": material})
+    return r.get("ok") is True, r.get("probleme", [])
 
 
 def build(tipps, cands):
     by_id = {c["fixture_id"]: c for c in cands}
     if len(tipps) != 3 or len({t["fixture_id"] for t in tipps}) != 3:
         raise ValueError("Es müssen genau 3 verschiedene Spiele sein")
+    stand = dt.datetime.now(dt.timezone.utc).strftime("%d.%m.%Y %H:%M UTC")
     out = []
     for t in tipps:
         c = by_id.get(t["fixture_id"])
@@ -103,11 +173,13 @@ def build(tipps, cands):
             raise ValueError(f"Ungültiges Spiel oder Markt: {t.get('fixture_id')}/{t.get('markt')}")
         label = {"home": f'Sieg {c["heim"]}', "draw": "Unentschieden", "away": f'Sieg {c["gast"]}',
                  "btts": "Beide Teams treffen", "over25": "Über 2,5 Tore"}[t["markt"]]
+        fakten = {k: c[k] for k in ("form_heim", "form_gast", "direktvergleich", "verletzungen_gemeldet", "stats")}
+        fakten["stand"] = stand
         out.append({"sport": "fussball", "fixture_id": c["fixture_id"], "markt": t["markt"],
                     "liga": c["liga"], "anstoss": c["anstoss"], "anstoss_iso": c["anstoss_iso"],
                     "heim": c["heim"], "gast": c["gast"], "tipp": label,
                     "quote": c["quoten"][t["markt"]],  # Quote immer aus den API-Daten, nie von der KI
-                    "kurz": t["kurz"], "treffer": None,
+                    "kurz": t["kurz"], "treffer": None, "fakten": fakten,
                     "analyse": {k: t.get(k, "") for k in ("form", "direktvergleich", "personal", "risiko", "fazit")}})
     return out
 
@@ -204,15 +276,22 @@ def main():
     if len(cands) < 3:
         print(f"Nur {len(cands)} Spiele mit Quoten heute – kein neuer Schein, tips.json bleibt unverändert.")
         return
-    kombi = None
-    for _ in range(2):
+    kombi, hinweis = None, ""
+    for _ in range(3):
         try:
-            kombi = build(ask_openai(cands, today), cands)
-            break
+            tipps = ask_openai(cands, today, hinweis)
+            kombi = build(tipps, cands)
+            ok, probleme = pruefen(tipps, cands)
+            if ok:
+                break
+            print("Faktencheck:", probleme)
+            hinweis = "; ".join(map(str, probleme))[:1500]
+            kombi = None
         except (ValueError, KeyError, json.JSONDecodeError) as e:
             print("Prüfung fehlgeschlagen:", e)
+            kombi = None
     if not kombi:
-        sys.exit("KI-Antwort nach 2 Versuchen ungültig – tips.json bleibt unverändert.")
+        sys.exit("Analysen nach 3 Versuchen nicht faktengeprüft – tips.json bleibt unverändert.")
     data = {"datum": today, "kombi": kombi}
     speichere("tips.json", data)
     speichere(f"archiv/{today}.json", data)
