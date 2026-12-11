@@ -327,7 +327,7 @@ function formPanel(t){
  if(tips.length){
   var featured=tips[0];tippy.appendChild(h("h2","","Tipp des Tages"));
   tippy.appendChild(h("div","ls-tip-league",(featured.liga||"Fußball")+" · "+(featured.anstoss||"Anstoß offen")));
-  tippy.appendChild(h("div","ls-tip-teams",featured.heim+" <span>vs.</span> "+featured.gast));
+  var tipTeams=h("div","ls-tip-teams");tipTeams.appendChild(document.createTextNode(featured.heim+" "));tipTeams.appendChild(h("span","","vs."));tipTeams.appendChild(document.createTextNode(" "+featured.gast));tippy.appendChild(tipTeams);
   tippy.appendChild(h("div","ls-tip-market",featured.tipp||"Analyse verfügbar"));
   var odds=h("div","ls-tip-odds");odds.appendChild(h("span","","Quote"));odds.appendChild(h("strong","",Number(featured.quote)>0?"x"+fx(Number(featured.quote)):"Nicht verfügbar"));tippy.appendChild(odds);
   tippy.appendChild(h("p","ls-tip-reason",featured.kurz||"Für diese Auswahl liegt keine Kurzbegründung vor."));
