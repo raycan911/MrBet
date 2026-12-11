@@ -148,6 +148,68 @@ footer,footer a{color:#999bb5}
 @media(min-width:620px){.app{padding-left:22px;padding-right:22px}.top{margin-left:-22px;margin-right:-22px;padding-left:24px;padding-right:24px}.hub-hero{padding:25px}.hub-hero h1{font-size:2rem}}
 @media(max-width:390px){.hub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hub-stat{padding:9px}.hub-stat strong{font-size:1.08rem}}
 
+
+/* Livescore-inspired MrBet home refresh */
+:root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#697386;--line:#e4e8f0;--pu:#6046c8;--pu2:#4c37a5;color-scheme:light}
+body{background:#f4f6fa;color:#172033;font-family:Inter,"Segoe UI",system-ui,sans-serif}
+.app{max-width:1240px;padding:0 24px 120px}
+.top{margin:0 -24px;padding:15px 28px;background:#fff;color:#172033;border:0;border-bottom:1px solid #e6e9f0;border-radius:0;box-shadow:none}
+.logo{color:#172033;font-size:1.9rem;font-weight:900}.logo b{color:#6246c8}
+.days{font-size:.92rem}.day{color:#596273}.day.on{color:#6246c8;border-bottom:2px solid #6246c8}
+.dt{color:#778094}.mas{display:flex;align-items:center;gap:12px;width:auto}.mas svg{width:62px;height:62px}.bub{background:#f1edff;color:#4b378f;border:1px solid #ded5ff;border-radius:12px}
+#viewNav{background:#fff;border-bottom:1px solid #e6e9f0;padding:10px 0;top:0}
+.view-btn{background:transparent;color:#566174;border:0;border-radius:8px;padding:10px 13px}.view-btn.active{background:#eeeaff;color:#563db7}
+#homePanel,#matchPanel{color:#172033}
+.ls-welcome{margin:22px 0 18px;padding:25px 28px;background:#fff;border:1px solid #e5e9f0;border-radius:16px}
+.ls-eyebrow,.ls-card-label{font-size:.7rem;font-weight:900;letter-spacing:1.2px;color:#6b55c6}
+.ls-welcome h1{font-size:clamp(1.55rem,3vw,2.2rem);letter-spacing:-.7px;margin:6px 0;color:#172033}
+.ls-welcome p{margin:0;color:#657084}
+.ls-metrics{display:flex;gap:30px;margin-top:20px;padding-top:16px;border-top:1px solid #edf0f5;flex-wrap:wrap}
+.ls-metric strong{display:block;font-size:1.25rem;color:#172033}.ls-metric span{font-size:.76rem;color:#7a8495}
+.ls-home-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.85fr);gap:20px;align-items:start}
+.ls-main-column,.ls-side-column{min-width:0}
+.ls-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 12px}
+.ls-heading h2{font-size:1.22rem;margin:0;color:#172033}.ls-muted{font-size:.74rem;color:#818b9b}
+.ls-filters{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px}
+.ls-filter{white-space:nowrap;border:1px solid #e1e5ed;background:#fff;color:#536075;border-radius:7px;padding:7px 11px;font:inherit;font-size:.78rem;font-weight:750;cursor:pointer}
+.ls-filter.active{background:#eeeaff;border-color:#cfc4ff;color:#533bb4}
+.ls-league{background:#fff;border:1px solid #e4e8ef;border-radius:11px;margin:0 0 12px;overflow:hidden}
+.ls-league-head{display:flex;align-items:center;gap:9px;padding:11px 14px;background:#f8f9fc;border-bottom:1px solid #e9edf3;font-size:.79rem}
+.ls-country{color:#788397}.ls-league-head strong{color:#273247}.ls-count{margin-left:auto;color:#8a93a2;font-size:.72rem}
+.ls-match-row{display:grid;grid-template-columns:58px minmax(0,1fr) 48px;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid #f0f2f6;position:relative}
+.ls-match-row:last-child{border-bottom:0}
+.ls-time{font-size:.78rem;color:#687487;font-variant-numeric:tabular-nums}
+.ls-teams{display:grid;gap:3px;min-width:0;font-size:.86rem;color:#273247}.ls-teams strong{font-weight:700;overflow-wrap:anywhere}
+.ls-score{text-align:center;font-weight:850;font-size:.88rem;color:#303b50;font-variant-numeric:tabular-nums}
+.ls-match-info{grid-column:2/3;font-size:.7rem;color:#8791a1;margin-top:-7px}
+.ls-tip-link{grid-column:3;grid-row:1/3;border:0;background:#f0edff;color:#5a43b7;border-radius:6px;padding:6px;font-size:.68rem;font-weight:800;cursor:pointer}
+.ls-data-note{font-size:.72rem;color:#8a93a2;line-height:1.5;margin:10px 2px 20px}
+.ls-empty{background:#fff;border:1px dashed #d7dce6;color:#788397;padding:22px;border-radius:10px;font-size:.86rem}
+.ls-tippy{background:#fff;border:1px solid #e4e8ef;border-radius:14px;padding:18px;box-shadow:0 5px 18px #17203308}
+.ls-tippy-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ls-tippy-tag{font-size:.7rem;letter-spacing:1px;font-weight:900;color:#6a52c4}
+.ls-tippy-avatar{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#ffdf70;color:#6044b7;font-weight:1000;font-size:1.35rem;border:3px solid #6b50c6}
+.ls-tippy h2{font-size:1.25rem;margin:0 0 10px;color:#1b2435}
+.ls-tip-league{font-size:.72rem;color:#818b9b;margin-bottom:8px}
+.ls-tip-teams{font-size:1rem;font-weight:850;color:#202b3d;line-height:1.4}.ls-tip-teams span{color:#9ba3b1;font-size:.78rem;font-weight:600}
+.ls-tip-market{margin-top:13px;background:#f3f0ff;color:#4e399f;border-radius:8px;padding:10px 12px;font-weight:800;font-size:.88rem}
+.ls-tip-odds{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #edf0f4;color:#758094;font-size:.78rem}
+.ls-tip-odds strong{font-size:1rem;color:#202a3b}
+.ls-tip-reason{font-size:.82rem;color:#596579;line-height:1.55}
+.ls-analysis{border-top:1px solid #edf0f4;padding-top:10px;font-size:.8rem;color:#586477}
+.ls-analysis summary{cursor:pointer;color:#5841b1;font-weight:800}
+.ls-analysis h4{margin:12px 0 3px;color:#293449}.ls-analysis p{margin:0;line-height:1.5}
+.ls-primary{width:100%;margin-top:13px;background:#6046c8;color:#fff;border:0;border-radius:8px;padding:11px 14px;font:inherit;font-size:.82rem;font-weight:850;cursor:pointer}
+.ls-disclaimer{font-size:.68rem;color:#8a93a2;line-height:1.45;margin:12px 0 0}
+.ls-mini-card{margin-top:12px;background:#fff;border:1px solid #e4e8ef;border-radius:12px;padding:16px}
+.ls-mini-card>strong{display:block;margin:6px 0;color:#202a3b;font-size:.96rem}
+.ls-mini-card p{font-size:.78rem;color:#697487;line-height:1.5;margin:4px 0}
+.ls-text-button{border:0;background:none;color:#6046c8;font:inherit;font-size:.78rem;font-weight:850;padding:8px 0 0;cursor:pointer}
+.ls-match-summary{background:#fff;border:1px solid #e4e8ef;border-radius:10px;overflow:hidden;margin-top:14px}
+.ls-match-summary .ls-match-row{grid-template-columns:60px minmax(0,1fr) 48px}
+@media(max-width:800px){.app{padding-left:15px;padding-right:15px}.top{margin:0 -15px;padding:13px 16px}.ls-home-grid{grid-template-columns:1fr}.ls-side-column{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ls-tippy{grid-column:1/-1}.ls-mini-card{margin-top:0}}
+@media(max-width:520px){.ls-welcome{padding:19px 17px}.ls-metrics{gap:16px}.ls-metric{min-width:calc(50% - 10px)}.ls-side-column{display:block}.ls-mini-card{margin-top:10px}.ls-match-row{grid-template-columns:48px minmax(0,1fr) 38px;gap:8px;padding:11px 9px}.ls-teams{font-size:.8rem}.ls-tip-link{font-size:.62rem;padding:5px 2px}.ls-heading{align-items:flex-start;flex-direction:column;gap:3px}.mas svg{width:50px;height:50px}.mas{gap:7px}}
+
 </style>
 </head>
 <body>
@@ -218,182 +280,75 @@ function formPanel(t){
   var seq=h("div","form-seq");
   (s.serie||"").split("-").forEach(function(v){
    var cls=v==="S"?"win":v==="N"?"loss":"draw";
-   var symbol=v==="S"?"S":v==="N"?"V":"U";
-   var item=h("span","form-result "+cls,symbol);
-   item.title=v==="S"?"Sieg":v==="N"?"Verloren":"Unentschieden";
-   seq.appendChild(item);
-  });
-  card.appendChild(seq);
-  var wins=(s.serie.match(/S/g)||[]).length,draws=(s.serie.match(/U/g)||[]).length,losses=(s.serie.match(/N/g)||[]).length;
-  card.appendChild(h("div","form-meta",wins+" S · "+draws+" U · "+losses+" V  |  Tore "+s.tore+":"+s.gegentore));
-  wrap.appendChild(card);
- });
- return wrap;
-}
-function analyse(a,t){
- var box=h("div",""),tabs=h("div","atabs"),panel=h("div","apanel");
- var T=[["📈 Form","form"],["⚔️ Duelle","direktvergleich"],["🩹 Personal","personal"],["⚠️ Risiko","risiko"]];
- function sel(i){
-  Array.prototype.forEach.call(tabs.children,function(b,j){b.className="at"+(i==j?" on":"")});
-  panel.textContent="";
-  if(i===0)panel.appendChild(formPanel(t));
-  else panel.textContent=a[T[i][1]]||"Keine Angabe.";
- }
- T.forEach(function(t,i){var b=h("button","at",t[0]);b.onclick=function(){sel(i)};tabs.appendChild(b)});
- sel(0);add(box,tabs,panel);
- if(a.fazit)box.appendChild(h("div","fazit","💡 "+a.fazit));
- return box}
-function fakten(f,t){
- if(!f)return h("span");
- var d=h("details","an"),u=h("ul"),S=f.stats||{};
- d.appendChild(h("summary","","📋 Datenbasis"));
- function li(label,arr){if(!arr||!arr.length)return;var x=h("li");x.appendChild(h("b","",label+": "));x.appendChild(document.createTextNode(arr.join(" · ")));u.appendChild(x)}
- function fs(s){return s&&s.n?[
-  s.serie+" ("+s.n+" Spiele)",
-  s.tore+":"+s.gegentore+" Tore",
-  "BTTS "+s.btts+"/"+s.n,
-  "Ü2,5 "+s.over25+"/"+s.n
- ]:[]}
- li(t.heim+" – Form",fs(S.form_heim));
- li(t.gast+" – Form",fs(S.form_gast));
- var q=S.direktvergleich;
- if(q&&q.n)li("Direktduelle",[
-  t.heim+" "+q.heim_siege+" S",
-  q.remis+" U",
-  t.gast+" "+q.gast_siege+" S",
-  "BTTS "+q.btts+"/"+q.n,
-  "Ü2,5 "+q.over25+"/"+q.n
- ]);
- li("Ausfälle",f.verletzungen_gemeldet&&f.verletzungen_gemeldet.length?f.verletzungen_gemeldet:["Keine gemeldet"]);
- d.appendChild(u);
- d.appendChild(h("p","mini","Quelle: API-Football. Daten können unvollständig sein."));
- return d}
-
-function leg(t,i){var s=spInfo(t.sport);
- return add(h("div","leg"),
-  add(h("div","lh"),h("span","sp",s[1]),h("span","",i+". "+s[2]+" · "+t.liga+" · "+t.anstoss+" Uhr")),
-  add(h("div","vs"),h("div","team",t.heim),h("div","vsb","VS"),h("div","team",t.gast)),
-  add(h("div","pr"),h("span","pk","👉 "+t.tipp),h("span","odd","⚡ x"+fx(t.quote))),
-  h("p","why",t.kurz),
-  analyse(t.analyse||{},t),fakten(t.fakten,t))}
-function countdown(el){
- var ts=DATA.kombi.map(function(t){return t.anstoss_iso?Date.parse(t.anstoss_iso):NaN}).filter(function(x){return x===x});
- if(!ts.length)return;var t0=Math.min.apply(null,ts);
- function tick(){var d=t0-Date.now();if(d<=0){el.textContent="⚽ Der erste Anpfiff ist durch";return}
-  var s=Math.floor(d/1000);el.textContent="⏱️ Erster Anpfiff in "+[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(function(n){return String(n).padStart(2,"0")}).join(":")}
- tick();timer=setInterval(tick,1000)}
-function bilanz(){
- var c=h("div","bil");c.appendChild(h("h3","","📊 Unsere Bilanz"));
- if(!BIL||!BIL.scheine){c.appendChild(h("p","mini","Die Bilanz startet, sobald die ersten Ergebnisse da sind. Wir zeigen sie vollständig, auch die schlechten Tage."));return c}
- c.appendChild(h("div","bigsm",BIL.scheine_treffer+" von "+BIL.scheine+" Scheinen getroffen ("+Math.round(100*BIL.scheine_treffer/BIL.scheine)+" %)"));
- c.appendChild(h("p","mini","Einzeltipps: "+BIL.tipps_treffer+" von "+BIL.tipps+" · Zeitraum: bis zu 30 Tage"));
- var d=h("div","dots");(BIL.verlauf||[]).forEach(function(v){var x=h("span","dot "+v.status);x.title=v.datum+": "+v.status;d.appendChild(x)});
- c.appendChild(d);c.appendChild(h("p","mini","Grün = Schein getroffen · Rosa = verloren · Grau = offen oder ungültig. Vergangene Ergebnisse sind keine Garantie."));
- return c}
-function render(){
- if(timer){clearInterval(timer);timer=null}
- $("d0").className="day"+(day==0?" on":"");$("d1").className="day"+(day==1?" on":"");
- var cs=$("chips");cs.textContent="";
- SP.forEach(function(s){var b=h("button","chip"+(s[0]===cur?" on":""),s[1]+" "+s[2]);b.onclick=function(){cur=s[0];render()};cs.appendChild(b)});
- var m=$("main");m.textContent="";var bl=$("bil");bl.textContent="";bl.appendChild(bilanz());renderHub();
- var has=DATA&&DATA.kombi&&DATA.kombi.length;
- $("bub").textContent=has?"Hi, ich bin Tippi! Heute habe ich "+DATA.kombi.length+" Spiele für dich.":"Hi, ich bin Tippi! Ich suche noch Spiele …";
- if(day==1){m.appendChild(h("div","soon","🌙 Der Kombischein für morgen erscheint am Morgen."));setView(currentView);return}
- if(!has){m.appendChild(h("div","soon","Heute ist noch kein Kombischein da. Schau später noch einmal vorbei. ⏳"));setView(currentView);return}
- var today=new Date().toLocaleDateString("sv-SE");
- if(DATA.datum!==today)m.appendChild(h("p","mini","Hinweis: Das ist der Schein vom "+DATA.datum+". Der heutige folgt in Kürze."));
- var legs=DATA.kombi.filter(function(t){return cur==="alle"||t.sport===cur});
- if(!legs.length){m.appendChild(h("div","soon","Für diese Sportart gibt es noch keine Tipps. Kommt bald! 🚧"));setView(currentView);return}
- m.appendChild(h("h3","",cur==="alle"?"⭐ Kombi des Tages · "+legs.length+" Spiele":"Tipps · "+spInfo(cur)[2]));
- var cd=h("div","cd","");m.appendChild(cd);countdown(cd);
- var tot=1;legs.forEach(function(t,i){tot*=t.quote;m.appendChild(leg(t,i+1))});
- if(cur!=="alle"){setView(currentView);return;}
- var win=h("div","big",""),sk=h("span","",""),mi=h("button","","−"),pl=h("button","","+");
- win.style.fontSize="2rem";
- function up(){sk.textContent=stake+" €";win.textContent=fx(stake*tot)+" €"}up();
- mi.onclick=function(){stake=Math.max(5,stake-5);up()};pl.onclick=function(){stake=Math.min(50,stake+5);up()};
- m.appendChild(add(h("div","tot"),h("div","lbl","Gesamtquote"),h("div","big","x"+fx(tot)),
-  h("div","lbl","Rechenbeispiel: möglicher Gewinn"),add(h("div","step"),mi,sk,pl),win,
-  h("p","mini","Nur ein Rechenbeispiel, kein Versprechen. Verliert ein Spiel, ist der Einsatz weg.")));
- var s=h("div","stats");
- [[legs.length,"Spiele"],["x"+fx(tot),"Quote"],[BIL&&BIL.scheine?BIL.scheine_treffer+"/"+BIL.scheine:"–","Scheine bisher getroffen"]].forEach(function(r){s.appendChild(add(h("div","",String(r[0])),h("small","",r[1])))});
- m.appendChild(s);
- m.appendChild(h("p","mini","Die Quote ist keine Wahrscheinlichkeit. Je mehr Spiele im Schein, desto höher die Quote, aber desto geringer die Chance, dass alle eintreffen. Verliert ein Spiel, ist der ganze Schein verloren."));
- setView(currentView);
-}
-
-function renderHub(){
+   var symbol=v==="S"?"S":v=function renderHub(){
  var home=$("homePanel"),matches=$("matchPanel");home.textContent="";matches.textContent="";
  var tips=DATA&&Array.isArray(DATA.kombi)?DATA.kombi:[];
- var completed=BIL&&Number(BIL.scheine)||0;
- var hit=BIL&&Number(BIL.scheine_treffer)||0;
- var hero=h("div","hub-hero");
- hero.appendChild(h("div","hub-kicker","MrBet · Dein täglicher Sportüberblick"));
- hero.appendChild(h("h1","", "Sport verstehen. Spiele entdecken."));
- hero.appendChild(h("p","", "KI-gestützte Analysen, ausgewählte Spiele und eine transparente Bilanz – alles an einem Ort."));
- var matchRows=MATCHES&&Array.isArray(MATCHES.spiele)?MATCHES.spiele:[];
- var grid=h("div","hub-grid");
- [[String(tips.length),"KI-Tipps heute"],[String(matchRows.length||tips.length),"Spiele im Fokus"],[completed?hit+"/"+completed:"–","Scheine getroffen"]].forEach(function(v){
-  var box=h("div","hub-stat");box.appendChild(h("strong","",v[0]));box.appendChild(h("span","",v[1]));grid.appendChild(box);
- });
- hero.appendChild(grid);home.appendChild(hero);
- var sh=h("div","hub-section-title");sh.appendChild(h("h2","","Heute im Fokus"));
- var go=h("a","hub-link","Alle Spiele →");go.href="#matchPanel";go.onclick=function(e){e.preventDefault();setView("matches")};sh.appendChild(go);home.appendChild(sh);
- if(!tips.length){home.appendChild(h("div","hub-empty","Der heutige Spielüberblick wird geladen. Sobald Tagesdaten vorliegen, erscheinen hier die ausgewählten Spiele."))}
- else{
-  var list=h("div","focus-list");
-  tips.slice(0,3).forEach(function(t){
-   var card=h("div","focus-card");
-   card.appendChild(h("div","focus-meta",(t.liga||"Fußball")+" · "+(t.anstoss||"Anstoß offen")));
-   card.appendChild(add(h("div","focus-teams"),h("span","",t.heim),h("span","","VS"),h("span","",t.gast)));
-   card.appendChild(h("div","focus-market",(t.tipp||"Analyse verfügbar")+" · Quote "+fx(Number(t.quote||0))));
-   list.appendChild(card);
-  });
-  home.appendChild(list);
- }
- var note=h("p","mini",matchRows.length
-  ?"Match Center: "+matchRows.length+" Spiele aus den hinterlegten Wettbewerben. Datenquelle: API-Football."
-  :"Der vollständige Spielplan wird mit der nächsten täglichen Datenaktualisierung ergänzt.");
- home.appendChild(note);
- var next=h("div","hub-section-title");next.appendChild(h("h2","","Deine MrBet-Bereiche"));home.appendChild(next);
- var actions=h("div","focus-list");
- [["✦ KI-Tipps","Die heutigen Analysen und den Mitglieder-Tipp ansehen.","tips"],["▥ Ergebnisse & Bilanz","Vergangene Ergebnisse transparent verfolgen.","bilanz"],["⚽ Spiele im Fokus","Die ausgewählten Begegnungen des Tagesscheins ansehen.","matches"]].forEach(function(v){
-  var card=h("button","focus-card");card.type="button";card.style.textAlign="left";card.style.color="inherit";card.style.font="inherit";card.style.cursor="pointer";
-  card.appendChild(h("strong","",v[0]));card.appendChild(h("div","focus-market",v[1]));card.onclick=function(){setView(v[2])};actions.appendChild(card);
- });
- home.appendChild(actions);
- var communityCard=h("button","focus-card");communityCard.type="button";communityCard.style.textAlign="left";communityCard.style.color="inherit";communityCard.style.font="inherit";communityCard.style.cursor="pointer";communityCard.appendChild(h("strong","","◎ Community-Umfrage"));communityCard.appendChild(h("div","focus-market","Stimme ab und sieh, wie die Community entscheidet."));communityCard.onclick=function(){setView("community")};home.appendChild(communityCard);
- matches.appendChild(h("div","hub-section-title"));matches.lastChild.appendChild(h("h2","","Match Center · Fußball"));
- var snapshot=matchRows.length>0;
+ var rows=MATCHES&&Array.isArray(MATCHES.spiele)?MATCHES.spiele:[];
+ var completed=BIL&&Number(BIL.scheine)||0,hit=BIL&&Number(BIL.scheine_treffer)||0;
+ var tipById={};tips.forEach(function(t){tipById[String(t.fixture_id)]=t});
  var stamp=MATCHES&&MATCHES.stand?new Date(MATCHES.stand).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"}):"";
- matches.appendChild(h("p","mini",snapshot
-  ?"Spielplan der hinterlegten Wettbewerbe. Datenstand: "+stamp+". Dies ist eine tägliche Momentaufnahme, keine Live-Anzeige."
-  :"Der vollständige Spielplan wird nach der nächsten täglichen Datenaktualisierung angezeigt. Bis dahin siehst du die Spiele aus dem aktuellen KI-Tagesschein."));
- var rows=snapshot?matchRows:tips.map(function(t){return {liga:t.liga,anstoss:t.anstoss,heim:t.heim,gast:t.gast,status:"NS",status_text:"Ausgewähltes Spiel",fixture_id:t.fixture_id}});
- var filters=[["alle","Alle"],["NS","Anstehend"],["LIVE","Laufend"],["FT","Beendet"],["sonstige","Weitere"]];
- var fb=h("div","match-filters");
+ var today=new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"});
+ var hero=h("section","ls-welcome");
+ hero.appendChild(h("div","ls-eyebrow","MRBET SPORT CENTER · "+today.toUpperCase()));
+ hero.appendChild(h("h1","","Der Spieltag. Analysiert von Tippy."));
+ hero.appendChild(h("p","","Alle wichtigen Fußballspiele im Überblick – mit verständlichen KI-Analysen statt bloßer Ergebnisse."));
+ var metrics=h("div","ls-metrics");
+ [[rows.length,"Spiele im Datenstand"],[tips.length,"KI-Auswahlen heute"],[completed?hit+"/"+completed:"–","Scheine getroffen"]].forEach(function(v){var m=h("div","ls-metric");m.appendChild(h("strong","",String(v[0])));m.appendChild(h("span","",v[1]));metrics.appendChild(m)});
+ hero.appendChild(metrics);home.appendChild(hero);
+ var layout=h("div","ls-home-grid"),left=h("section","ls-main-column"),right=h("aside","ls-side-column");
+ var section=h("div","ls-heading");section.appendChild(h("h2","","Spiele heute"));section.appendChild(h("span","ls-muted",rows.length?"Datenstand "+stamp:"Tagesdaten werden geladen"));left.appendChild(section);
+ var filters=[["alle","Alle"],["NS","Anstehend"],["LIVE","Laufend"],["FT","Beendet"]];
  function statusGroup(s){if(s==="NS"||s==="TBD")return "NS";if(["1H","HT","2H","ET","BT","P","LIVE"].indexOf(s)>=0)return "LIVE";if(["FT","AET","PEN"].indexOf(s)>=0)return "FT";return "sonstige"}
- filters.forEach(function(item){
-  var count=item[0]==="alle"?rows.length:rows.filter(function(x){return statusGroup(x.status)===item[0]}).length;
-  var b=h("button","match-filter"+(matchFilter===item[0]?" active":""),item[1]+" · "+count);
-  b.type="button";b.onclick=function(){matchFilter=item[0];renderHub()};fb.appendChild(b);
- });
- matches.appendChild(fb);
+ var fb=h("div","ls-filters");
+ filters.forEach(function(item){var count=item[0]==="alle"?rows.length:rows.filter(function(x){return statusGroup(x.status)===item[0]}).length;var b=h("button","ls-filter"+(matchFilter===item[0]?" active":""),item[1]+" · "+count);b.type="button";b.onclick=function(){matchFilter=item[0];renderHub()};fb.appendChild(b)});
+ left.appendChild(fb);
  var shown=rows.filter(function(x){return matchFilter==="alle"||statusGroup(x.status)===matchFilter});
- if(!shown.length)matches.appendChild(h("div","hub-empty","Für diesen Status sind im aktuellen Datenstand keine Spiele vorhanden."));
+ if(!rows.length){left.appendChild(h("div","ls-empty","Für heute liegen noch keine Spieldaten vor. Sobald spiele.json aktualisiert wurde, erscheint hier der Spielplan."))}
+ else if(!shown.length){left.appendChild(h("div","ls-empty","Für diesen Status sind im aktuellen Datenstand keine Spiele vorhanden."))}
  else{
-  var ml=h("div","focus-list");
-  shown.forEach(function(x){
-   var card=h("div","match-card");
-   card.appendChild(h("div","match-card-meta",(x.liga||"Fußball")+" · "+(x.anstoss||"Anstoß offen")+" Uhr"));
-   card.appendChild(add(h("div","match-card-teams"),h("span","",x.heim),h("span","","VS"),h("span","",x.gast)));
-   var status=({"NS":"Anstehend","TBD":"Termin offen","1H":"1. Halbzeit","HT":"Halbzeit","2H":"2. Halbzeit","ET":"Verlängerung","BT":"Pause","P":"Elfmeterschießen","LIVE":"Live","FT":"Beendet","AET":"Nach Verlängerung beendet","PEN":"Nach Elfmeterschießen beendet","PST":"Verlegt","CANC":"Abgesagt","ABD":"Abgebrochen","AWD":"Wertung","WO":"Walkover","SUSP":"Unterbrochen","INT":"Unterbrochen"}[x.status]||x.status_text||"Status unbekannt");
-   card.appendChild(h("div","match-status",status));
-   ml.appendChild(card);
+  var groups={};shown.forEach(function(x){var key=(x.land||"International")+"|"+(x.liga||"Weitere Spiele");(groups[key]||(groups[key]=[])).push(x)});
+  Object.keys(groups).sort().forEach(function(key){
+   var parts=key.split("|"),group=h("section","ls-league");
+   var gh=h("div","ls-league-head");gh.appendChild(h("span","ls-country",parts[0]));gh.appendChild(h("strong","",parts[1]));gh.appendChild(h("span","ls-count",String(groups[key].length)+" Spiele"));group.appendChild(gh);
+   groups[key].sort(function(a,b){return String(a.anstoss||"").localeCompare(String(b.anstoss||""))}).forEach(function(x){
+    var t=tipById[String(x.fixture_id)],row=h("div","ls-match-row"),time=h("div","ls-time",x.anstoss||"– –");row.appendChild(time);
+    var teams=h("div","ls-teams");teams.appendChild(h("strong","",x.heim||"Heimteam"));teams.appendChild(h("strong","",x.gast||"Auswärtsteam"));row.appendChild(teams);
+    var score=h("div","ls-score");if(x.tore_heim!==null&&x.tore_heim!==undefined&&x.tore_gast!==null&&x.tore_gast!==undefined)score.textContent=x.tore_heim+" : "+x.tore_gast;else score.textContent=statusGroup(x.status)==="LIVE"?"LIVE":"–";row.appendChild(score);
+    var status=({"NS":"Anstehend","TBD":"Termin offen","1H":"1. Halbzeit","HT":"Halbzeit","2H":"2. Halbzeit","ET":"Verlängerung","BT":"Pause","P":"Elfmeterschießen","LIVE":"Live","FT":"Beendet","AET":"Beendet n.V.","PEN":"Beendet i.E.","PST":"Verlegt","CANC":"Abgesagt","ABD":"Abgebrochen","AWD":"Wertung","WO":"Walkover","SUSP":"Unterbrochen","INT":"Unterbrochen"}[x.status]||x.status_text||"Status unbekannt");
+    var info=h("div","ls-match-info",status+(t?" · Tippy-Tipp verfügbar":""));row.appendChild(info);
+    if(t){var open=h("button","ls-tip-link","KI-Analyse");open.type="button";open.onclick=function(){setView("tips")};row.appendChild(open)}
+    group.appendChild(row);
+   });left.appendChild(group);
   });
-  matches.appendChild(ml);
  }
- matches.appendChild(h("p","mini","Quelle: API-Football. Berücksichtigt werden die in MrBet hinterlegten Wettbewerbe: Bundesliga, 2. Bundesliga, Premier League, La Liga, Serie A, Ligue 1, Champions League und Europa League. Status und Anstoß können sich nach dem täglichen Datenstand ändern."));
+ left.appendChild(h("p","ls-data-note",rows.length?"Quelle: API-Football · Tägliche Momentaufnahme, kein Live-Ticker. Letzte Aktualisierung: "+stamp+".":"Der Spielplan wird mit der nächsten Datenaktualisierung ergänzt."));
+ var tippy=h("section","ls-tippy");
+ var tippyTop=h("div","ls-tippy-top");tippyTop.appendChild(h("div","ls-tippy-tag","✦ TIPPYS KI-ANALYSE"));tippyTop.appendChild(h("div","ls-tippy-avatar","T"));tippy.appendChild(tippyTop);
+ if(tips.length){
+  var featured=tips[0];tippy.appendChild(h("h2","","Tipp des Tages"));
+  tippy.appendChild(h("div","ls-tip-league",(featured.liga||"Fußball")+" · "+(featured.anstoss||"Anstoß offen")));
+  tippy.appendChild(h("div","ls-tip-teams",featured.heim+" <span>vs.</span> "+featured.gast));
+  tippy.appendChild(h("div","ls-tip-market",featured.tipp||"Analyse verfügbar"));
+  var odds=h("div","ls-tip-odds");odds.appendChild(h("span","","Quote"));odds.appendChild(h("strong","",Number(featured.quote)>0?"x"+fx(Number(featured.quote)):"Nicht verfügbar"));tippy.appendChild(odds);
+  tippy.appendChild(h("p","ls-tip-reason",featured.kurz||"Für diese Auswahl liegt keine Kurzbegründung vor."));
+  var analysis=featured.analyse||{};
+  var detail=h("details","ls-analysis");detail.appendChild(h("summary","","Warum dieser Tipp?"));
+  [["Form",analysis.form],["Direktvergleich",analysis.direktvergleich],["Personal",analysis.personal],["Risiko",analysis.risiko]].forEach(function(v){if(v[1]){detail.appendChild(h("h4","",v[0]));detail.appendChild(h("p","",v[1]))}});
+  tippy.appendChild(detail);
+  var all=h("button","ls-primary","Alle KI-Tipps ansehen");all.type="button";all.onclick=function(){setView("tips")};tippy.appendChild(all);
+ }else{
+  tippy.appendChild(h("h2","","Tippy prüft den Spieltag"));
+  tippy.appendChild(h("p","","Sobald die tägliche KI-Auswertung vorliegt, findest du hier den ausgewählten Tipp mit Quote, Begründung und Risiko-Einschätzung."));
+ }
+ tippy.appendChild(h("p","ls-disclaimer","Keine sichere Wette. Quoten und Analysen sind Momentaufnahmen und keine Gewinnversprechen."));
+ right.appendChild(tippy);
+ var bilan=h("section","ls-mini-card");bilan.appendChild(h("div","ls-card-label","TRANSPARENTE BILANZ"));bilan.appendChild(h("strong","",completed?hit+" / "+completed:"Noch keine abgeschlossenen Scheine"));bilan.appendChild(h("p","","Wir zeigen Treffer und Fehlschläge nachvollziehbar – ohne Gewinnversprechen."));var bilLink=h("button","ls-text-button","Zur vollständigen Bilanz →");bilLink.type="button";bilLink.onclick=function(){setView("bilanz")};bilan.appendChild(bilLink);right.appendChild(bilan);
+ var community=h("section","ls-mini-card");community.appendChild(h("div","ls-card-label","MRBET COMMUNITY"));community.appendChild(h("strong","","Nicht nur zuschauen. Mitreden."));community.appendChild(h("p","","Stimme bei der aktuellen Community-Umfrage ab."));var comm=h("button","ls-text-button","Zur Community →");comm.type="button";comm.onclick=function(){setView("community")};community.appendChild(comm);right.appendChild(community);
+ layout.appendChild(left);layout.appendChild(right);home.appendChild(layout);
+ var matchTitle=h("div","ls-heading");matchTitle.appendChild(h("h2","","Match Center"));matchTitle.appendChild(h("span","ls-muted","Alle verfügbaren Begegnungen"));matches.appendChild(matchTitle);
+ matches.appendChild(h("p","ls-data-note",rows.length?"Spielplan nach Land und Wettbewerb gruppiert. Datenstand: "+stamp+".":"Aktuell sind keine Spieldaten verfügbar."));
+ var back=h("button","ls-primary","Zur Startseite");back.type="button";back.onclick=function(){setView("home")};matches.appendChild(back);
+ if(rows.length){var copy=h("div","ls-match-summary");rows.forEach(function(x){var card=h("div","ls-match-row");card.appendChild(h("div","ls-time",x.anstoss||"– –"));card.appendChild(h("div","ls-teams",x.heim+" · "+x.gast));card.appendChild(h("div","ls-score",x.tore_heim!==null&&x.tore_heim!==undefined?x.tore_heim+" : "+x.tore_gast:"–"));copy.appendChild(card)});matches.appendChild(copy)}
 }
 function renderPoll(){
  var box=$("communityPanel");box.textContent="";
