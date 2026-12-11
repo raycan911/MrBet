@@ -1,231 +1,229 @@
 {
- "datum": "2026-12-10",
+ "datum": "2026-12-11",
  "kombi": [
   {
    "sport": "fussball",
-   "fixture_id": 1636214,
-   "markt": "btts",
-   "liga": "Europa League",
-   "anstoss": "18:45",
-   "anstoss_iso": "2026-12-10T18:45:00+01:00",
-   "heim": "Anderlecht",
-   "gast": "1899 Hoffenheim",
-   "tipp": "Beide Teams treffen",
-   "quote": 1.4,
-   "kurz": "Beide Teams trafen in 2 von 5 Spielen bei Anderlecht und 3 von 5 Spielen bei 1899 Hoffenheim.",
+   "fixture_id": 1576260,
+   "markt": "home",
+   "liga": "2. Bundesliga",
+   "anstoss": "18:30",
+   "anstoss_iso": "2026-12-11T18:30:00+01:00",
+   "heim": "Arminia Bielefeld",
+   "gast": "1. FC Kaiserslautern",
+   "tipp": "Sieg Arminia Bielefeld",
+   "quote": 1.95,
+   "kurz": "Arminia Bielefeld: 2 Siege aus 5 Spielen; 1. FC Kaiserslautern kassierte 9 Gegentore in 5 Spielen.",
    "treffer": null,
    "fakten": {
     "form_heim": [
-     "2026-11-29: Antwerp 0:1 Anderlecht",
-     "2026-11-26: OFI 1:3 Anderlecht",
-     "2026-11-22: Anderlecht 1:0 OH Leuven",
-     "2026-11-08: Club Brugge KV 1:1 Anderlecht",
-     "2026-11-05: Anderlecht 2:0 Red Bull Salzburg"
+     "2026-12-04: Arminia Bielefeld 0:0 Dynamo Dresden",
+     "2026-11-29: SpVgg Greuther Fürth 0:0 Arminia Bielefeld",
+     "2026-11-20: Arminia Bielefeld 1:2 1. FC Magdeburg",
+     "2026-11-12: Arminia Bielefeld 2:1 SV Meppen",
+     "2026-11-07: Holstein Kiel 1:2 Arminia Bielefeld"
     ],
     "form_gast": [
-     "2026-12-05: SC Freiburg 1:1 1899 Hoffenheim",
-     "2026-11-29: 1899 Hoffenheim 0:4 FC Augsburg",
-     "2026-11-26: 1899 Hoffenheim 3:1 Sturm Graz",
-     "2026-11-21: Eintracht Frankfurt 1:0 1899 Hoffenheim",
-     "2026-11-08: 1899 Hoffenheim 2:1 FC Schalke 04"
+     "2026-12-05: 1. FC Kaiserslautern 3:2 SpVgg Greuther Fürth",
+     "2026-12-02: 1. FC Kaiserslautern 1:2 SC Freiburg",
+     "2026-11-28: Holstein Kiel 3:0 1. FC Kaiserslautern",
+     "2026-11-22: 1. FC Kaiserslautern 2:2 Dynamo Dresden",
+     "2026-11-07: VfL Osnabrück 0:1 1. FC Kaiserslautern"
     ],
     "direktvergleich": [
-     "2025-01-30: Anderlecht 3:4 1899 Hoffenheim"
+     "2026-05-08: 1. FC Kaiserslautern 2:0 Arminia Bielefeld",
+     "2025-12-13: Arminia Bielefeld 0:0 1. FC Kaiserslautern",
+     "2023-05-13: FC Kaiserslautern 1:2 Arminia Bielefeld",
+     "2022-11-05: Arminia Bielefeld 2:3 FC Kaiserslautern",
+     "2018-04-27: Arminia Bielefeld 3:2 FC Kaiserslautern"
     ],
-    "verletzungen_gemeldet": [
-     "T. Bentayeb (Anderlecht): Inactive",
-     "I. Camara (Anderlecht): Foot Injury",
-     "L. Hey (Anderlecht): Broken Leg",
-     "I. Koutsoupias (Anderlecht): Off the Roster",
-     "Bernardo (1899 Hoffenheim): Muscle Injury",
-     "N. De Cat (1899 Hoffenheim): Knee Injury",
-     "L. Engelns (1899 Hoffenheim): Off the Roster",
-     "V. Gendrey (1899 Hoffenheim): Ankle Injury",
-     "K. Gjasula (1899 Hoffenheim): Off the Roster",
-     "A. Hajdari (1899 Hoffenheim): Foot Injury"
-    ],
+    "verletzungen_gemeldet": [],
     "stats": {
      "form_heim": {
       "n": 5,
-      "serie": "S-S-S-U-S",
-      "tore": 8,
-      "gegentore": 2,
-      "btts": 2,
-      "over25": 1
-     },
-     "form_gast": {
-      "n": 5,
-      "serie": "U-N-S-N-S",
-      "tore": 6,
-      "gegentore": 8,
+      "serie": "U-U-N-S-S",
+      "tore": 5,
+      "gegentore": 4,
       "btts": 3,
       "over25": 3
      },
+     "form_gast": {
+      "n": 5,
+      "serie": "S-N-N-U-S",
+      "tore": 7,
+      "gegentore": 9,
+      "btts": 3,
+      "over25": 4
+     },
      "direktvergleich": {
-      "n": 1,
-      "heim_siege": 0,
-      "remis": 0,
-      "gast_siege": 1,
-      "btts": 1,
-      "over25": 1
+      "n": 5,
+      "heim_siege": 2,
+      "remis": 1,
+      "gast_siege": 2,
+      "btts": 3,
+      "over25": 3
      }
     },
-    "stand": "10.12.2026 12:25 UTC"
+    "stand": "11.12.2026 07:23 UTC"
    },
    "analyse": {
-    "form": "Anderlecht: 4 Siege, 1 Unentschieden und 0 Niederlagen in den letzten 5 ausgewerteten Spielen; 8 Tore erzielt, 2 Gegentore. 1899 Hoffenheim: 2 Siege, 1 Unentschieden und 2 Niederlagen in den letzten 5 ausgewerteten Spielen; 6 Tore erzielt, 8 Gegentore.",
-    "direktvergleich": "In 1 ausgewerteten direkten Duellen: 0 Siege des heutigen Heimteams, 0 Unentschieden und 1 Siege des heutigen Auswärtsteams; beide Teams trafen 1 Mal, über 2,5 Tore gab es 1 Mal.",
-    "personal": "Die API meldet folgende Ausfälle: T. Bentayeb (Anderlecht): Inactive; I. Camara (Anderlecht): Foot Injury; L. Hey (Anderlecht): Broken Leg; I. Koutsoupias (Anderlecht): Off the Roster",
+    "form": "Arminia Bielefeld: 2 Siege, 2 Unentschieden und 1 Niederlagen in den letzten 5 ausgewerteten Spielen; 5 Tore erzielt, 4 Gegentore. 1. FC Kaiserslautern: 2 Siege, 1 Unentschieden und 2 Niederlagen in den letzten 5 ausgewerteten Spielen; 7 Tore erzielt, 9 Gegentore.",
+    "direktvergleich": "In 5 ausgewerteten direkten Duellen: 2 Siege des heutigen Heimteams, 1 Unentschieden und 2 Siege des heutigen Auswärtsteams; beide Teams trafen 3 Mal, über 2,5 Tore gab es 3 Mal.",
+    "personal": "Für diese Partie sind in den gelieferten API-Daten keine Ausfälle gemeldet.",
     "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
-    "fazit": "Ausgewählter Markt: Beide Teams treffen. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
+    "fazit": "Ausgewählter Markt: Sieg Arminia Bielefeld. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
    }
   },
   {
    "sport": "fussball",
-   "fixture_id": 1636221,
-   "markt": "home",
-   "liga": "Europa League",
-   "anstoss": "18:45",
-   "anstoss_iso": "2026-12-10T18:45:00+01:00",
-   "heim": "AZ Alkmaar",
-   "gast": "Sturm Graz",
-   "tipp": "Sieg AZ Alkmaar",
-   "quote": 1.4,
-   "kurz": "AZ Alkmaar: 3 Siege aus 5 Spielen; Sturm Graz kassierte 10 Gegentore in 5 Spielen.",
+   "fixture_id": 1576266,
+   "markt": "over25",
+   "liga": "2. Bundesliga",
+   "anstoss": "18:30",
+   "anstoss_iso": "2026-12-11T18:30:00+01:00",
+   "heim": "1. FC Magdeburg",
+   "gast": "1. FC Nürnberg",
+   "tipp": "Über 2,5 Tore",
+   "quote": 1.44,
+   "kurz": "Über 2,5 Tore gab es in 4 von 5 Spielen bei 1. FC Magdeburg und 4 von 5 Spielen bei 1. FC Nürnberg.",
    "treffer": null,
    "fakten": {
     "form_heim": [
-     "2026-12-05: AZ Alkmaar 1:2 PSV Eindhoven",
-     "2026-11-29: PEC Zwolle 1:1 AZ Alkmaar",
-     "2026-11-26: Sparta Praha 2:4 AZ Alkmaar",
-     "2026-11-22: Sparta Rotterdam 1:5 AZ Alkmaar",
-     "2026-11-08: AZ Alkmaar 4:3 Groningen"
+     "2026-12-06: VfL Wolfsburg 0:3 1. FC Magdeburg",
+     "2026-11-29: 1. FC Magdeburg 2:1 Energie Cottbus",
+     "2026-11-20: Arminia Bielefeld 1:2 1. FC Magdeburg",
+     "2026-11-08: 1. FC Magdeburg 4:1 FC St. Pauli",
+     "2026-10-31: SV Darmstadt 98 1:1 1. FC Magdeburg"
     ],
     "form_gast": [
-     "2026-12-06: Sturm Graz 1:0 Austria Vienna",
-     "2026-11-29: Sturm Graz 1:2 WSG Wattens",
-     "2026-11-26: 1899 Hoffenheim 3:1 Sturm Graz",
-     "2026-11-22: SCR Altach 1:0 Sturm Graz",
-     "2026-11-08: Sturm Graz 3:4 Red Bull Salzburg"
+     "2026-12-05: 1. FC Nürnberg 1:3 VfL Bochum",
+     "2026-11-27: 1. FC Heidenheim 3:1 1. FC Nürnberg",
+     "2026-11-21: 1. FC Nürnberg 1:2 Eintracht Braunschweig",
+     "2026-11-07: 1. FC Nürnberg 2:0 SV Darmstadt 98",
+     "2026-11-01: FC St. Pauli 1:3 1. FC Nürnberg"
     ],
-    "direktvergleich": [],
-    "verletzungen_gemeldet": [
-     "J. Hornkamp (AZ Alkmaar): Injury",
-     "A. Oufkir (AZ Alkmaar): Injury",
-     "S. Resink (AZ Alkmaar): Knee Injury - ACL",
-     "L. Schouten (AZ Alkmaar): Injury",
-     "K. Smit (AZ Alkmaar): Groin Injury",
-     "Weslley Patati (AZ Alkmaar): Injury",
-     "N. Geyrhofer (Sturm Graz): Off the Roster",
-     "L. Grgic (Sturm Graz): Knee Injury - ACL",
-     "A. Kayombo (Sturm Graz): Off the Roster",
-     "D. Khudyakov (Sturm Graz): Leg Injury"
+    "direktvergleich": [
+     "2026-04-26: 1. FC Nürnberg 1:0 1. FC Magdeburg",
+     "2025-11-29: 1. FC Magdeburg 3:0 1. FC Nürnberg",
+     "2025-02-08: 1. FC Magdeburg 3:4 1. FC Nürnberg",
+     "2024-08-31: 1. FC Nürnberg 0:4 1. FC Magdeburg",
+     "2024-03-09: FC Magdeburg 0:1 FC Nurnberg"
     ],
+    "verletzungen_gemeldet": [],
     "stats": {
      "form_heim": {
       "n": 5,
-      "serie": "N-U-S-S-S",
-      "tore": 15,
-      "gegentore": 9,
-      "btts": 5,
+      "serie": "S-S-S-S-U",
+      "tore": 12,
+      "gegentore": 4,
+      "btts": 4,
       "over25": 4
      },
      "form_gast": {
       "n": 5,
-      "serie": "S-N-N-N-N",
-      "tore": 6,
-      "gegentore": 10,
-      "btts": 3,
-      "over25": 3
-     },
-     "direktvergleich": {
-      "n": 0,
-      "heim_siege": 0,
-      "remis": 0,
-      "gast_siege": 0,
-      "btts": 0,
-      "over25": 0
-     }
-    },
-    "stand": "10.12.2026 12:25 UTC"
-   },
-   "analyse": {
-    "form": "AZ Alkmaar: 3 Siege, 1 Unentschieden und 1 Niederlagen in den letzten 5 ausgewerteten Spielen; 15 Tore erzielt, 9 Gegentore. Sturm Graz: 1 Siege, 0 Unentschieden und 4 Niederlagen in den letzten 5 ausgewerteten Spielen; 6 Tore erzielt, 10 Gegentore.",
-    "direktvergleich": "Keine verwertbaren Direktvergleichsdaten vorhanden.",
-    "personal": "Die API meldet folgende Ausfälle: J. Hornkamp (AZ Alkmaar): Injury; A. Oufkir (AZ Alkmaar): Injury; S. Resink (AZ Alkmaar): Knee Injury - ACL; L. Schouten (AZ Alkmaar): Injury",
-    "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
-    "fazit": "Ausgewählter Markt: Sieg AZ Alkmaar. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
-   }
-  },
-  {
-   "sport": "fussball",
-   "fixture_id": 1636297,
-   "markt": "home",
-   "liga": "Europa League",
-   "anstoss": "18:45",
-   "anstoss_iso": "2026-12-10T18:45:00+01:00",
-   "heim": "Marseille",
-   "gast": "Celta Vigo",
-   "tipp": "Sieg Marseille",
-   "quote": 2.3,
-   "kurz": "Marseille: 4 Siege aus 5 Spielen; Celta Vigo kassierte 11 Gegentore in 5 Spielen.",
-   "treffer": null,
-   "fakten": {
-    "form_heim": [
-     "2026-12-06: Marseille 1:0 Nice",
-     "2026-11-29: Auxerre 0:2 Marseille",
-     "2026-11-26: Marseille 1:0 Levski Sofia",
-     "2026-11-22: Marseille 2:3 Le Mans",
-     "2026-11-08: Lens 1:2 Marseille"
-    ],
-    "form_gast": [
-     "2026-12-05: Barcelona 4:1 Celta Vigo",
-     "2026-12-02: Arosa 1:0 Celta Vigo",
-     "2026-11-29: Celta Vigo 1:2 Villarreal",
-     "2026-11-26: Celta Vigo 1:2 Bournemouth",
-     "2026-11-21: Real Madrid 2:1 Celta Vigo"
-    ],
-    "direktvergleich": [],
-    "verletzungen_gemeldet": [
-     "D. Cornelius (Marseille): Hip Injury",
-     "Emerson (Marseille): Knee Injury",
-     "I. Aspas (Celta Vigo): Muscle Injury",
-     "A. Nunez (Celta Vigo): Surgery"
-    ],
-    "stats": {
-     "form_heim": {
-      "n": 5,
-      "serie": "S-S-S-N-S",
+      "serie": "N-N-N-S-S",
       "tore": 8,
-      "gegentore": 4,
-      "btts": 2,
-      "over25": 2
-     },
-     "form_gast": {
-      "n": 5,
-      "serie": "N-N-N-N-N",
-      "tore": 4,
-      "gegentore": 11,
+      "gegentore": 9,
       "btts": 4,
       "over25": 4
      },
      "direktvergleich": {
-      "n": 0,
-      "heim_siege": 0,
+      "n": 5,
+      "heim_siege": 2,
       "remis": 0,
-      "gast_siege": 0,
-      "btts": 0,
-      "over25": 0
+      "gast_siege": 3,
+      "btts": 1,
+      "over25": 3
      }
     },
-    "stand": "10.12.2026 12:25 UTC"
+    "stand": "11.12.2026 07:23 UTC"
    },
    "analyse": {
-    "form": "Marseille: 4 Siege, 0 Unentschieden und 1 Niederlagen in den letzten 5 ausgewerteten Spielen; 8 Tore erzielt, 4 Gegentore. Celta Vigo: 0 Siege, 0 Unentschieden und 5 Niederlagen in den letzten 5 ausgewerteten Spielen; 4 Tore erzielt, 11 Gegentore.",
-    "direktvergleich": "Keine verwertbaren Direktvergleichsdaten vorhanden.",
-    "personal": "Die API meldet folgende Ausfälle: D. Cornelius (Marseille): Hip Injury; Emerson (Marseille): Knee Injury; I. Aspas (Celta Vigo): Muscle Injury; A. Nunez (Celta Vigo): Surgery",
+    "form": "1. FC Magdeburg: 4 Siege, 1 Unentschieden und 0 Niederlagen in den letzten 5 ausgewerteten Spielen; 12 Tore erzielt, 4 Gegentore. 1. FC Nürnberg: 2 Siege, 0 Unentschieden und 3 Niederlagen in den letzten 5 ausgewerteten Spielen; 8 Tore erzielt, 9 Gegentore.",
+    "direktvergleich": "In 5 ausgewerteten direkten Duellen: 2 Siege des heutigen Heimteams, 0 Unentschieden und 3 Siege des heutigen Auswärtsteams; beide Teams trafen 1 Mal, über 2,5 Tore gab es 3 Mal.",
+    "personal": "Für diese Partie sind in den gelieferten API-Daten keine Ausfälle gemeldet.",
     "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
-    "fazit": "Ausgewählter Markt: Sieg Marseille. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
+    "fazit": "Ausgewählter Markt: Über 2,5 Tore. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
+   }
+  },
+  {
+   "sport": "fussball",
+   "fixture_id": 1570486,
+   "markt": "btts",
+   "liga": "La Liga",
+   "anstoss": "21:00",
+   "anstoss_iso": "2026-12-11T21:00:00+01:00",
+   "heim": "Elche",
+   "gast": "Sevilla",
+   "tipp": "Beide Teams treffen",
+   "quote": 1.73,
+   "kurz": "Beide Teams trafen in 3 von 5 Spielen bei Elche und 4 von 5 Spielen bei Sevilla.",
+   "treffer": null,
+   "fakten": {
+    "form_heim": [
+     "2026-12-06: Osasuna 2:0 Elche",
+     "2026-12-01: FC Cartagena 4:3 Elche",
+     "2026-11-28: Elche 2:3 Atletico Madrid",
+     "2026-11-23: Levante 1:1 Elche",
+     "2026-11-08: Elche 0:2 Real Betis"
+    ],
+    "form_gast": [
+     "2026-12-07: Sevilla 6:1 Malaga",
+     "2026-12-03: Atlético Paso 1:8 Sevilla",
+     "2026-11-29: Real Sociedad 2:4 Sevilla",
+     "2026-11-21: Sevilla 1:1 Real Betis",
+     "2026-11-06: Sevilla 0:0 Alaves"
+    ],
+    "direktvergleich": [
+     "2026-01-19: Elche 2:2 Sevilla",
+     "2025-09-12: Sevilla 2:2 Elche",
+     "2023-05-24: Elche 1:1 Sevilla",
+     "2023-01-28: Sevilla 3:0 Elche",
+     "2022-02-11: Sevilla 2:0 Elche"
+    ],
+    "verletzungen_gemeldet": [
+     "A. Boayar (Elche): Injury",
+     "F. Buonanotte (Elche): Suspended",
+     "R. Sanchez (Elche): Groin Injury",
+     "Y. Santiago (Elche): Knee Injury",
+     "J. Carmona (Sevilla): Broken Leg",
+     "A. Gonzalez (Sevilla): Knee Injury - ACL",
+     "Marcao (Sevilla): Muscle Injury",
+     "M. Sierra (Sevilla): Shoulder Injury"
+    ],
+    "stats": {
+     "form_heim": {
+      "n": 5,
+      "serie": "N-N-N-U-N",
+      "tore": 6,
+      "gegentore": 12,
+      "btts": 3,
+      "over25": 2
+     },
+     "form_gast": {
+      "n": 5,
+      "serie": "S-S-S-U-U",
+      "tore": 19,
+      "gegentore": 5,
+      "btts": 4,
+      "over25": 3
+     },
+     "direktvergleich": {
+      "n": 5,
+      "heim_siege": 0,
+      "remis": 3,
+      "gast_siege": 2,
+      "btts": 3,
+      "over25": 3
+     }
+    },
+    "stand": "11.12.2026 07:23 UTC"
+   },
+   "analyse": {
+    "form": "Elche: 0 Siege, 1 Unentschieden und 4 Niederlagen in den letzten 5 ausgewerteten Spielen; 6 Tore erzielt, 12 Gegentore. Sevilla: 3 Siege, 2 Unentschieden und 0 Niederlagen in den letzten 5 ausgewerteten Spielen; 19 Tore erzielt, 5 Gegentore.",
+    "direktvergleich": "In 5 ausgewerteten direkten Duellen: 0 Siege des heutigen Heimteams, 3 Unentschieden und 2 Siege des heutigen Auswärtsteams; beide Teams trafen 3 Mal, über 2,5 Tore gab es 3 Mal.",
+    "personal": "Die API meldet folgende Ausfälle: A. Boayar (Elche): Injury; F. Buonanotte (Elche): Suspended; R. Sanchez (Elche): Groin Injury; Y. Santiago (Elche): Knee Injury",
+    "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
+    "fazit": "Ausgewählter Markt: Beide Teams treffen. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
    }
   }
  ]

@@ -1,0 +1,91 @@
+{
+ "datum": "2026-12-11",
+ "stand": "2026-12-11T08:23+01:00",
+ "quelle": "API-Football",
+ "spiele": [
+  {
+   "fixture_id": 1576260,
+   "datum": "2026-12-11T18:30:00+01:00",
+   "anstoss": "18:30",
+   "liga": "2. Bundesliga",
+   "land": "Germany",
+   "heim": "Arminia Bielefeld",
+   "gast": "1. FC Kaiserslautern",
+   "status": "NS",
+   "status_text": "Not Started",
+   "minute": null,
+   "tore_heim": null,
+   "tore_gast": null
+  },
+  {
+   "fixture_id": 1576266,
+   "datum": "2026-12-11T18:30:00+01:00",
+   "anstoss": "18:30",
+   "liga": "2. Bundesliga",
+   "land": "Germany",
+   "heim": "1. FC Magdeburg",
+   "gast": "1. FC Nürnberg",
+   "status": "NS",
+   "status_text": "Not Started",
+   "minute": null,
+   "tore_heim": null,
+   "tore_gast": null
+  },
+  {
+   "fixture_id": 1575253,
+   "datum": "2026-12-11T20:30:00+01:00",
+   "anstoss": "20:30",
+   "liga": "Bundesliga",
+   "land": "Germany",
+   "heim": "Hamburger SV",
+   "gast": "FC Schalke 04",
+   "status": "NS",
+   "status_text": "Not Started",
+   "minute": null,
+   "tore_heim": null,
+   "tore_gast": null
+  },
+  {
+   "fixture_id": 1550236,
+   "datum": "2026-12-11T20:45:00+01:00",
+   "anstoss": "20:45",
+   "liga": "Serie A",
+   "land": "Italy",
+   "heim": "Udinese",
+   "gast": "Frosinone",
+   "status": "NS",
+   "status_text": "Not Started",
+   "minute": null,
+   "tore_heim": null,
+   "tore_gast": null
+  },
+  {
+   "fixture_id": 1552847,
+   "datum": "2026-12-11T20:45:00+01:00",
+   "anstoss": "20:45",
+   "liga": "Ligue 1",
+   "land": "France",
+   "heim": "Auxerre",
+   "gast": "Toulouse",
+   "status": "NS",
+   "status_text": "Not Started",
+   "minute": null,
+   "tore_heim": null,
+   "tore_gast": null
+  },
+  {
+   "fixture_id": 1570486,
+   "datum": "2026-12-11T21:00:00+01:00",
+   "anstoss": "21:00",
+   "liga": "La Liga",
+   "land": "Spain",
+   "heim": "Elche",
+   "gast": "Sevilla",
+   "status": "NS",
+   "status_text": "Not Started",
+   "minute": null,
+   "tore_heim": null,
+   "tore_gast": null
+  }
+ ]
+}

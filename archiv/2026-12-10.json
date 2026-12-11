@@ -13,7 +13,7 @@
    "tipp": "Beide Teams treffen",
    "quote": 1.4,
    "kurz": "Beide Teams trafen in 2 von 5 Spielen bei Anderlecht und 3 von 5 Spielen bei 1899 Hoffenheim.",
-   "treffer": null,
+   "treffer": true,
    "fakten": {
     "form_heim": [
      "2026-11-29: Antwerp 0:1 Anderlecht",
@@ -78,7 +78,8 @@
     "personal": "Die API meldet folgende Ausfälle: T. Bentayeb (Anderlecht): Inactive; I. Camara (Anderlecht): Foot Injury; L. Hey (Anderlecht): Broken Leg; I. Koutsoupias (Anderlecht): Off the Roster",
     "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
     "fazit": "Ausgewählter Markt: Beide Teams treffen. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
-   }
+   },
+   "ergebnis": "1:4"
   },
   {
    "sport": "fussball",
@@ -92,7 +93,7 @@
    "tipp": "Sieg AZ Alkmaar",
    "quote": 1.4,
    "kurz": "AZ Alkmaar: 3 Siege aus 5 Spielen; Sturm Graz kassierte 10 Gegentore in 5 Spielen.",
-   "treffer": null,
+   "treffer": true,
    "fakten": {
     "form_heim": [
      "2026-12-05: AZ Alkmaar 1:2 PSV Eindhoven",
@@ -155,7 +156,8 @@
     "personal": "Die API meldet folgende Ausfälle: J. Hornkamp (AZ Alkmaar): Injury; A. Oufkir (AZ Alkmaar): Injury; S. Resink (AZ Alkmaar): Knee Injury - ACL; L. Schouten (AZ Alkmaar): Injury",
     "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
     "fazit": "Ausgewählter Markt: Sieg AZ Alkmaar. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
-   }
+   },
+   "ergebnis": "1:0"
   },
   {
    "sport": "fussball",
@@ -169,7 +171,7 @@
    "tipp": "Sieg Marseille",
    "quote": 2.3,
    "kurz": "Marseille: 4 Siege aus 5 Spielen; Celta Vigo kassierte 11 Gegentore in 5 Spielen.",
-   "treffer": null,
+   "treffer": false,
    "fakten": {
     "form_heim": [
      "2026-12-06: Marseille 1:0 Nice",
@@ -226,7 +228,8 @@
     "personal": "Die API meldet folgende Ausfälle: D. Cornelius (Marseille): Hip Injury; Emerson (Marseille): Knee Injury; I. Aspas (Celta Vigo): Muscle Injury; A. Nunez (Celta Vigo): Surgery",
     "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
     "fazit": "Ausgewählter Markt: Sieg Marseille. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
-   }
+   },
+   "ergebnis": "1:1"
   }
  ]
 }
