@@ -4,7 +4,7 @@
 MrBet ist eine deutschsprachige Sportanalyse- und Tipster-Affiliate-Plattform. Die Website zeigt täglich datenbasierte Tipps, nachvollziehbare Analysen, Quoten, eine transparente historische Bilanz und klar gekennzeichnete Affiliate-Links. Ziel ist organisches Wachstum und verantwortungsvolle Monetarisierung, nicht die Darstellung garantierter Gewinne.
 
 ## Aktueller Bestand
-- `index.html`: statisches Frontend (HTML/CSS/Vanilla JS), aktuell mit Sportfiltern für Fußball, Basketball, Eishockey und Tennis.
+- `index.html`: statisches Frontend (HTML/CSS/Vanilla JS), ausschließlich Fußball.
 - `daily.py`: tägliche Datenbeschaffung und Tippgenerierung. Der aktuelle Implementierungsstand verarbeitet ausschließlich Fußball.
 - `tips.json`: vom Generator erzeugte KI-Tipps des Tages.
 - `spiele.json`: tägliche Momentaufnahme der Fußballspiele in den hinterlegten Wettbewerben; keine Live-Daten.
@@ -33,7 +33,7 @@ MrBet ist eine deutschsprachige Sportanalyse- und Tipster-Affiliate-Plattform. D
 - Affiliate-Links stets als Werbung/Affiliate kennzeichnen. Keine stillen Änderungen an Affiliate-IDs, Partnern oder Trackingparametern.
 - Alters- und Glücksspielhinweise sowie Links zu Impressum und Datenschutz nicht entfernen oder verstecken.
 - Community-Abstimmungen sind an authentifizierte Konten gebunden; pro Konto und Umfrage ist nur eine Stimme zulässig. Ergebnisse werden nur aggregiert über RPC ausgegeben.
-- Sportarten nur dann als unterstützt anzeigen, wenn Datenbeschaffung, Analyse, Darstellung und Ergebnisprüfung für diese Sportart tatsächlich implementiert und getestet sind.
+- MrBet ist auf Fußball beschränkt. Keine anderen Sportarten in Navigation, Filtern, Datenbeschaffung oder Tipps anbieten.
 - Behandle externe API-Antworten und KI-Ausgaben als nicht vertrauenswürdige Daten und validiere sie serverseitig, bevor sie veröffentlicht werden.
 
 ## Sicherheit
