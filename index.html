@@ -457,7 +457,7 @@ document.querySelectorAll(".view-btn").forEach(function(b){b.addEventListener("c
 $("d0").onclick=function(){day=0;render()};$("d1").onclick=function(){day=1;render()};
 $("date").textContent="📅 "+new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 function get(u){return fetch(u+"?v="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
-function redirectUrl(){return location.href.split("#")[0].split("?")[0]}
+function redirectUrl(){if(location.hostname==="localhost"||location.hostname==="127.0.0.1")return "https://raycan911.github.io/MrBet/";return location.href.split("#")[0].split("?")[0]}
 function bilCard(B,title){
  var c=h("div","bil");c.appendChild(h("h3","",title));
  if(!B||!B.scheine){c.appendChild(h("p","mini","Die Bilanz startet, sobald die ersten Ergebnisse da sind. Auch schlechte Tage zeigen wir vollständig."));return c}
