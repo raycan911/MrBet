@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MrBet Club – Coins, Races & Raffles</title>
+<style>
+:root{color-scheme:dark;--bg:#090b16;--card:#15192b;--line:#393653;--ink:#f4f3ff;--muted:#a5a9c5;--purple:#8b5cf6;--gold:#f5d35e;--green:#34d399}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#302158,#090b16 55%);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:900px;margin:auto;padding:20px 16px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.logo{font-size:1.6rem;font-weight:900}.logo b{color:var(--gold)}a{color:#c4b5fd}.muted,.hint{color:var(--muted);font-size:.88rem}.panel{background:linear-gradient(145deg,#191d32,#111526);border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0}.hero{background:linear-gradient(130deg,#34215f,#171b32);border-color:#5a4789}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.stat{background:#ffffff0d;border:1px solid #ffffff18;border-radius:13px;padding:12px}.stat strong{display:block;font-size:1.45rem}.stat span{font-size:.75rem;color:var(--muted)}h1{font-size:1.8rem;margin:5px 0}h2{font-size:1.15rem;margin:0 0 10px}.btn,button{background:#25203e;color:var(--ink);border:1px solid #62518c;border-radius:11px;padding:10px 14px;font:inherit;font-weight:750;cursor:pointer}.btn.primary{background:linear-gradient(90deg,#ffb547,#f5d35e);color:#24183e;border:0}.btn:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#0e1221;color:var(--ink);font:inherit;margin:5px 0 10px}.option{display:block;width:100%;text-align:left;margin:7px 0;background:#101426;border:1px solid var(--line)}.option.selected{border-color:var(--gold)}.entry{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff12}.tag{font-size:.73rem;color:#d9caff;border:1px solid #62518c;border-radius:99px;padding:3px 8px}.notice{padding:12px;border:1px dashed #62518c;border-radius:12px;color:var(--muted);font-size:.88rem}.good{color:var(--green)}.bad{color:#fb7185}.hidden{display:none!important}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.nav a{text-decoration:none;background:#171a2c;border:1px solid var(--line);border-radius:99px;padding:8px 12px;font-size:.86rem}.raffle{border:1px solid #514779;background:#111526;border-radius:14px;padding:14px;margin:10px 0}.raffle h3{margin:0 0 4px}.raffle .prize{color:var(--gold);font-weight:800}.footer{font-size:.78rem;color:var(--muted);margin-top:24px}@media(max-width:620px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div><div class="logo">Mr<b>Bet</b> CLUB</div><div class="muted">Play · Predict · Compete</div></div><a href="index.html">← Zurück zu MrBet</a></header>
+<nav class="nav"><a href="#dashboard">Dashboard</a><a href="#race">Race</a><a href="#quiz">Daily Quiz</a><a href="#raffles">Raffles</a></nav>
+<section id="auth" class="panel"><h1>Willkommen im MrBet Club</h1><p class="muted">Melde dich mit deinem bestehenden MrBet-Konto an, um Coins zu sammeln und an kostenlosen Community-Challenges teilzunehmen.</p><button id="google" class="btn primary">Mit Google anmelden</button><div class="muted" style="margin:10px 0">oder</div><input id="email" class="field" type="email" placeholder="E-Mail-Adresse"><button id="magic" class="btn">Login-Link per E-Mail senden</button><p id="authMsg" class="hint"></p></section>
+<div id="app" class="hidden">
+<section id="dashboard" class="panel hero"><div class="row"><div><div class="tag">DEIN CLUB-PROFIL</div><h1>Dein Fortschritt</h1><div id="member" class="muted"></div></div><button id="logout">Abmelden</button></div><div class="stats" style="margin-top:15px"><div class="stat"><strong id="coins">0</strong><span>Coins</span></div><div class="stat"><strong id="xp">0</strong><span>XP</span></div><div class="stat"><strong id="level">1</strong><span>Level</span></div><div class="stat"><strong id="streak">0</strong><span>Login-Streak 🔥</span></div></div><div class="row" style="margin-top:14px"><button id="claim" class="btn primary">🎁 Tagesbonus abholen · 50 Coins</button><span id="claimMsg" class="hint"></span></div><div class="hint">Tägliche Belohnung: 50 Coins + 25 XP. Streak-Meilensteine bringen zusätzliche Coins.</div></section>
+<section class="panel"><h2>Dein Profilname</h2><div class="row"><input id="displayName" class="field" maxlength="24" placeholder="Dein Anzeigename" style="max-width:400px;margin:0"><button id="saveName">Speichern</button></div><p id="profileMsg" class="hint"></p></section>
+<section id="race" class="panel"><div class="row"><h2>🏁 Weekly Race</h2><span class="tag">KOSTENLOS</span></div><p id="raceInfo" class="muted">Lade Race …</p><button id="joinRace" class="btn primary">Am Race teilnehmen</button><h2 style="margin-top:18px">Leaderboard</h2><div id="leaderboard" class="muted">Lade Rangliste …</div></section>
+<section id="quiz" class="panel"><div class="row"><h2>🧠 Daily Sports Quiz</h2><span class="tag">1 VERSUCH PRO TAG</span></div><div id="quizBox" class="muted">Lade Quiz …</div></section>
+<section id="raffles" class="panel"><div class="row"><h2>🎟️ Club Raffles</h2><span class="tag">COINS VERWENDEN</span></div><p class="muted">Teilnahmen kosten verdiente MrBet-Coins. Teilnahmen kosten verdiente Coins. Die jeweilige Preisart und Teilnahmebedingungen werden vor dem Mitmachen angezeigt.</p><div id="raffleList">Lade Raffles …</div></section>
+<section class="panel"><h2>Letzte Coin-Bewegungen</h2><div id="ledger" class="muted">Lade Verlauf …</div></section>
+<div id="admin" class="panel hidden"><h2>⚙️ Raffle-Administration</h2><p class="muted">Neue Raffles werden als Entwurf angelegt. Alle Preisarten können veröffentlicht werden, wenn die rechtliche Freigabe für das jeweilige Raffle bestätigt wurde.</p>
+<label class="hint">Titel</label><input id="aTitle" class="field" maxlength="100" placeholder="z. B. Weekend Badge Draw">
+<label class="hint">Beschreibung</label><textarea id="aDesc" class="field" rows="2"></textarea>
+<label class="hint">Preiskategorie</label><select id="aType" class="field"><option value="virtual">Virtueller Preis</option><option value="voucher">Gutschein (Entwurf)</option><option value="physical">Sachpreis (Entwurf)</option><option value="digital">Digitaler Preis (Entwurf)</option><option value="cash">Geldpreis (Entwurf)</option></select>
+<label class="hint">Preisbezeichnung</label><input id="aPrize" class="field" placeholder="z. B. exklusives Profil-Badge">
+<div class="grid"><div><label class="hint">Coins je Teilnahme</label><input id="aCost" class="field" type="number" min="1" value="50"></div><div><label class="hint">Max. Teilnahmen pro Nutzer</label><input id="aMax" class="field" type="number" min="1" max="100" value="5"></div></div>
+<div class="grid"><div><label class="hint">Start (UTC)</label><input id="aStart" class="field" type="datetime-local"></div><div><label class="hint">Ende (UTC)</label><input id="aEnd" class="field" type="datetime-local"></div></div>
+<button id="createRaffle" class="btn primary">Raffle als Entwurf speichern</button><p id="adminMsg" class="hint"></p><div id="adminRaffles"></div></div>
+</div>
+<footer class="footer">MrBet-Coins und XP sind virtuelle Community-Punkte ohne Geldwert, Auszahlung oder Übertragbarkeit. Keine Einzahlung und kein Wettumsatz sind erforderlich. Preisverlosungen werden nur mit bestätigter rechtlicher Freigabe und veröffentlichten Teilnahmebedingungen angeboten. 18+ · Bitte spiele verantwortungsvoll.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+const URL="https://skmmfbedublrdhkkcmql.supabase.co",KEY="sb_publishable_a5DfX5Ou6s1Wt15ssrfJPA_qjZkS2IV";
+const db=window.supabase.createClient(URL,KEY);let session=null,wallet=null,race=null,quiz=null,isAdmin=false;
+const $=id=>document.getElementById(id),fmt=n=>Number(n||0).toLocaleString("de-DE");
+function msg(id,text,cls){$(id).textContent=text||"";$(id).className="hint "+(cls||"")}
+function call(name,args){return db.rpc(name,args||{}).then(r=>{if(r.error)throw r.error;return r.data})}
+function showAuth(){ $("auth").classList.toggle("hidden",!!session);$("app").classList.toggle("hidden",!session); }
+async function refresh(){
+ const uid=session.user.id;
+ const w=await db.from("club_wallets").select("*").eq("user_id",uid).maybeSingle();
+ if(w.error)throw w.error;wallet=w.data||{coins:0,xp:0,level:1,login_streak:0,last_login_reward:null};
+ const p=await db.from("club_profiles").select("display_name").eq("user_id",uid).maybeSingle();
+ $("member").textContent=session.user.email||"MrBet Member";$("displayName").value=p.data?.display_name||"";
+ $("coins").textContent=fmt(wallet.coins);$("xp").textContent=fmt(wallet.xp);$("level").textContent=wallet.level||1;$("streak").textContent=wallet.login_streak||0;
+ const today=new Date().toISOString().slice(0,10),claimed=wallet.last_login_reward===today;
+ $("claim").disabled=claimed;$("claim").textContent=claimed?"✓ Tagesbonus bereits abgeholt":"🎁 Tagesbonus abholen · 50 Coins";
+ await loadRace();await loadQuiz();await loadRaffles();await loadLedger();
+ isAdmin=await call("club_is_admin");$("admin").classList.toggle("hidden",!isAdmin);if(isAdmin)await loadAdminRaffles();
+}
+async function loadRace(){
+ const q=await db.from("club_races").select("id,title,race_type,starts_at,ends_at,status").eq("status","active").order("starts_at",{ascending:false}).limit(1).maybeSingle();
+ if(q.error)throw q.error;race=q.data;
+ if(!race){$("raceInfo").textContent="Aktuell ist kein Race aktiv.";return}
+ const e=await db.from("club_race_entries").select("race_id").eq("race_id",race.id).eq("user_id",session.user.id).maybeSingle();
+ $("raceInfo").textContent=race.title+" · Ende: "+new Date(race.ends_at).toLocaleString("de-DE");
+ $("joinRace").disabled=!!e.data;$("joinRace").textContent=e.data?"Du nimmst bereits teil":"Kostenlos am Race teilnehmen";
+ const lb=await call("club_get_leaderboard",{p_race_id:race.id});$("leaderboard").textContent="";
+ if(!lb.length){$("leaderboard").textContent="Noch keine Teilnehmer. Sei der Erste!";return}
+ lb.forEach(x=>{const row=document.createElement("div");row.className="entry";row.innerHTML="<span>#"+x.rank+" · "+escapeHtml(x.display_name)+"</span><strong>"+fmt(x.score)+" XP</strong>";$("leaderboard").appendChild(row)});
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function loadQuiz(){
+ quiz=await call("club_get_daily_quiz");const box=$("quizBox");box.textContent="";
+ const title=document.createElement("p");title.textContent=quiz.question;box.appendChild(title);
+ if(quiz.already_played){const p=document.createElement("p");p.className="good";p.textContent=quiz.is_correct?"Heute richtig beantwortet!":"Heute bereits gespielt.";box.appendChild(p);if(quiz.explanation){const ex=document.createElement("p");ex.className="hint";ex.textContent=quiz.explanation;box.appendChild(ex)}return}
+ quiz.options.forEach((v,i)=>{const b=document.createElement("button");b.className="option";b.textContent=v;b.onclick=async()=>{box.querySelectorAll("button").forEach(x=>x.disabled=true);try{const result=await call("club_submit_daily_quiz",{p_answer_index:i});msg("profileMsg",result.correct?"Richtig! +25 Coins und +100 XP":"Leider falsch – morgen gibt es eine neue Frage.",result.correct?"good":"");await refresh()}catch(e){msg("profileMsg",e.message,"bad")} };box.appendChild(b)});
+}
+async function loadRaffles(){
+ const rows=await call("club_list_raffles");const box=$("raffleList");box.textContent="";
+ if(!rows.length){box.textContent="Aktuell keine offenen Raffles.";return}
+ rows.forEach(r=>{const card=document.createElement("article");card.className="raffle";const h=document.createElement("h3");h.textContent=r.title;const d=document.createElement("p");d.className="muted";d.textContent=r.description;const prize=document.createElement("p");prize.className="prize";prize.textContent=r.prize_label+" · "+fmt(r.coin_cost)+" Coins je Teilnahme";const meta=document.createElement("p");meta.className="hint";meta.textContent=fmt(r.entry_count)+" Teilnahmen · Deine Teilnahmen: "+fmt(r.my_entries)+" · Ende "+new Date(r.ends_at).toLocaleString("de-DE");const actions=document.createElement("div");actions.className="row";const count=document.createElement("input");count.type="number";count.min="1";count.max=String(Math.min(20,r.max_entries_per_user-r.my_entries));count.value="1";count.className="field";count.style.maxWidth="100px";const btn=document.createElement("button");btn.className="btn primary";btn.textContent="Mit Coins teilnehmen";btn.disabled=r.status!=="open"||Number(count.max)<1;btn.onclick=async()=>{btn.disabled=true;try{const result=await call("club_join_raffle",{p_raffle_id:r.id,p_entries:Number(count.value)});msg("claimMsg",result.entries_added+" Teilnahme(n) hinzugefügt · "+fmt(result.coins_spent)+" Coins verwendet","good");await refresh()}catch(e){msg("claimMsg",e.message,"bad");btn.disabled=false}};actions.append(count,btn);card.append(h,d,prize,meta,actions);box.appendChild(card)});
+}
+async function loadLedger(){const q=await db.from("club_coin_ledger").select("amount,reason,created_at").eq("user_id",session.user.id).order("created_at",{ascending:false}).limit(8);const box=$("ledger");box.textContent="";(q.data||[]).forEach(x=>{const row=document.createElement("div");row.className="entry";const label=document.createElement("span");label.textContent=x.reason.replaceAll("_"," ")+" · "+new Date(x.created_at).toLocaleDateString("de-DE");const amount=document.createElement("strong");amount.textContent=(x.amount>0?"+":"")+fmt(x.amount);row.append(label,amount);box.appendChild(row)});if(!q.data?.length)box.textContent="Noch keine Coin-Bewegungen."}
+async function loadAdminRaffles(){
+ const q=await db.from("club_raffles").select("id,title,prize_type,status,ends_at").order("created_at",{ascending:false}).limit(20);const box=$("adminRaffles");box.textContent="";
+ (q.data||[]).forEach(r=>{const row=document.createElement("div");row.className="entry";const t=document.createElement("span");t.textContent=r.title+" · "+r.prize_type+" · "+r.status;const actions=document.createElement("span");
+ if(r.status==="draft"){const b=document.createElement("button");b.textContent="Als rechtlich freigegeben veröffentlichen";b.onclick=async()=>{try{await call("club_admin_publish_raffle",{p_raffle_id:r.id,p_legal_approved:true});await refresh()}catch(e){msg("adminMsg",e.message,"bad")}};actions.appendChild(b)}
+ if(r.status==="open"){const b=document.createElement("button");b.textContent="Nach Ende auslosen";b.onclick=async()=>{try{const w=await call("club_admin_draw_raffle",{p_raffle_id:r.id});msg("adminMsg","Ziehung abgeschlossen. Gewinner-ID: "+(w.winner_user_id||"Keine Teilnahmen"),"good");await refresh()}catch(e){msg("adminMsg",e.message,"bad")}};actions.appendChild(b)}
+ row.append(t,actions);box.appendChild(row)});
+}
+$("google").onclick=()=>db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href.split("#")[0]}}).then(r=>r.error&&msg("authMsg",r.error.message,"bad"));
+$("magic").onclick=async()=>{const email=$("email").value.trim();if(!email){msg("authMsg","Bitte E-Mail-Adresse eingeben.");return}const r=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split("#")[0]}});msg("authMsg",r.error?r.error.message:"Login-Link gesendet.")};
+$("logout").onclick=()=>db.auth.signOut();
+$("claim").onclick=async()=>{ $("claim").disabled=true;try{const r=await call("club_claim_daily_reward");msg("claimMsg","+"+fmt(r.coins_awarded)+" Coins · +"+fmt(r.xp_awarded)+" XP · "+r.streak+" Tage Streak","good");await refresh()}catch(e){msg("claimMsg",e.message,"bad");$("claim").disabled=false}};
+$("joinRace").onclick=async()=>{if(!race)return;try{await call("club_join_race",{p_race_id:race.id});await refresh()}catch(e){msg("raceInfo",e.message,"bad")}};
+$("saveName").onclick=async()=>{try{await call("club_admin_set_display_name",{p_display_name:$("displayName").value});msg("profileMsg","Anzeigename gespeichert.","good")}catch(e){msg("profileMsg",e.message,"bad")}};
+$("createRaffle").onclick=async()=>{try{const dt=id=>new Date($(id).value).toISOString();const id=await call("club_admin_create_raffle",{p_title:$("aTitle").value,p_description:$("aDesc").value,p_prize_type:$("aType").value,p_prize_label:$("aPrize").value,p_coin_cost:Number($("aCost").value),p_max_entries:Number($("aMax").value),p_starts_at:dt("aStart"),p_ends_at:dt("aEnd")});msg("adminMsg","Entwurf gespeichert: "+id,"good");await refresh()}catch(e){msg("adminMsg",e.message,"bad")}};
+db.auth.onAuthStateChange((_event,s)=>{session=s;showAuth();if(session)refresh().catch(e=>{console.error(e);msg("authMsg",e.message,"bad")})});
+db.auth.getSession().then(({data})=>{session=data.session;showAuth();if(session)refresh().catch(e=>{console.error(e);msg("authMsg",e.message,"bad")})});
+})();
+</script></body></html>
