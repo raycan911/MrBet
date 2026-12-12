@@ -538,6 +538,7 @@ function setView(view){
  if(view==="matches"||view==="tips"||view==="community"||view==="club")window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll(".view-btn").forEach(function(b){b.addEventListener("click",function(){setView(b.getAttribute("data-view"))})});
+ if(location.hash==="#club")setView("club");
 
 $("date").textContent="📅 "+new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 function get(u){return fetch(u+"?v="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
