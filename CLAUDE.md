@@ -31,7 +31,8 @@ MrBet ist eine deutschsprachige Sportanalyse- und Tipster-Affiliate-Plattform. D
 - Bilanzwerte ausschließlich aus tatsächlich abgeschlossenen und nachprüfbaren Ergebnissen berechnen. Offene und void Scheine korrekt ausweisen.
 - Affiliate-Links stets als Werbung/Affiliate kennzeichnen. Keine stillen Änderungen an Affiliate-IDs, Partnern oder Trackingparametern.
 - Alters- und Glücksspielhinweise sowie Links zu Impressum und Datenschutz nicht entfernen oder verstecken.
-- Community-Umfragen, Sport-Quiz und Weekly Race sind aus der aktiven Website-Oberfläche entfernt. Prediction-League-Punkte entstehen ausschließlich durch vollständig richtige Prediction-Scheine. Bestehende Race-Datenbankobjekte und historische Migrationen bleiben unangetastet.
+- Community-Umfragen, Sport-Quiz und Weekly Race sind aus der aktiven Website-Oberfläche entfernt. Prediction-League-Punkte entstehen ausschließlich durch vollständig richtige Prediction-Scheine; Club-Coins sind davon getrennt und zählen nicht zur Rangliste. Bestehende Race-Datenbankobjekte und historische Migrationen bleiben unangetastet.
+- Der Mitgliederbereich ist in `index.html` integriert. Usernames werden einmalig über `club_set_username` festgelegt und serverseitig unveränderlich gespeichert; niemals eine editierbare Username-Funktion ergänzen.
 - MrBet ist auf Fußball beschränkt. Keine anderen Sportarten in Navigation, Filtern, Datenbeschaffung oder Tipps anbieten.
 - Behandle externe API-Antworten und KI-Ausgaben als nicht vertrauenswürdige Daten und validiere sie serverseitig, bevor sie veröffentlicht werden.
 
