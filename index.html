@@ -435,42 +435,6 @@ function renderHub(){
  var back=h("button","ls-primary","Zur Startseite");back.type="button";back.onclick=function(){setView("home")};matches.appendChild(back);
  if(rows.length){var copy=h("div","ls-match-summary");rows.forEach(function(x){var card=h("div","ls-match-row");card.setAttribute("role","button");card.tabIndex=0;card.setAttribute("aria-label","Details zu "+(x.heim||"Heimteam")+" gegen "+(x.gast||"Auswärtsteam"));card.onclick=function(){showMatchDetail(x)};card.onkeydown=function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();showMatchDetail(x)}};card.appendChild(h("div","ls-time",x.anstoss||"– –"));card.appendChild(h("div","ls-teams",x.heim+" · "+x.gast));var score=x.tore_heim!==null&&x.tore_heim!==undefined&&x.tore_gast!==null&&x.tore_gast!==undefined?x.tore_heim+" : "+x.tore_gast:"–";card.appendChild(h("div","ls-score",score));copy.appendChild(card)});matches.appendChild(copy)}
 }
- box.appendChild(h("div","hub-section-title", ""));
- box.lastChild.appendChild(h("h2","","Community · Deine Stimme zählt"));
- if(!sbc){box.appendChild(h("div","hub-empty","Die Community-Funktion ist derzeit nicht erreichbar."));return}
- if(!SES){
-  var intro=h("div","poll-card");intro.appendChild(h("h3","","Werde Teil der MrBet-Community"));intro.appendChild(h("p","mini","Melde dich kostenlos an, um an der aktuellen Umfrage teilzunehmen und die Ergebnisse zu sehen."));
-  var login=h("button","btn pri poll-action","Zum Login");login.type="button";login.onclick=function(){setView("tips")};intro.appendChild(login);box.appendChild(intro);return;
- }
- if(pollBusy){box.appendChild(h("div","hub-empty","Umfrage wird geladen …"));return}
- if(POLL_ERROR){box.appendChild(h("div","hub-empty","Die Umfrage ist gerade nicht verfügbar. Bitte später erneut versuchen."));return}
- if(!POLL||!POLL.poll){box.appendChild(h("div","hub-empty","Aktuell gibt es keine aktive Umfrage. Schau bald wieder vorbei."));return}
- var p=POLL.poll,opts=Array.isArray(p.options)?p.options:[],counts=Array.isArray(POLL.counts)?POLL.counts:[],total=Number(POLL.total_votes)||0;
- var card=h("div","poll-card");card.appendChild(h("div","hub-kicker","Aktuelle Community-Umfrage"));
- card.appendChild(h("h3","",p.question||"Community-Frage"));
- card.appendChild(h("p","mini",POLL.my_vote===null||POLL.my_vote===undefined?"Wähle deine Antwort. Du kannst einmal abstimmen.":"Danke für deine Stimme! Hier siehst du das aktuelle Ergebnis."));
- opts.forEach(function(option,i){
-  var count=Number(counts[i])||0,pct=total?Math.round(count*100/total):0;
-  if(POLL.my_vote===null||POLL.my_vote===undefined){
-   var b=h("button","poll-option",String(option));b.type="button";b.disabled=pollBusy;b.onclick=function(){sendPollVote(i)};card.appendChild(b);
-  }else{
-   var row=h("div","poll-option"+(Number(POLL.my_vote)===i?" selected":""),String(option)+" · "+pct+" % ("+count+")");row.style.display="block";row.appendChild(add(h("div","poll-bar"),h("span")));row.lastChild.firstChild.style.width=pct+"%";card.appendChild(row);
-  }
- });
- if(POLL.my_vote!==null&&POLL.my_vote!==undefined)card.appendChild(h("p","poll-meta",""+total+" Stimmen insgesamt · Eine Stimme pro Konto."));
- else card.appendChild(h("p","poll-meta","Deine Stimme ist endgültig. Ergebnisse werden nach deiner Abstimmung angezeigt."));
- box.appendChild(card);
-}
- sbc.rpc("get_active_community_poll").then(function(r){
-  if(r.error){POLL=null;POLL_ERROR=true;console.error("Community-Umfrage konnte nicht geladen werden:",r.error.message)}
-  else{POLL=r.data;POLL_ERROR=false;}
-}
-function sendPollVote(optionIndex){
- if(!sbc||!SES||!POLL||!POLL.poll)return;
- sbc.rpc("vote_community_poll",{p_poll_id:POLL.poll.id,p_option_index:optionIndex}).then(function(r){
-  if(r.error){alert(r.error.message.indexOf("already voted")>=0?"Du hast bereits abgestimmt.":"Deine Stimme konnte nicht gespeichert werden. Bitte versuche es erneut.");}
-  else{POLL=r.data;POLL_ERROR=false;}
-}
 function setView(view){
  currentView=view;
  document.querySelectorAll(".view-btn").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-view")===view)});
