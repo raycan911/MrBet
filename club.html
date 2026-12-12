@@ -10,11 +10,20 @@
 </head>
 <body><main class="wrap">
 <header class="top"><div><div class="logo">Mr<b>Bet</b> CLUB</div><div class="muted">Play · Predict · Compete</div></div><a href="index.html">← Zurück zu MrBet</a></header>
-<nav class="nav"><a href="#dashboard">Dashboard</a><a href="#race">Race</a><a href="#quiz">Daily Quiz</a><a href="#raffles">Raffles</a></nav>
+<nav class="nav"><a href="#dashboard">Dashboard</a><a href="#prediction">Prediction League</a><a href="#race">Race</a><a href="#quiz">Daily Quiz</a><a href="#raffles">Raffles</a></nav>
 <section id="auth" class="panel"><h1>Willkommen im MrBet Club</h1><p class="muted">Melde dich mit deinem bestehenden MrBet-Konto an, um Coins zu sammeln und an kostenlosen Community-Challenges teilzunehmen.</p><button id="google" class="btn primary">Mit Google anmelden</button><div class="muted" style="margin:10px 0">oder</div><input id="email" class="field" type="email" placeholder="E-Mail-Adresse"><button id="magic" class="btn">Login-Link per E-Mail senden</button><p id="authMsg" class="hint"></p></section>
 <div id="app" class="hidden">
 <section id="dashboard" class="panel hero"><div class="row"><div><div class="tag">DEIN CLUB-PROFIL</div><h1>Dein Fortschritt</h1><div id="member" class="muted"></div></div><button id="logout">Abmelden</button></div><div class="stats" style="margin-top:15px"><div class="stat"><strong id="coins">0</strong><span>Coins</span></div><div class="stat"><strong id="xp">0</strong><span>XP</span></div><div class="stat"><strong id="level">1</strong><span>Level</span></div><div class="stat"><strong id="streak">0</strong><span>Login-Streak 🔥</span></div></div><div class="row" style="margin-top:14px"><button id="claim" class="btn primary">🎁 Tagesbonus abholen · 50 Coins</button><span id="claimMsg" class="hint"></span></div><div class="hint">Tägliche Belohnung: 50 Coins + 25 XP. Streak-Meilensteine bringen zusätzliche Coins.</div></section>
 <section class="panel"><h2>Dein Profilname</h2><div class="row"><input id="displayName" class="field" maxlength="24" placeholder="Dein Anzeigename" style="max-width:400px;margin:0"><button id="saveName">Speichern</button></div><p id="profileMsg" class="hint"></p></section>
+<section id="prediction" class="panel">
+ <div class="row"><h2>⚽ Prediction League</h2><span class="tag">1 SCHEIN PRO TAG</span></div>
+ <p class="muted">Stelle deinen virtuellen Tippschein aus 1 bis 10 Fußballspielen zusammen. Wähle 1 · X · 2. Nach der Abgabe ist dein Schein unveränderlich. Richtige Tipps bringen je 3 Ranglistenpunkte.</p>
+ <div id="predictionBuilder"><p class="muted">Lade heutige Spiele …</p></div>
+ <div id="predictionSlip" style="margin-top:14px"></div>
+ <div class="row" style="margin-top:18px"><h2>🏆 Rangliste</h2><select id="predictionPeriod" class="field" style="max-width:170px;margin:0"><option value="month">Dieser Monat</option><option value="all">All-Time</option></select></div>
+ <div id="predictionLeaderboard" class="muted">Lade Rangliste …</div>
+ <p class="hint">Nur virtuelle Punkte, keine Einsätze, keine Einzahlungen und keine Auszahlung. Ergebnisse werden nach dem nächsten Datenabgleich ausgewertet.</p>
+</section>
 <section id="race" class="panel"><div class="row"><h2>🏁 Weekly Race</h2><span class="tag">KOSTENLOS</span></div><p id="raceInfo" class="muted">Lade Race …</p><button id="joinRace" class="btn primary">Am Race teilnehmen</button><h2 style="margin-top:18px">Leaderboard</h2><div id="leaderboard" class="muted">Lade Rangliste …</div></section>
 <section id="quiz" class="panel"><div class="row"><h2>🧠 Daily Sports Quiz</h2><span class="tag">1 VERSUCH PRO TAG</span></div><div id="quizBox" class="muted">Lade Quiz …</div></section>
 <section id="raffles" class="panel"><div class="row"><h2>🎟️ Club Raffles</h2><span class="tag">COINS VERWENDEN</span></div><p class="muted">Teilnahmen kosten verdiente MrBet-Coins. Teilnahmen kosten verdiente Coins. Die jeweilige Preisart und Teilnahmebedingungen werden vor dem Mitmachen angezeigt.</p><div id="raffleList">Lade Raffles …</div></section>
@@ -48,7 +57,7 @@ async function refresh(){
  $("coins").textContent=fmt(wallet.coins);$("xp").textContent=fmt(wallet.xp);$("level").textContent=wallet.level||1;$("streak").textContent=wallet.login_streak||0;
  const today=new Date().toISOString().slice(0,10),claimed=wallet.last_login_reward===today;
  $("claim").disabled=claimed;$("claim").textContent=claimed?"✓ Tagesbonus bereits abgeholt":"🎁 Tagesbonus abholen · 50 Coins";
- await loadRace();await loadQuiz();await loadRaffles();await loadLedger();
+ await loadRace();await loadPrediction();await loadQuiz();await loadRaffles();await loadLedger();
  isAdmin=await call("club_is_admin");$("admin").classList.toggle("hidden",!isAdmin);if(isAdmin)await loadAdminRaffles();
 }
 async function loadRace(){
@@ -63,6 +72,80 @@ async function loadRace(){
  lb.forEach(x=>{const row=document.createElement("div");row.className="entry";row.innerHTML="<span>#"+x.rank+" · "+escapeHtml(x.display_name)+"</span><strong>"+fmt(x.score)+" XP</strong>";$("leaderboard").appendChild(row)});
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+let predictionFixtures=[],predictionPicks={},myPrediction=null;
+function predictionEl(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+async function loadPrediction(){
+ const builder=$("predictionBuilder"),slipBox=$("predictionSlip"),lb=$("predictionLeaderboard");
+ builder.textContent="Spiele werden geladen …";slipBox.textContent="";lb.textContent="Lade Rangliste …";
+ try{
+  const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Berlin",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  const [games,slip]=await Promise.all([
+   db.from("club_prediction_fixtures").select("fixture_id,match_date,kickoff,league,home_team,away_team,status").eq("match_date",today).eq("status","NS").gt("kickoff",new Date().toISOString()).order("kickoff").limit(60),
+   call("club_get_my_prediction_slip")
+  ]);
+  if(games.error)throw games.error;
+  predictionFixtures=games.data||[];myPrediction=slip;predictionPicks={};
+  if(myPrediction){renderPredictionSlip();builder.appendChild(predictionEl("div","notice","Dein Tagesschein wurde bereits abgegeben. Er ist gesperrt und kann nicht geändert oder zurückgezogen werden."));}
+  else if(!predictionFixtures.length){builder.appendChild(predictionEl("div","notice","Aktuell sind keine noch nicht gestarteten Spiele für heute verfügbar. Schau später wieder vorbei."));}
+  else{
+   builder.appendChild(predictionEl("p","hint",predictionFixtures.length+" verfügbare Spiele · Wähle mindestens 1 und höchstens 10."));
+   const list=predictionEl("div","");
+   predictionFixtures.forEach(f=>{
+    const row=predictionEl("div","entry");row.style.display="block";
+    const title=predictionEl("strong","",f.home_team+" – "+f.away_team);
+    const meta=predictionEl("div","hint",f.league+" · "+new Date(f.kickoff).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}));
+    const controls=predictionEl("div","row");controls.style.justifyContent="flex-start";controls.style.marginTop="8px";
+    [["home","1"],["draw","X"],["away","2"]].forEach(([value,label])=>{
+     const b=predictionEl("button","option",label);b.style.width="auto";b.style.minWidth="54px";b.style.textAlign="center";b.style.margin="0";
+     b.onclick=()=>{if(predictionPicks[f.fixture_id]===value){delete predictionPicks[f.fixture_id];b.classList.remove("selected")}else{predictionPicks[f.fixture_id]=value;controls.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected")}updatePredictionCount()};
+     controls.appendChild(b);
+    });
+    row.append(title,meta,controls);list.appendChild(row);
+   });
+   builder.appendChild(list);
+   const actions=predictionEl("div","row");actions.style.marginTop="14px";
+   const count=predictionEl("span","hint","0 / 10 Spiele ausgewählt");count.id="predictionCount";
+   const submit=predictionEl("button","btn primary","Tippschein endgültig abgeben");submit.id="submitPrediction";
+   submit.onclick=async()=>{
+    const picks=Object.entries(predictionPicks).map(([fixture_id,selection])=>({fixture_id:Number(fixture_id),selection}));
+    if(!picks.length){msg("claimMsg","Bitte wähle mindestens ein Spiel.");return}
+    if(!confirm("Tippschein endgültig abgeben? Danach sind keine Änderungen oder Rücknahmen möglich."))return;
+    submit.disabled=true;
+    try{await call("club_submit_prediction_slip",{p_picks:picks});msg("claimMsg","Dein Tippschein wurde verbindlich abgegeben.","good");await loadPrediction()}
+    catch(e){msg("claimMsg",e.message,"bad");submit.disabled=false}
+   };
+   actions.append(count,submit);builder.appendChild(actions);updatePredictionCount();
+  }
+  renderPredictionSlip();
+  await loadPredictionLeaderboard();
+ }catch(e){builder.textContent="Die Prediction League ist gerade nicht verfügbar. Bitte prüfe, ob die SQL-Migration bereits in Supabase ausgeführt wurde.";lb.textContent="Rangliste nicht verfügbar.";console.error(e)}
+}
+function updatePredictionCount(){
+ const n=Object.keys(predictionPicks).length;const el=$("predictionCount");if(el)el.textContent=n+" / 10 Spiele ausgewählt";
+ const b=$("submitPrediction");if(b)b.disabled=n<1||n>10;
+}
+function renderPredictionSlip(){
+ const box=$("predictionSlip");box.textContent="";
+ if(!myPrediction)return;
+ const title=predictionEl("h3","","Dein abgegebener Schein · "+new Date(myPrediction.submitted_at).toLocaleString("de-DE"));
+ const meta=predictionEl("p","hint",myPrediction.status==="settled"?"Ausgewertet · "+myPrediction.points+" Punkte · "+myPrediction.correct_picks+" richtige Tipps":"Noch nicht vollständig ausgewertet");
+ box.append(title,meta);
+ (myPrediction.picks||[]).forEach(p=>{
+  const label={home:"1 · Heimsieg",draw:"X · Unentschieden",away:"2 · Auswärtssieg"}[p.selection];
+  const result=p.home_goals===null||p.home_goals===undefined?"Ergebnis offen":p.home_goals+":"+p.away_goals;
+  const row=predictionEl("div","entry",p.home_team+" – "+p.away_team+" · "+label+" · "+result);
+  if(p.is_correct===true)row.classList.add("good");else if(p.is_correct===false)row.classList.add("bad");
+  box.appendChild(row);
+ });
+}
+async function loadPredictionLeaderboard(){
+ const period=$("predictionPeriod").value;
+ const rows=await call("club_get_prediction_leaderboard",{p_period:period});
+ const box=$("predictionLeaderboard");box.textContent="";
+ if(!rows.length){box.textContent="Noch keine ausgewerteten Tippscheine. Sei einer der Ersten!";return}
+ rows.forEach(x=>{const row=predictionEl("div","entry");row.append(predictionEl("span","","#"+x.rank+" · "+x.display_name),predictionEl("strong","",Number(x.points).toLocaleString("de-DE")+" Punkte"));box.appendChild(row)});
+}
+$("predictionPeriod").addEventListener("change",()=>loadPredictionLeaderboard().catch(e=>msg("claimMsg",e.message,"bad")));
 async function loadQuiz(){
  quiz=await call("club_get_daily_quiz");const box=$("quizBox");box.textContent="";
  const title=document.createElement("p");title.textContent=quiz.question;box.appendChild(title);

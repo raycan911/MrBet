@@ -359,6 +359,71 @@ def erstelle(cands, today, n, extra=""):
         return None
 
 
+def prediction_sync(today_fixtures):
+    """Publishes today's eligible fixtures and settles finished community picks."""
+    if not (SB_URL and SB_KEY):
+        return
+    rows = []
+    for f in today_fixtures:
+        fixture = f["fixture"]
+        status = fixture.get("status", {})
+        goals = f.get("goals", {})
+        rows.append({
+            "fixture_id": fixture["id"],
+            "match_date": fixture["date"][:10],
+            "kickoff": fixture["date"],
+            "league": LEAGUES[f["league"]["id"]],
+            "home_team": f["teams"]["home"]["name"],
+            "away_team": f["teams"]["away"]["name"],
+            "status": status.get("short", "TBD"),
+            "home_goals": goals.get("home"),
+            "away_goals": goals.get("away"),
+        })
+    if rows:
+        sb("POST", "club_prediction_fixtures?on_conflict=fixture_id", json=rows,
+           headers={"Prefer": "resolution=merge-duplicates,return=minimal"})
+    terminal = {"FT", "AET", "PEN", "PST", "CANC", "ABD", "AWD", "WO"}
+    today_results = []
+    for f in today_fixtures:
+        fixture = f.get("fixture", {})
+        status = fixture.get("status", {}).get("short")
+        if status in terminal:
+            fulltime = (f.get("score") or {}).get("fulltime") or {}
+            today_results.append({
+                "fixture_id": fixture.get("id"),
+                "status": status,
+                "home_goals": fulltime.get("home"),
+                "away_goals": fulltime.get("away"),
+            })
+    if today_results:
+        sb("POST", "rpc/club_settle_prediction_fixtures", json={"p_results": today_results})
+
+    # Refresh every not-yet-terminal fixture referenced by the community game.
+    pending = sb("GET", "club_prediction_fixtures?select=fixture_id&status=in.(NS,TBD,1H,HT,2H,ET,BT,P,LIVE)&limit=1000") or []
+    ids = [int(x["fixture_id"]) for x in pending if x.get("fixture_id")]
+    for offset in range(0, len(ids), 20):
+        batch = ids[offset:offset + 20]
+        if not batch:
+            continue
+        current = api("fixtures", ids="-".join(map(str, batch)))
+        results = []
+        for f in current:
+            fixture = f.get("fixture", {})
+            status = fixture.get("status", {}).get("short")
+            if status not in terminal:
+                continue
+            goals = f.get("score", {}).get("fulltime") or {}
+            results.append({
+                "fixture_id": fixture.get("id"),
+                "status": status,
+                "home_goals": goals.get("home"),
+                "away_goals": goals.get("away"),
+            })
+        if results:
+            sb("POST", "rpc/club_settle_prediction_fixtures", json={"p_results": results})
+    print("Prediction League: Fixtures synchronisiert und verfügbare Endergebnisse ausgewertet.")
+
+
 def main():
     today = dt.datetime.now(ZoneInfo(TZ)).date().isoformat()
     os.makedirs("archiv", exist_ok=True)
@@ -401,6 +466,10 @@ def main():
         "quelle": "API-Football",
         "spiele": snapshot,
     })
+    try:
+        prediction_sync(liga_spiele)
+    except Exception as e:
+        print("Prediction-League-Sync fehlgeschlagen:", e)
     fixtures = [f for f in liga_spiele if f["fixture"]["status"]["short"] == "NS"]
     print("Spiele in den eingestellten Ligen:", len(liga_spiele))
     print("Davon noch nicht gestartet:", len(fixtures))
