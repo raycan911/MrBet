@@ -722,7 +722,7 @@ renderHub();
   try{await loadProfile();if(profile?.username_locked){await Promise.all([loadPrediction(),loadRaffles()])}else{byId("hubPredictionBuilder").textContent="Bitte lege zuerst deinen endgültigen Username fest.";byId("hubLeaderboard").textContent="Nach der Username-Festlegung erscheint hier die Rangliste.";}}
   catch(e){authMsg(e.message||"Profil konnte nicht geladen werden.");}
  }
- db.auth.onAuthStateChange(function(_event,next){session=next;setTimeout(refresh,0)});
+ db.auth.onAuthStateChange(function(_event,next){session=next;SES=next;if(!next){MEM=null;MBIL=null;renderMember()}else{loadMember()}setTimeout(refresh,0)});
  db.auth.getSession().then(function(r){session=r.data.session;refresh()}).catch(function(e){authMsg(e.message)});
  selectTab("prediction");
 })();
