@@ -1,0 +1,232 @@
+{
+ "datum": "2026-12-12",
+ "kombi": [
+  {
+   "sport": "fussball",
+   "fixture_id": 1576262,
+   "markt": "home",
+   "liga": "2. Bundesliga",
+   "anstoss": "13:00",
+   "anstoss_iso": "2026-12-12T13:00:00+01:00",
+   "heim": "Eintracht Braunschweig",
+   "gast": "Karlsruher SC",
+   "tipp": "Sieg Eintracht Braunschweig",
+   "quote": 1.95,
+   "kurz": "Eintracht Braunschweig: 1 Siege aus 5 Spielen; Karlsruher SC kassierte 9 Gegentore in 5 Spielen.",
+   "treffer": null,
+   "fakten": {
+    "form_heim": [
+     "2026-12-06: SV Darmstadt 98 1:0 Eintracht Braunschweig",
+     "2026-11-29: Eintracht Braunschweig 1:1 VfL Wolfsburg",
+     "2026-11-21: 1. FC Nürnberg 1:2 Eintracht Braunschweig",
+     "2026-11-10: SC Paderborn 07 4:1 Eintracht Braunschweig",
+     "2026-11-06: Eintracht Braunschweig 0:0 Energie Cottbus"
+    ],
+    "form_gast": [
+     "2026-12-05: Karlsruher SC 0:1 Holstein Kiel",
+     "2026-11-28: Hertha BSC 4:0 Karlsruher SC",
+     "2026-11-22: Karlsruher SC 0:0 VfL Osnabrück",
+     "2026-11-08: VfL Bochum 3:2 Karlsruher SC",
+     "2026-10-31: Karlsruher SC 2:1 1. FC Heidenheim"
+    ],
+    "direktvergleich": [
+     "2026-01-31: Eintracht Braunschweig 1:0 Karlsruher SC",
+     "2025-08-23: Karlsruher SC 2:0 Eintracht Braunschweig",
+     "2025-02-09: Karlsruher SC 0:2 Eintracht Braunschweig",
+     "2024-09-01: Eintracht Braunschweig 1:2 Karlsruher SC",
+     "2024-02-10: Eintracht Braunschweig 2:0 Karlsruher SC"
+    ],
+    "verletzungen_gemeldet": [],
+    "stats": {
+     "form_heim": {
+      "n": 5,
+      "serie": "N-U-S-N-U",
+      "tore": 4,
+      "gegentore": 7,
+      "btts": 3,
+      "over25": 2
+     },
+     "form_gast": {
+      "n": 5,
+      "serie": "N-N-U-N-S",
+      "tore": 4,
+      "gegentore": 9,
+      "btts": 2,
+      "over25": 3
+     },
+     "direktvergleich": {
+      "n": 5,
+      "heim_siege": 3,
+      "remis": 0,
+      "gast_siege": 2,
+      "btts": 1,
+      "over25": 1
+     }
+    },
+    "stand": "12.12.2026 07:04 UTC"
+   },
+   "analyse": {
+    "form": "Eintracht Braunschweig: 1 Siege, 2 Unentschieden und 2 Niederlagen in den letzten 5 ausgewerteten Spielen; 4 Tore erzielt, 7 Gegentore. Karlsruher SC: 1 Siege, 1 Unentschieden und 3 Niederlagen in den letzten 5 ausgewerteten Spielen; 4 Tore erzielt, 9 Gegentore.",
+    "direktvergleich": "In 5 ausgewerteten direkten Duellen: 3 Siege des heutigen Heimteams, 0 Unentschieden und 2 Siege des heutigen Auswärtsteams; beide Teams trafen 1 Mal, über 2,5 Tore gab es 1 Mal.",
+    "personal": "Für diese Partie sind in den gelieferten API-Daten keine Ausfälle gemeldet.",
+    "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
+    "fazit": "Ausgewählter Markt: Sieg Eintracht Braunschweig. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
+   }
+  },
+  {
+   "sport": "fussball",
+   "fixture_id": 1576264,
+   "markt": "over25",
+   "liga": "2. Bundesliga",
+   "anstoss": "13:00",
+   "anstoss_iso": "2026-12-12T13:00:00+01:00",
+   "heim": "Hertha BSC",
+   "gast": "SV Darmstadt 98",
+   "tipp": "Über 2,5 Tore",
+   "quote": 1.4,
+   "kurz": "Über 2,5 Tore gab es in 5 von 5 Spielen bei Hertha BSC und 2 von 5 Spielen bei SV Darmstadt 98.",
+   "treffer": null,
+   "fakten": {
+    "form_heim": [
+     "2026-12-05: Hannover 96 3:3 Hertha BSC",
+     "2026-12-01: Bayern München 6:1 Hertha BSC",
+     "2026-11-28: Hertha BSC 4:0 Karlsruher SC",
+     "2026-11-22: Energie Cottbus 0:4 Hertha BSC",
+     "2026-11-07: Hertha BSC 2:1 VfL Wolfsburg"
+    ],
+    "form_gast": [
+     "2026-12-06: SV Darmstadt 98 1:0 Eintracht Braunschweig",
+     "2026-12-01: Borussia Mönchengladbach 1:2 SV Darmstadt 98",
+     "2026-11-27: VfL Bochum 2:0 SV Darmstadt 98",
+     "2026-11-20: SV Darmstadt 98 3:1 1. FC Heidenheim",
+     "2026-11-07: 1. FC Nürnberg 2:0 SV Darmstadt 98"
+    ],
+    "direktvergleich": [
+     "2026-02-01: Hertha BSC 2:2 SV Darmstadt 98",
+     "2025-08-24: SV Darmstadt 98 0:0 Hertha BSC",
+     "2025-04-12: Hertha BSC 1:1 SV Darmstadt 98",
+     "2024-11-09: SV Darmstadt 98 3:1 Hertha BSC",
+     "2018-10-30: SV Darmstadt 98 0:2 Hertha Berlin"
+    ],
+    "verletzungen_gemeldet": [],
+    "stats": {
+     "form_heim": {
+      "n": 5,
+      "serie": "U-N-S-S-S",
+      "tore": 14,
+      "gegentore": 10,
+      "btts": 3,
+      "over25": 5
+     },
+     "form_gast": {
+      "n": 5,
+      "serie": "S-S-N-S-N",
+      "tore": 6,
+      "gegentore": 6,
+      "btts": 2,
+      "over25": 2
+     },
+     "direktvergleich": {
+      "n": 5,
+      "heim_siege": 1,
+      "remis": 3,
+      "gast_siege": 1,
+      "btts": 3,
+      "over25": 2
+     }
+    },
+    "stand": "12.12.2026 07:04 UTC"
+   },
+   "analyse": {
+    "form": "Hertha BSC: 3 Siege, 1 Unentschieden und 1 Niederlagen in den letzten 5 ausgewerteten Spielen; 14 Tore erzielt, 10 Gegentore. SV Darmstadt 98: 3 Siege, 0 Unentschieden und 2 Niederlagen in den letzten 5 ausgewerteten Spielen; 6 Tore erzielt, 6 Gegentore.",
+    "direktvergleich": "In 5 ausgewerteten direkten Duellen: 1 Siege des heutigen Heimteams, 3 Unentschieden und 1 Siege des heutigen Auswärtsteams; beide Teams trafen 3 Mal, über 2,5 Tore gab es 2 Mal.",
+    "personal": "Für diese Partie sind in den gelieferten API-Daten keine Ausfälle gemeldet.",
+    "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
+    "fazit": "Ausgewählter Markt: Über 2,5 Tore. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
+   }
+  },
+  {
+   "sport": "fussball",
+   "fixture_id": 1575254,
+   "markt": "away",
+   "liga": "Bundesliga",
+   "anstoss": "15:30",
+   "anstoss_iso": "2026-12-12T15:30:00+01:00",
+   "heim": "1. FC Köln",
+   "gast": "RB Leipzig",
+   "tipp": "Sieg RB Leipzig",
+   "quote": 1.85,
+   "kurz": "RB Leipzig: 2 Siege aus 5 Spielen; 1. FC Köln kassierte 10 Gegentore in 5 Spielen.",
+   "treffer": null,
+   "fakten": {
+    "form_heim": [
+     "2026-12-05: FC Augsburg 2:0 1. FC Köln",
+     "2026-12-01: Holstein Kiel 5:2 1. FC Köln",
+     "2026-11-28: 1. FC Köln 5:0 SV Elversberg",
+     "2026-11-20: Bayern München 1:1 1. FC Köln",
+     "2026-11-08: 1. FC Köln 1:2 Bayer Leverkusen"
+    ],
+    "form_gast": [
+     "2026-12-08: Manchester United 1:1 RB Leipzig",
+     "2026-12-05: RB Leipzig 1:3 FSV Mainz 05",
+     "2026-12-02: Bayer Leverkusen 4:5 RB Leipzig",
+     "2026-11-29: SC Freiburg 2:2 RB Leipzig",
+     "2026-11-24: RB Leipzig 3:1 Lens"
+    ],
+    "direktvergleich": [
+     "2026-02-08: 1. FC Köln 1:2 RB Leipzig",
+     "2025-09-20: RB Leipzig 3:1 1. FC Köln",
+     "2024-03-15: 1. FC Köln 1:5 RB Leipzig",
+     "2023-10-28: RB Leipzig 6:0 1. FC Köln",
+     "2023-02-04: 1. FC Köln 0:0 RB Leipzig"
+    ],
+    "verletzungen_gemeldet": [
+     "A. Castro-Montes (1. FC Köln): Calf Injury",
+     "T. Dallinga (1. FC Köln): Knee Injury",
+     "T. Hubers (1. FC Köln): Knee Injury",
+     "I. Rondic (1. FC Köln): Muscle Injury",
+     "J. Schmied (1. FC Köln): Muscle Injury",
+     "E. Skhiri (1. FC Köln): Ankle Injury",
+     "R. van den Berg (1. FC Köln): Muscle Injury",
+     "M. Esteve (RB Leipzig): Face Injury",
+     "M. Guiu (RB Leipzig): Hamstring Injury",
+     "C. Lukeba (RB Leipzig): Muscle Injury"
+    ],
+    "stats": {
+     "form_heim": {
+      "n": 5,
+      "serie": "N-N-S-U-N",
+      "tore": 9,
+      "gegentore": 10,
+      "btts": 3,
+      "over25": 3
+     },
+     "form_gast": {
+      "n": 5,
+      "serie": "U-N-S-U-S",
+      "tore": 12,
+      "gegentore": 11,
+      "btts": 5,
+      "over25": 4
+     },
+     "direktvergleich": {
+      "n": 5,
+      "heim_siege": 0,
+      "remis": 1,
+      "gast_siege": 4,
+      "btts": 3,
+      "over25": 4
+     }
+    },
+    "stand": "12.12.2026 07:04 UTC"
+   },
+   "analyse": {
+    "form": "1. FC Köln: 1 Siege, 1 Unentschieden und 3 Niederlagen in den letzten 5 ausgewerteten Spielen; 9 Tore erzielt, 10 Gegentore. RB Leipzig: 2 Siege, 2 Unentschieden und 1 Niederlagen in den letzten 5 ausgewerteten Spielen; 12 Tore erzielt, 11 Gegentore.",
+    "direktvergleich": "In 5 ausgewerteten direkten Duellen: 0 Siege des heutigen Heimteams, 1 Unentschieden und 4 Siege des heutigen Auswärtsteams; beide Teams trafen 3 Mal, über 2,5 Tore gab es 4 Mal.",
+    "personal": "Die API meldet folgende Ausfälle: A. Castro-Montes (1. FC Köln): Calf Injury; T. Dallinga (1. FC Köln): Knee Injury; T. Hubers (1. FC Köln): Knee Injury; I. Rondic (1. FC Köln): Muscle Injury",
+    "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
+    "fazit": "Ausgewählter Markt: Sieg RB Leipzig. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
+   }
+  }
+ ]
+}

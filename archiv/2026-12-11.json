@@ -13,7 +13,7 @@
    "tipp": "Sieg Arminia Bielefeld",
    "quote": 1.95,
    "kurz": "Arminia Bielefeld: 2 Siege aus 5 Spielen; 1. FC Kaiserslautern kassierte 9 Gegentore in 5 Spielen.",
-   "treffer": null,
+   "treffer": false,
    "fakten": {
     "form_heim": [
      "2026-12-04: Arminia Bielefeld 0:0 Dynamo Dresden",
@@ -71,7 +71,8 @@
     "personal": "Für diese Partie sind in den gelieferten API-Daten keine Ausfälle gemeldet.",
     "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
     "fazit": "Ausgewählter Markt: Sieg Arminia Bielefeld. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
-   }
+   },
+   "ergebnis": "2:2"
   },
   {
    "sport": "fussball",
@@ -85,7 +86,7 @@
    "tipp": "Über 2,5 Tore",
    "quote": 1.44,
    "kurz": "Über 2,5 Tore gab es in 4 von 5 Spielen bei 1. FC Magdeburg und 4 von 5 Spielen bei 1. FC Nürnberg.",
-   "treffer": null,
+   "treffer": false,
    "fakten": {
     "form_heim": [
      "2026-12-06: VfL Wolfsburg 0:3 1. FC Magdeburg",
@@ -143,7 +144,8 @@
     "personal": "Für diese Partie sind in den gelieferten API-Daten keine Ausfälle gemeldet.",
     "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
     "fazit": "Ausgewählter Markt: Über 2,5 Tore. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
-   }
+   },
+   "ergebnis": "1:1"
   },
   {
    "sport": "fussball",
@@ -157,7 +159,7 @@
    "tipp": "Beide Teams treffen",
    "quote": 1.73,
    "kurz": "Beide Teams trafen in 3 von 5 Spielen bei Elche und 4 von 5 Spielen bei Sevilla.",
-   "treffer": null,
+   "treffer": false,
    "fakten": {
     "form_heim": [
      "2026-12-06: Osasuna 2:0 Elche",
@@ -224,7 +226,8 @@
     "personal": "Die API meldet folgende Ausfälle: A. Boayar (Elche): Injury; F. Buonanotte (Elche): Suspended; R. Sanchez (Elche): Groin Injury; Y. Santiago (Elche): Knee Injury",
     "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
     "fazit": "Ausgewählter Markt: Beide Teams treffen. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
-   }
+   },
+   "ergebnis": "0:0"
   }
  ]
 }
