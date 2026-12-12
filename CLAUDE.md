@@ -8,7 +8,6 @@ MrBet ist eine deutschsprachige Sportanalyse- und Tipster-Affiliate-Plattform. D
 - `daily.py`: tägliche Datenbeschaffung und Tippgenerierung. Der aktuelle Implementierungsstand verarbeitet ausschließlich Fußball.
 - `tips.json`: vom Generator erzeugte KI-Tipps des Tages.
 - `spiele.json`: tägliche Momentaufnahme der Fußballspiele in den hinterlegten Wettbewerben; keine Live-Daten.
-- `community_poll.sql`: Supabase-Schema und sichere RPC-Funktionen für Community-Umfragen.
 - `archiv/`: historische Scheine und Bilanz.
 - `.github/workflows/daily.yml`: geplanter GitHub-Actions-Lauf und Commit der Tagesdaten.
 - Hosting: GitHub Pages.
@@ -32,7 +31,7 @@ MrBet ist eine deutschsprachige Sportanalyse- und Tipster-Affiliate-Plattform. D
 - Bilanzwerte ausschließlich aus tatsächlich abgeschlossenen und nachprüfbaren Ergebnissen berechnen. Offene und void Scheine korrekt ausweisen.
 - Affiliate-Links stets als Werbung/Affiliate kennzeichnen. Keine stillen Änderungen an Affiliate-IDs, Partnern oder Trackingparametern.
 - Alters- und Glücksspielhinweise sowie Links zu Impressum und Datenschutz nicht entfernen oder verstecken.
-- Community-Abstimmungen sind an authentifizierte Konten gebunden; pro Konto und Umfrage ist nur eine Stimme zulässig. Ergebnisse werden nur aggregiert über RPC ausgegeben.
+- Community-Umfragen und Sport-Quiz sind aus der aktiven Website-Oberfläche entfernt. Bestehende Datenbankobjekte und historische Migrationen bleiben unangetastet.
 - MrBet ist auf Fußball beschränkt. Keine anderen Sportarten in Navigation, Filtern, Datenbeschaffung oder Tipps anbieten.
 - Behandle externe API-Antworten und KI-Ausgaben als nicht vertrauenswürdige Daten und validiere sie serverseitig, bevor sie veröffentlicht werden.
 
