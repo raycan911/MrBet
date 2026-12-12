@@ -114,7 +114,7 @@ async function loadPrediction(){
     try{await call("club_submit_prediction_slip",{p_picks:picks});msg("claimMsg","Dein Tippschein wurde verbindlich abgegeben.","good");await loadPrediction()}
     catch(e){msg("claimMsg",e.message,"bad");submit.disabled=false}
    };
-   actions.append(count,submit);builder.appendChild(actions);
+   actions.append(count,submit);builder.appendChild(actions);updatePredictionCount();
   }
   renderPredictionSlip();
   await loadPredictionLeaderboard();
