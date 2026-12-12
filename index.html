@@ -365,7 +365,7 @@ function renderHub(){
     var score=h("div","ls-score");if(x.tore_heim!==null&&x.tore_heim!==undefined&&x.tore_gast!==null&&x.tore_gast!==undefined)score.textContent=x.tore_heim+" : "+x.tore_gast;else score.textContent=statusGroup(x.status)==="LIVE"?"LIVE":"–";row.appendChild(score);
     var status=({"NS":"Anstehend","TBD":"Termin offen","1H":"1. Halbzeit","HT":"Halbzeit","2H":"2. Halbzeit","ET":"Verlängerung","BT":"Pause","P":"Elfmeterschießen","LIVE":"Live","FT":"Beendet","AET":"Beendet n.V.","PEN":"Beendet i.E.","PST":"Verlegt","CANC":"Abgesagt","ABD":"Abgebrochen","AWD":"Wertung","WO":"Walkover","SUSP":"Unterbrochen","INT":"Unterbrochen"}[x.status]||x.status_text||"Status unbekannt");
     var info=h("div","ls-match-info",status+(t?" · Tippy-Tipp verfügbar":""));row.appendChild(info);
-    if(t){var open=h("button","ls-tip-link","KI-Analyse");open.type="button";open.onclick=function(){setView("tips")};row.appendChild(open)}
+    if(t){var open=h("button","ls-tip-link","KI-Analyse");open.type="button";open.onclick=function(ev){ev.stopPropagation();setView("tips")};row.appendChild(open)}
     group.appendChild(row);
    });left.appendChild(group);
   });
