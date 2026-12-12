@@ -267,6 +267,35 @@ body{background:#f4f6fa;color:#172033;font-family:Inter,"Segoe UI",system-ui,san
   .ls-detail-team{font-size:.78rem}
 }
 
+
+/* Integrated MrBet member area */
+.hub-account{background:#fff;border:1px solid #e4e8ef;border-radius:14px;padding:16px;margin:16px 0;color:#172033}
+.hub-account h2,.hub-account h3{color:#172033;margin:0 0 8px}
+.hub-muted{color:#697386;font-size:.84rem}
+.hub-login-grid{display:grid;gap:9px;max-width:460px}
+.hub-input{width:100%;border:1px solid #d8deea;border-radius:9px;padding:11px 12px;font:inherit;color:#172033;background:#fff}
+.hub-action{border:0;border-radius:9px;padding:10px 14px;background:#6046c8;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.hub-action.secondary{background:#f0edff;color:#513bb0;border:1px solid #d8d0fa}
+.hub-action:disabled{opacity:.5;cursor:not-allowed}
+.hub-tabs{display:flex;gap:7px;overflow-x:auto;padding:10px 0}
+.hub-tab{white-space:nowrap;border:1px solid #e1e5ed;background:#fff;color:#536075;border-radius:8px;padding:8px 11px;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}
+.hub-tab.active{background:#eeeaff;border-color:#cfc4ff;color:#533bb4}
+.hub-section{background:#fff;border:1px solid #e4e8ef;border-radius:14px;padding:16px;margin:12px 0;color:#172033}
+.hub-section[hidden],.hub-account [hidden]{display:none!important}
+.hub-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hub-metric{background:#f6f4ff;border:1px solid #e7e1ff;border-radius:10px;padding:10px}
+.hub-metric strong{display:block;font-size:1.25rem;color:#30235f}
+.hub-metric span{font-size:.72rem;color:#697386}
+.hub-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #edf0f5}
+.hub-notice{padding:12px;border:1px dashed #c9c1e6;border-radius:10px;color:#657084;font-size:.84rem;margin:10px 0}
+.hub-good{color:#087443}.hub-bad{color:#b42318}
+.hub-game{padding:12px 0;border-bottom:1px solid #edf0f5}
+.hub-picks{display:flex;gap:7px;margin-top:8px}
+.hub-pick{min-width:48px;border:1px solid #d8d2ea;border-radius:8px;background:#f8f7fc;padding:8px;font-weight:800;color:#46358c}
+.hub-pick.selected{background:#6046c8;color:white;border-color:#6046c8}
+.hub-prize{color:#8a5a00;font-weight:800}
+@media(max-width:520px){.hub-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.hub-metric{padding:8px}.hub-metric strong{font-size:1.05rem}}
+
 </style>
 </head>
 <body>
@@ -294,9 +323,70 @@ body{background:#f4f6fa;color:#172033;font-family:Inter,"Segoe UI",system-ui,san
   <button class="view-btn" data-view="matches">⚽ Spiele</button>
   <button class="view-btn" data-view="tips">✦ KI-Tipps</button>
   <button class="view-btn" data-view="bilanz">▥ Bilanz</button>
-  <a class="view-btn" href="club.html" style="text-decoration:none">🎮 Club</a>
+  <button class="view-btn" data-view="club">👤 Mein Bereich</button>
 </nav>
 <section id="homePanel"></section>
+
+<section id="clubPanel" hidden>
+ <div class="hub-account">
+  <div id="hubAuth">
+   <h2>Dein MrBet-Konto</h2>
+   <p class="hub-muted">Melde dich an, um deinen Prediction-Tippschein abzugeben und deine Punkte in der Rangliste zu verfolgen.</p>
+   <div class="hub-login-grid">
+    <button id="hubGoogle" class="hub-action">Mit Google anmelden</button>
+    <label class="hub-muted" for="hubEmail">Oder per E-Mail anmelden</label>
+    <input id="hubEmail" class="hub-input" type="email" autocomplete="email" placeholder="E-Mail-Adresse">
+    <label class="hub-muted"><input id="hubAge" type="checkbox"> Ich bin mindestens 18 Jahre alt und habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen.</label>
+    <button id="hubMagic" class="hub-action secondary">Login-Link per E-Mail senden</button>
+    <div id="hubAuthMsg" class="hub-muted" aria-live="polite"></div>
+   </div>
+  </div>
+  <div id="hubSignedIn" hidden>
+   <div class="hub-row" style="border:0;padding-top:0">
+    <div><div class="hub-muted">Angemeldet als</div><strong id="hubWelcome">MrBet Member</strong></div>
+    <button id="hubLogout" class="hub-action secondary">Ausloggen</button>
+   </div>
+   <div id="hubUsernameSetup" class="hub-notice" hidden>
+    <strong>Wähle deinen endgültigen Username</strong>
+    <p class="hub-muted">Dieser Name erscheint dauerhaft in der Rangliste. Du kannst ihn später nicht mehr ändern.</p>
+    <input id="hubUsername" class="hub-input" maxlength="20" minlength="3" autocomplete="off" placeholder="3–20 Zeichen, Buchstaben/Zahlen/_">
+    <button id="hubSaveUsername" class="hub-action" style="margin-top:8px">Username festlegen</button>
+    <div id="hubUsernameMsg" class="hub-muted" aria-live="polite"></div>
+   </div>
+   <div id="hubProfileStats" class="hub-metrics" hidden>
+    <div class="hub-metric"><strong id="hubPoints">0</strong><span>Prediction-Punkte</span></div>
+    <div class="hub-metric"><strong id="hubRank">–</strong><span>Monatsplatz</span></div>
+    <div class="hub-metric"><strong id="hubCoins">0</strong><span>Club-Coins · separat</span></div>
+   </div>
+  </div>
+ </div>
+ <nav class="hub-tabs" aria-label="Mein Bereich">
+  <button class="hub-tab active" data-hub-tab="prediction">⚽ Prediction Game</button>
+  <button class="hub-tab" data-hub-tab="leaderboard">🏆 Rangliste</button>
+  <button class="hub-tab" data-hub-tab="hall">🏅 Hall of Fame</button>
+  <button class="hub-tab" data-hub-tab="raffles">🎟️ Raffles</button>
+ </nav>
+ <section class="hub-section" data-hub-section="prediction">
+  <div class="hub-row"><h2>Prediction League</h2><span class="hub-muted">1 Schein pro Tag · 1–5 Spiele</span></div>
+  <p class="hub-muted">Nur vollständig richtige Tippscheine bringen Prediction-Punkte. Club-Coins haben keinen Einfluss auf die Rangliste.</p>
+  <div class="hub-notice"><strong>Punktesystem:</strong> Single 1 · 2er-Kombi 2 · 3er-Kombi 3 · 4er-Kombi 5 · 5er-Kombi 7 Punkte. Ein falscher oder annullierter Tipp bedeutet 0 Punkte.</div>
+  <div class="hub-notice"><strong>Monatsgewinn:</strong> 50 € Amazon-Gutschein für den Monatssieger. Bei Gleichstand entscheidet die Anzahl erfolgreicher Volltreffer-Scheine.</div>
+  <div id="hubPredictionBuilder" class="hub-muted">Melde dich an, um deinen Tippschein zu spielen.</div>
+  <div id="hubPredictionSlip"></div>
+ </section>
+ <section class="hub-section" data-hub-section="leaderboard" hidden>
+  <div class="hub-row"><h2>Monatsrangliste</h2><select id="hubPeriod" class="hub-input" style="max-width:145px"><option value="month">Dieser Monat</option><option value="all">All-Time</option></select></div>
+  <div id="hubLeaderboard" class="hub-muted">Melde dich an, um die Rangliste zu sehen.</div>
+ </section>
+ <section class="hub-section" data-hub-section="hall" hidden>
+  <h2>Hall of Fame</h2><div id="hubHall" class="hub-muted">Melde dich an, um frühere Monatssieger zu sehen.</div>
+ </section>
+ <section class="hub-section" data-hub-section="raffles" hidden>
+  <div class="hub-row"><h2>Club Raffles</h2><span class="hub-muted">Club-Coins separat vom Prediction-Score</span></div>
+  <div id="hubRaffles" class="hub-muted">Melde dich an, um Raffles zu sehen.</div>
+ </section>
+</section>
+
 <section id="matchPanel" hidden></section>
 <div class="chips" id="chips"></div>
 <div id="main"></div>
@@ -439,12 +529,13 @@ function setView(view){
  currentView=view;
  document.querySelectorAll(".view-btn").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-view")===view)});
  $("homePanel").hidden=view!=="home";
+  $("clubPanel").hidden=view!=="club";
  $("matchPanel").hidden=view!=="matches";
  $("chips").hidden=view!=="tips";
  $("main").hidden=view!=="tips";
  $("mem").hidden=view!=="tips";
  $("bil").hidden=view!=="bilanz";
- if(view==="matches"||view==="tips"||view==="community")window.scrollTo({top:0,behavior:"smooth"});
+ if(view==="matches"||view==="tips"||view==="community"||view==="club")window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll(".view-btn").forEach(function(b){b.addEventListener("click",function(){setView(b.getAttribute("data-view"))})});
 
@@ -501,6 +592,140 @@ if(sbc){
 
 Promise.all([get("tips.json"),get("archiv/bilanz.json"),get("spiele.json")]).then(function(r){DATA=r[0];BIL=r[1];MATCHES=r[2];renderHub()});
 renderHub();
+
+/* MrBet Club account + Prediction League, integrated into the main dashboard */
+(function(){
+ if(!sbc)return;
+ var db=sbc,session=null,profile=null,predictionPicks={},fixtures=[],mySlip=null,activeTab="prediction";
+ var byId=function(id){return document.getElementById(id)};
+ var fmtClub=function(v){return Number(v||0).toLocaleString("de-DE")};
+ var rpc=async function(name,args){var r=await db.rpc(name,args||{});if(r.error)throw r.error;return r.data};
+ var el=function(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+ var authMsg=function(t){byId("hubAuthMsg").textContent=t||""};
+ var userMsg=function(t){byId("hubUsernameMsg").textContent=t||""};
+ function renderAuth(){
+  byId("hubAuth").hidden=!!session;
+  byId("hubSignedIn").hidden=!session;
+  if(session){byId("hubWelcome").textContent=profile?.display_name||session.user.email||"MrBet Member";}
+ }
+ function selectTab(tab){
+  activeTab=tab;
+  document.querySelectorAll("[data-hub-tab]").forEach(function(b){b.classList.toggle("active",b.dataset.hubTab===tab)});
+  document.querySelectorAll("[data-hub-section]").forEach(function(p){p.hidden=p.dataset.hubSection!==tab});
+ }
+ document.querySelectorAll("[data-hub-tab]").forEach(function(b){b.addEventListener("click",function(){selectTab(b.dataset.hubTab)})});
+ async function loadProfile(){
+  var q=await db.from("club_profiles").select("display_name,username_locked").eq("user_id",session.user.id).maybeSingle();
+  if(q.error)throw q.error;profile=q.data;
+  var locked=!!(profile&&profile.username_locked);
+  byId("hubUsernameSetup").hidden=locked;
+  byId("hubProfileStats").hidden=!locked;
+  byId("hubWelcome").textContent=locked?profile.display_name:(session.user.email||"Neues Mitglied");
+  if(locked){byId("hubUsernameSetup").hidden=true;await loadWallet();}
+  else {byId("hubUsernameSetup").hidden=false;byId("hubUsername").value="";}
+ }
+ async function loadWallet(){
+  var q=await db.from("club_wallets").select("coins").eq("user_id",session.user.id).maybeSingle();
+  if(q.error)throw q.error;byId("hubCoins").textContent=fmtClub(q.data?.coins||0);
+ }
+ async function saveUsername(){
+  var name=byId("hubUsername").value.trim();
+  if(!/^[A-Za-z0-9_]{3,20}$/.test(name)){userMsg("Bitte 3–20 Zeichen verwenden: Buchstaben, Zahlen oder Unterstrich.");return}
+  if(!confirm('Bist du sicher, dass du den Username "'+name+'" dauerhaft verwenden möchtest? Du kannst ihn später nicht mehr ändern.'))return;
+  byId("hubSaveUsername").disabled=true;
+  try{profile=await rpc("club_set_username",{p_username:name});userMsg("Username dauerhaft gespeichert.");await loadProfile();await loadPrediction();await loadLeaderboard()}
+  catch(e){userMsg(e.message||"Username konnte nicht gespeichert werden.");}
+  finally{byId("hubSaveUsername").disabled=false}
+ }
+ byId("hubSaveUsername").addEventListener("click",saveUsername);
+ byId("hubGoogle").addEventListener("click",async function(){
+  if(!byId("hubAge").checked){authMsg("Bitte bestätige zuerst, dass du mindestens 18 Jahre alt bist.");return}
+  var r=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href.split("#")[0]}});if(r.error)authMsg(r.error.message);
+ });
+ byId("hubMagic").addEventListener("click",async function(){
+  if(!byId("hubAge").checked){authMsg("Bitte bestätige zuerst, dass du mindestens 18 Jahre alt bist.");return}
+  var email=byId("hubEmail").value.trim();if(!/^\S+@\S+\.\S+$/.test(email)){authMsg("Bitte gib eine gültige E-Mail-Adresse ein.");return}
+  var r=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split("#")[0]}});
+  authMsg(r.error?r.error.message:"Login-Link gesendet. Bitte prüfe dein Postfach und den Spam-Ordner.");
+ });
+ byId("hubLogout").addEventListener("click",async function(){await db.auth.signOut()});
+ function addEntry(box,left,right,cls){var row=el("div","hub-row");row.append(el("span","",left),el("strong",cls||"",right));box.appendChild(row)}
+ async function loadPrediction(){
+  var box=byId("hubPredictionBuilder"),slipBox=byId("hubPredictionSlip");box.textContent="Spiele werden geladen …";slipBox.textContent="";
+  if(!session||!profile?.username_locked){box.textContent="Bitte anmelden und zuerst deinen endgültigen Username festlegen.";return}
+  try{
+   var today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Berlin",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+   var results=await Promise.all([
+    db.from("club_prediction_fixtures").select("fixture_id,match_date,kickoff,league,home_team,away_team,status").eq("match_date",today).eq("status","NS").gt("kickoff",new Date().toISOString()).order("kickoff").limit(60),
+    rpc("club_get_my_prediction_slip")
+   ]);
+   if(results[0].error)throw results[0].error;
+   fixtures=results[0].data||[];mySlip=results[1];predictionPicks={};
+   if(mySlip){
+    box.append(el("div","hub-notice","Dein Tagesschein wurde bereits abgegeben. Er kann nicht geändert oder zurückgezogen werden."));
+    var meta=el("p","hub-muted",mySlip.status==="settled"?"Ausgewertet · "+mySlip.points+" Punkte · "+mySlip.correct_picks+" richtige Tipps":"Noch nicht vollständig ausgewertet");slipBox.append(meta);
+    (mySlip.picks||[]).forEach(function(p){var label={home:"1",draw:"X",away:"2"}[p.selection];var result=p.home_goals==null?"Ergebnis offen":p.home_goals+":"+p.away_goals;addEntry(slipBox,p.home_team+" – "+p.away_team+" · "+label+" · "+result,p.is_correct===true?"Richtig":p.is_correct===false?"Falsch":"Offen",p.is_correct===true?"hub-good":p.is_correct===false?"hub-bad":"")});
+   }else if(!fixtures.length){box.append(el("div","hub-notice","Aktuell sind keine noch nicht gestarteten Spiele für heute verfügbar."))}
+   else{
+    box.append(el("p","hub-muted",fixtures.length+" Spiele verfügbar · Wähle 1 bis 5."));
+    fixtures.forEach(function(f){
+     var row=el("div","hub-game");row.append(el("strong","",f.home_team+" – "+f.away_team),el("div","hub-muted",f.league+" · "+new Date(f.kickoff).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})));
+     var controls=el("div","hub-picks");
+     [["home","1"],["draw","X"],["away","2"]].forEach(function(pair){var b=el("button","hub-pick",pair[1]);b.type="button";b.addEventListener("click",function(){
+      if(predictionPicks[f.fixture_id]===pair[0])delete predictionPicks[f.fixture_id];else{if(!predictionPicks[f.fixture_id]&&Object.keys(predictionPicks).length>=5)return;predictionPicks[f.fixture_id]=pair[0]}
+      controls.querySelectorAll("button").forEach(function(x){x.classList.remove("selected")});if(predictionPicks[f.fixture_id])b.classList.add("selected");count.textContent=Object.keys(predictionPicks).length+" / 5 ausgewählt";submit.disabled=!Object.keys(predictionPicks).length;
+     });controls.appendChild(b)});
+     row.append(controls);box.append(row);
+    });
+    var actions=el("div","hub-row");var count=el("span","hub-muted","0 / 5 ausgewählt");var submit=el("button","hub-action","Tippschein abgeben");submit.disabled=true;
+    submit.addEventListener("click",async function(){
+     var picks=Object.entries(predictionPicks).map(function(pair){return {fixture_id:Number(pair[0]),selection:pair[1]}});
+     if(!picks.length||picks.length>5)return;
+     if(!confirm("Tippschein endgültig abgeben? Danach sind keine Änderungen oder Rücknahmen möglich."))return;
+     submit.disabled=true;try{await rpc("club_submit_prediction_slip",{p_picks:picks});box.textContent="Dein Tippschein wurde verbindlich abgegeben.";await loadPrediction()}catch(e){box.append(el("div","hub-bad",e.message));submit.disabled=false}
+    });
+    actions.append(count,submit);box.append(actions);
+   }
+   await loadLeaderboard();await loadHall();
+  }catch(e){box.textContent="Die Prediction League ist derzeit nicht verfügbar. "+(e.message||"");console.error(e)}
+ }
+ async function loadLeaderboard(){
+  var period=byId("hubPeriod").value,rows=await rpc("club_get_prediction_leaderboard",{p_period:period}),box=byId("hubLeaderboard");box.textContent="";
+  if(!rows.length){box.textContent="Noch keine ausgewerteten Tippscheine.";byId("hubPoints").textContent="0";byId("hubRank").textContent="–";return}
+  rows.forEach(function(r){addEntry(box,"#"+r.rank+" · "+r.display_name,fmtClub(r.points)+" Punkte · "+fmtClub(r.successful_slips||0)+" Volltreffer")});
+  var mine=rows.find(function(r){return r.display_name===profile?.display_name});
+  byId("hubPoints").textContent=fmtClub(mine?.points||0);byId("hubRank").textContent=mine?"#"+mine.rank:"–";
+ }
+ byId("hubPeriod").addEventListener("change",function(){loadLeaderboard().catch(function(e){byId("hubLeaderboard").textContent=e.message})});
+ async function loadHall(){
+  var box=byId("hubHall");box.textContent="";
+  try{var rows=await rpc("club_get_prediction_hall_of_fame");if(!rows.length){box.textContent="Die ersten Monatssieger erscheinen nach Monatsabschluss.";return}
+   rows.forEach(function(r){addEntry(box,new Date(r.month_start+"T12:00:00Z").toLocaleDateString("de-DE",{month:"long",year:"numeric"})+" · "+r.display_name,fmtClub(r.points)+" Punkte")});
+  }catch(e){box.textContent="Hall of Fame aktuell nicht verfügbar."}
+ }
+ async function loadRaffles(){
+  var box=byId("hubRaffles");box.textContent="";
+  try{var rows=await rpc("club_list_raffles");if(!rows.length){box.textContent="Aktuell keine offenen Raffles.";return}
+   rows.forEach(function(r){
+    var card=el("article","hub-game");card.append(el("strong","",r.title),el("p","hub-muted",r.description||""),el("p","hub-prize",r.prize_label+" · "+fmtClub(r.coin_cost)+" Club-Coins je Teilnahme"),el("p","hub-muted",fmtClub(r.entry_count)+" Teilnahmen · Deine Teilnahmen: "+fmtClub(r.my_entries)+" · Ende "+new Date(r.ends_at).toLocaleString("de-DE")));
+    var count=el("input","hub-input");count.type="number";count.min="1";count.max=String(Math.max(1,Math.min(20,r.max_entries_per_user-r.my_entries)));count.value="1";count.style.maxWidth="90px";
+    var button=el("button","hub-action","Mit Coins teilnehmen");button.disabled=r.status!=="open"||r.my_entries>=r.max_entries_per_user;
+    button.addEventListener("click",async function(){button.disabled=true;try{var result=await rpc("club_join_raffle",{p_raffle_id:r.id,p_entries:Number(count.value)});button.textContent=result.entries_added+" Teilnahme(n) hinzugefügt";await loadRaffles();await loadWallet()}catch(e){button.disabled=false;card.append(el("p","hub-bad",e.message))}});
+    var row=el("div","hub-row");row.append(count,button);card.append(row);box.append(card);
+   });
+  }catch(e){box.textContent="Raffles aktuell nicht verfügbar."}
+ }
+ async function refresh(){
+  renderAuth();
+  if(!session){profile=null;byId("hubPredictionBuilder").textContent="Melde dich an, um deinen Tippschein zu spielen.";byId("hubLeaderboard").textContent="Melde dich an, um die Rangliste zu sehen.";byId("hubHall").textContent="Melde dich an, um frühere Monatssieger zu sehen.";byId("hubRaffles").textContent="Melde dich an, um Raffles zu sehen.";return}
+  try{await loadProfile();if(profile?.username_locked){await Promise.all([loadPrediction(),loadRaffles()])}else{byId("hubPredictionBuilder").textContent="Bitte lege zuerst deinen endgültigen Username fest.";byId("hubLeaderboard").textContent="Nach der Username-Festlegung erscheint hier die Rangliste.";}}
+  catch(e){authMsg(e.message||"Profil konnte nicht geladen werden.");}
+ }
+ db.auth.onAuthStateChange(function(_event,next){session=next;setTimeout(refresh,0)});
+ db.auth.getSession().then(function(r){session=r.data.session;refresh()}).catch(function(e){authMsg(e.message)});
+ selectTab("prediction");
+})();
+
 </script>
 </body>
 </html>
