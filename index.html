@@ -196,6 +196,11 @@ body{background:#f4f6fa;color:#172033;font-family:Inter,"Segoe UI",system-ui,san
 .ls-mini-card{margin-top:12px;background:#fff;border:1px solid #e4e8ef;border-radius:12px;padding:16px}
 .ls-mini-card>strong{display:block;margin:6px 0;color:#202a3b;font-size:.96rem}
 .ls-mini-card p{font-size:.78rem;color:#697487;line-height:1.5;margin:4px 0}
+ .ls-join{background:#f5f2ff;border:1px solid #ded6ff;border-radius:13px;padding:17px 19px;margin:0 0 18px;color:#283047}
+.ls-join strong{display:block;margin:5px 0;color:#202a3b;font-size:1rem}
+.ls-join p{font-size:.82rem;color:#657084;line-height:1.5;margin:5px 0 0}
+.ls-join .ls-primary{max-width:320px}
+
 .ls-text-button{border:0;background:none;color:#6046c8;font:inherit;font-size:.78rem;font-weight:850;padding:8px 0 0;cursor:pointer}
 .ls-match-summary{background:#fff;border:1px solid #e4e8ef;border-radius:10px;overflow:hidden;margin-top:14px}
 .ls-match-summary .ls-match-row{grid-template-columns:60px minmax(0,1fr) 48px}
@@ -325,10 +330,20 @@ body{background:#f4f6fa;color:#172033;font-family:Inter,"Segoe UI",system-ui,san
   <button class="view-btn" data-view="bilanz">▥ Bilanz</button>
   <button class="view-btn" data-view="club">👤 Mein Bereich</button>
 </nav>
+
+<section id="homePanel"></section>
+
+<section id="clubPanel" hidden>
+ <nav class="hub-tabs" aria-label="Mein Bereich">
+  <button class="hub-tab active" data-hub-tab="prediction">⚽ Prediction Game</button>
+  <button class="hub-tab" data-hub-tab="leaderboard">🏆 Rangliste</button>
+  <button class="hub-tab" data-hub-tab="hall">🏅 Hall of Fame</button>
+  <button class="hub-tab" data-hub-tab="raffles">🎟️ Raffles</button>
+ </nav>
  <div class="hub-account">
   <div id="hubAuth">
    <h2>Dein MrBet-Konto</h2>
-   <p class="hub-muted">Melde dich an, um deinen Prediction-Tippschein abzugeben und deine Punkte in der Rangliste zu verfolgen.</p>
+   <p class="hub-muted">Erstelle dein kostenloses 18+-Konto, gib deinen täglichen Prediction-Tippschein ab und sammle Punkte für die Monatsrangliste.</p>
    <div class="hub-login-grid">
     <button id="hubGoogle" class="hub-action">Mit Google anmelden · 18+</button>
     <label class="hub-muted" for="hubEmail">Oder per E-Mail anmelden</label>
@@ -357,15 +372,7 @@ body{background:#f4f6fa;color:#172033;font-family:Inter,"Segoe UI",system-ui,san
    </div>
   </div>
  </div>
-<section id="homePanel"></section>
 
-<section id="clubPanel" hidden>
- <nav class="hub-tabs" aria-label="Mein Bereich">
-  <button class="hub-tab active" data-hub-tab="prediction">⚽ Prediction Game</button>
-  <button class="hub-tab" data-hub-tab="leaderboard">🏆 Rangliste</button>
-  <button class="hub-tab" data-hub-tab="hall">🏅 Hall of Fame</button>
-  <button class="hub-tab" data-hub-tab="raffles">🎟️ Raffles</button>
- </nav>
  <section class="hub-section" data-hub-section="prediction">
   <div class="hub-row"><h2>Prediction League</h2><span class="hub-muted">1 Schein pro Tag · 1–5 Spiele</span></div>
   <p class="hub-muted">Nur vollständig richtige Tippscheine bringen Prediction-Punkte. Club-Coins haben keinen Einfluss auf die Rangliste.</p>
@@ -466,11 +473,17 @@ function renderHub(){
  var today=new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"});
  var hero=h("section","ls-welcome");
  hero.appendChild(h("div","ls-eyebrow","MRBET SPORT CENTER · "+today.toUpperCase()));
- hero.appendChild(h("h1","","Der Spieltag. Analysiert von Tippy."));
- hero.appendChild(h("p","","Alle wichtigen Fußballspiele im Überblick – mit verständlichen KI-Analysen statt bloßer Ergebnisse."));
+ hero.appendChild(h("h1","","Fußball verstehen. Besser tippen."));
+ hero.appendChild(h("p","","Entdecke die Spiele des Tages, verständliche KI-Analysen und deine Chance auf den MrBet-Monatssieg."));
  var metrics=h("div","ls-metrics");
  [[rows.length,"Spiele im Datenstand"],[tips.length,"KI-Auswahlen heute"],[completed?hit+"/"+completed:"–","Scheine getroffen"]].forEach(function(v){var m=h("div","ls-metric");m.appendChild(h("strong","",String(v[0])));m.appendChild(h("span","",v[1]));metrics.appendChild(m)});
  hero.appendChild(metrics);home.appendChild(hero);
+ var join=h("section","ls-join");
+ join.appendChild(h("div","ls-card-label","DEIN PLATZ IN DER PREDICTION LEAGUE"));
+ join.appendChild(h("strong","","Deine Tipps. Deine Punkte. Dein Monatssieg."));
+ join.appendChild(h("p","","Gib täglich einen Tippschein mit 1 bis 5 Fußballspielen ab. Wer den Monat mit den meisten vollständig richtigen Tippscheinen abschließt, gewinnt einen 50-€-Amazon-Gutschein."));
+ var joinBtn=h("button","ls-primary","Jetzt kostenlos anmelden · 18+");joinBtn.type="button";joinBtn.onclick=function(){setView("club")};join.appendChild(joinBtn);
+ home.appendChild(join);
  var layout=h("div","ls-home-grid"),left=h("section","ls-main-column"),right=h("aside","ls-side-column");
  var section=h("div","ls-heading");section.appendChild(h("h2","","Spiele heute"));section.appendChild(h("span","ls-muted",rows.length?"Datenstand "+stamp:"Tagesdaten werden geladen"));left.appendChild(section);
  var filters=[["alle","Alle"],["NS","Anstehend"],["LIVE","Laufend"],["FT","Beendet"]];
