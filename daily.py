@@ -382,11 +382,25 @@ def prediction_sync(today_fixtures):
     if rows:
         sb("POST", "club_prediction_fixtures?on_conflict=fixture_id", json=rows,
            headers={"Prefer": "resolution=merge-duplicates,return=minimal"})
+    terminal = {"FT", "AET", "PEN", "PST", "CANC", "ABD", "AWD", "WO"}
+    today_results = []
+    for f in today_fixtures:
+        fixture = f.get("fixture", {})
+        status = fixture.get("status", {}).get("short")
+        if status in terminal:
+            fulltime = (f.get("score") or {}).get("fulltime") or {}
+            today_results.append({
+                "fixture_id": fixture.get("id"),
+                "status": status,
+                "home_goals": fulltime.get("home"),
+                "away_goals": fulltime.get("away"),
+            })
+    if today_results:
+        sb("POST", "rpc/club_settle_prediction_fixtures", json={"p_results": today_results})
 
     # Refresh every not-yet-terminal fixture referenced by the community game.
     pending = sb("GET", "club_prediction_fixtures?select=fixture_id&status=in.(NS,TBD,1H,HT,2H,ET,BT,P,LIVE)&limit=1000") or []
     ids = [int(x["fixture_id"]) for x in pending if x.get("fixture_id")]
-    terminal = {"FT", "AET", "PEN", "PST", "CANC", "ABD", "AWD", "WO"}
     for offset in range(0, len(ids), 20):
         batch = ids[offset:offset + 20]
         if not batch:
