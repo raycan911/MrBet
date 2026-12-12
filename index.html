@@ -330,10 +330,10 @@ body{background:#f4f6fa;color:#172033;font-family:Inter,"Segoe UI",system-ui,san
    <h2>Dein MrBet-Konto</h2>
    <p class="hub-muted">Melde dich an, um deinen Prediction-Tippschein abzugeben und deine Punkte in der Rangliste zu verfolgen.</p>
    <div class="hub-login-grid">
-    <button id="hubGoogle" class="hub-action">Mit Google anmelden</button>
+    <button id="hubGoogle" class="hub-action">Mit Google anmelden · 18+</button>
     <label class="hub-muted" for="hubEmail">Oder per E-Mail anmelden</label>
     <input id="hubEmail" class="hub-input" type="email" autocomplete="email" placeholder="E-Mail-Adresse">
-    <label class="hub-muted"><input id="hubAge" type="checkbox"> Ich bin mindestens 18 Jahre alt und habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen.</label>
+    <p class="hub-muted">Mit dem Klick auf „Mit Google anmelden“ bestätigst du, dass du mindestens 18 Jahre alt bist. <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a></p>
     <button id="hubMagic" class="hub-action secondary">Login-Link per E-Mail senden</button>
     <div id="hubAuthMsg" class="hub-muted" aria-live="polite"></div>
    </div>
@@ -553,16 +553,13 @@ function teaser(box){
  var fake=add(h("div","blur"),add(h("div","vs"),h("div","team","Team A"),h("div","vsb","VS"),h("div","team","Team B")),h("div","pr","👉 Tipp ·  ⚡ x2,40"));
  box.appendChild(fake);
  if(!sbc){box.appendChild(h("p","mini","Die Anmeldung wird gerade eingerichtet."));return}
- var f=h("div","fm"),g=h("button","btn","🔑 Mit Google weiter"),em=h("input"),cb=h("input"),lab=h("label"),b=h("button","btn pri","✉️ Link per E-Mail senden"),msg=h("div","msg");
+ var f=h("div","fm"),g=h("button","btn","🔑 Mit Google weiter · 18+"),em=h("input"),b=h("button","btn pri","✉️ Link per E-Mail senden"),msg=h("div","msg");
  em.type="email";em.placeholder="deine@email.de";em.autocomplete="email";em.setAttribute("aria-label","E-Mail-Adresse");
- cb.type="checkbox";lab.appendChild(cb);
- var sp=h("span","");sp.appendChild(document.createTextNode("Ich bin mindestens 18 Jahre alt und habe die "));
- var a=h("a","","Datenschutzerklärung");a.href="datenschutz.html";a.target="_blank";sp.appendChild(a);sp.appendChild(document.createTextNode(" gelesen."));lab.appendChild(sp);
- function ok(){if(!cb.checked){msg.textContent="Bitte bestätige zuerst, dass du 18 oder älter bist.";return false}return true}
- g.onclick=function(){if(!ok())return;sbc.auth.signInWithOAuth({provider:"google",options:{redirectTo:redirectUrl()}}).then(function(r){if(r.error)msg.textContent="Google-Anmeldung ist noch nicht eingerichtet."})};
- b.onclick=function(){if(!ok())return;var v=em.value.trim();if(!/^\S+@\S+\.\S+$/.test(v)){msg.textContent="Bitte gib eine gültige E-Mail-Adresse ein.";return}
+ var note=h("p","mini","Mit dem Klick auf „Mit Google weiter“ bestätigst du, dass du mindestens 18 Jahre alt bist. ");var a=h("a","","Datenschutzerklärung");a.href="datenschutz.html";a.target="_blank";note.appendChild(a);
+ g.onclick=function(){g.disabled=true;msg.textContent="Google-Anmeldung wird geöffnet …";sbc.auth.signInWithOAuth({provider:"google",options:{redirectTo:redirectUrl()}}).then(function(r){if(r.error)msg.textContent="Google-Anmeldung fehlgeschlagen: "+r.error.message}).catch(function(e){msg.textContent="Google-Anmeldung fehlgeschlagen: "+(e.message||"Bitte erneut versuchen.")}).finally(function(){g.disabled=false})};
+ b.onclick=function(){var v=em.value.trim();if(!/^\S+@\S+\.\S+$/.test(v)){msg.textContent="Bitte gib eine gültige E-Mail-Adresse ein.";return}
   b.disabled=true;sbc.auth.signInWithOtp({email:v,options:{emailRedirectTo:redirectUrl()}}).then(function(r){b.disabled=false;msg.textContent=r.error?"Das hat nicht geklappt. Bitte versuche es später noch einmal.":"✅ Link gesendet. Schau in dein Postfach (auch im Spam-Ordner) und klicke auf den Link."})};
- add(f,g,em,lab,b,msg);box.appendChild(f)}
+ add(f,g,note,em,b,msg);box.appendChild(f)}
 function renderMember(){
  var m=$("mem");m.textContent="";
  var box=h("div","mem");m.appendChild(box);
@@ -640,11 +637,10 @@ renderHub();
  }
  byId("hubSaveUsername").addEventListener("click",saveUsername);
  byId("hubGoogle").addEventListener("click",async function(){
-  if(!byId("hubAge").checked){authMsg("Bitte bestätige zuerst, dass du mindestens 18 Jahre alt bist.");return}
-  var r=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href.split("#")[0]}});if(r.error)authMsg(r.error.message);
+  var button=byId("hubGoogle");button.disabled=true;authMsg("Google-Anmeldung wird geöffnet …");
+  try{var r=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href.split("#")[0]}});if(r.error)authMsg("Google-Anmeldung fehlgeschlagen: "+r.error.message)}catch(e){authMsg("Google-Anmeldung fehlgeschlagen: "+(e.message||"Bitte versuche es erneut."))}finally{button.disabled=false}
  });
  byId("hubMagic").addEventListener("click",async function(){
-  if(!byId("hubAge").checked){authMsg("Bitte bestätige zuerst, dass du mindestens 18 Jahre alt bist.");return}
   var email=byId("hubEmail").value.trim();if(!/^\S+@\S+\.\S+$/.test(email)){authMsg("Bitte gib eine gültige E-Mail-Adresse ein.");return}
   var r=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split("#")[0]}});
   authMsg(r.error?r.error.message:"Login-Link gesendet. Bitte prüfe dein Postfach und den Spam-Ordner.");
