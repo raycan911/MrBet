@@ -18,7 +18,7 @@
 <section id="prediction" class="panel">
  <div class="row"><h2>⚽ Prediction League</h2><span class="tag">1 SCHEIN PRO TAG</span></div>
  <p class="muted">Stelle deinen virtuellen Tippschein aus 1 bis 5 Fußballspielen zusammen. Wähle 1 · X · 2. Nach der Abgabe ist dein Schein unveränderlich. Punkte gibt es nur, wenn dein kompletter Schein richtig ist.</p>
- <div class="notice champion" id="predictionChampion"><div class="tag">🏆 MRBET TIPPSTER DES MONATS</div><h2>Der Punktbeste gewinnt</h2><p class="muted">Am Monatsende erhält der Nutzer mit den meisten Punkten den Titel und einen Gutschein. Preis und Teilnahmebedingungen werden vor Beginn des Wettbewerbs bekanntgegeben.</p><div id="predictionMonthLeader" class="muted">Lade aktuellen Spitzenreiter …</div></div><div id="predictionBuilder"><p class="muted">Lade heutige Spiele …</p></div>
+ <div class="notice">**Punktesystem:** Single = 1 Punkt · 2er-Kombi = 2 Punkte · 3er-Kombi = 3 Punkte · 4er-Kombi = 5 Punkte · 5er-Kombi = 7 Punkte. Nur ein komplett richtiger Schein erhält Punkte; bei einem falschen oder annullierten Tipp gibt es 0 Punkte.</div><div class="notice champion" id="predictionChampion"><div class="tag">🏆 MRBET TIPPSTER DES MONATS</div><h2>Der Punktbeste gewinnt</h2><p class="muted">Am Monatsende erhält der Nutzer mit den meisten Punkten den Titel und einen Gutschein. Preis und Teilnahmebedingungen werden vor Beginn des Wettbewerbs bekanntgegeben.</p><div id="predictionMonthLeader" class="muted">Lade aktuellen Spitzenreiter …</div></div><div id="predictionBuilder"><p class="muted">Lade heutige Spiele …</p></div>
  <div id="predictionSlip" style="margin-top:14px"></div>
  <div class="row" style="margin-top:18px"><h2>🏆 Rangliste</h2><select id="predictionPeriod" class="field" style="max-width:170px;margin:0"><option value="month">Dieser Monat</option><option value="all">All-Time</option></select></div>
  <div id="predictionLeaderboard" class="muted">Lade Rangliste …</div><h2 style="margin-top:20px">🏅 Hall of Fame</h2><div id="predictionHallOfFame" class="muted">Lade frühere Monatssieger …</div>
@@ -143,7 +143,7 @@ async function loadPredictionLeaderboard(){
  const rows=await call("club_get_prediction_leaderboard",{p_period:period});
  const box=$("predictionLeaderboard");box.textContent="";
  if(!rows.length){box.textContent="Noch keine ausgewerteten Tippscheine. Sei einer der Ersten!";$("predictionMonthLeader").textContent="Noch kein Monatsspitzenreiter – gib den ersten Tipp ab!";return}
- rows.forEach(x=>{const row=predictionEl("div","entry");row.append(predictionEl("span","","#"+x.rank+" · "+x.display_name),predictionEl("strong","",Number(x.points).toLocaleString("de-DE")+" Punkte"));box.appendChild(row)});
+ rows.forEach(x=>{const row=predictionEl("div","entry");row.append(predictionEl("span","","#"+x.rank+" · "+x.display_name),predictionEl("strong","",Number(x.points).toLocaleString("de-DE")+" Punkte · "+Number(x.successful_slips||0)+" Volltreffer-Scheine"));box.appendChild(row)});
  if(period==="month")$("predictionMonthLeader").textContent="Aktuell vorne: "+rows[0].display_name+" · "+Number(rows[0].points).toLocaleString("de-DE")+" Punkte";
  else $("predictionMonthLeader").textContent="All-Time-Spitze: "+rows[0].display_name+" · "+Number(rows[0].points).toLocaleString("de-DE")+" Punkte";
 }
