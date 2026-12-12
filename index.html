@@ -267,7 +267,6 @@ try{if(SUPABASE_URL&&SUPABASE_ANON_KEY&&window.supabase)sbc=window.supabase.crea
 var DATA=null,BIL=null,MATCHES=null,day=0,cur="alle",matchFilter="alle",stake=10,timer=null,currentView="home";
 $("cta").href=AFFILIATE;
 window.addEventListener("scroll",function(){$("dock").className="dock"+(window.scrollY>250?" show":"")});
-function spInfo(k){for(var i=0;i<SP.length;i++)if(SP[i][0]===k)return SP[i];return["","🎯",k]}
 function formPanel(t){
  var stats=t&&t.fakten&&t.fakten.stats;
  if(!stats||!stats.form_heim||!stats.form_gast)return h("div","","Formdaten nicht verfügbar.");
@@ -278,7 +277,19 @@ function formPanel(t){
   var seq=h("div","form-seq");
   (s.serie||"").split("-").forEach(function(v){
    var cls=v==="S"?"win":v==="N"?"loss":"draw";
-   var symbol=v==="S"?"S":v=function renderHub(){
+   var symbol=v==="S"?"S":v==="N"?"V":"U";
+   var item=h("span","form-result "+cls,symbol);
+   item.title=v==="S"?"Sieg":v==="N"?"Verloren":"Unentschieden";
+   seq.appendChild(item);
+  });
+  card.appendChild(seq);
+  var wins=(s.serie.match(/S/g)||[]).length,draws=(s.serie.match(/U/g)||[]).length,losses=(s.serie.match(/N/g)||[]).length;
+  card.appendChild(h("div","form-meta",wins+" S · "+draws+" U · "+losses+" V  |  Tore "+s.tore+":"+s.gegentore));
+  wrap.appendChild(card);
+ });
+ return wrap;
+}
+function renderHub(){
  var home=$("homePanel"),matches=$("matchPanel");home.textContent="";matches.textContent="";
  var tips=DATA&&Array.isArray(DATA.kombi)?DATA.kombi:[];
  var rows=MATCHES&&Array.isArray(MATCHES.spiele)?MATCHES.spiele:[];
