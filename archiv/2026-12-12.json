@@ -13,7 +13,7 @@
    "tipp": "Sieg Eintracht Braunschweig",
    "quote": 1.95,
    "kurz": "Eintracht Braunschweig: 1 Siege aus 5 Spielen; Karlsruher SC kassierte 9 Gegentore in 5 Spielen.",
-   "treffer": null,
+   "treffer": true,
    "fakten": {
     "form_heim": [
      "2026-12-06: SV Darmstadt 98 1:0 Eintracht Braunschweig",
@@ -71,7 +71,8 @@
     "personal": "Für diese Partie sind in den gelieferten API-Daten keine Ausfälle gemeldet.",
     "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
     "fazit": "Ausgewählter Markt: Sieg Eintracht Braunschweig. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
-   }
+   },
+   "ergebnis": "4:2"
   },
   {
    "sport": "fussball",
@@ -85,7 +86,7 @@
    "tipp": "Über 2,5 Tore",
    "quote": 1.4,
    "kurz": "Über 2,5 Tore gab es in 5 von 5 Spielen bei Hertha BSC und 2 von 5 Spielen bei SV Darmstadt 98.",
-   "treffer": null,
+   "treffer": false,
    "fakten": {
     "form_heim": [
      "2026-12-05: Hannover 96 3:3 Hertha BSC",
@@ -143,7 +144,8 @@
     "personal": "Für diese Partie sind in den gelieferten API-Daten keine Ausfälle gemeldet.",
     "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
     "fazit": "Ausgewählter Markt: Über 2,5 Tore. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
-   }
+   },
+   "ergebnis": "1:1"
   },
   {
    "sport": "fussball",
@@ -157,7 +159,7 @@
    "tipp": "Sieg RB Leipzig",
    "quote": 1.85,
    "kurz": "RB Leipzig: 2 Siege aus 5 Spielen; 1. FC Köln kassierte 10 Gegentore in 5 Spielen.",
-   "treffer": null,
+   "treffer": false,
    "fakten": {
     "form_heim": [
      "2026-12-05: FC Augsburg 2:0 1. FC Köln",
@@ -226,7 +228,8 @@
     "personal": "Die API meldet folgende Ausfälle: A. Castro-Montes (1. FC Köln): Calf Injury; T. Dallinga (1. FC Köln): Knee Injury; T. Hubers (1. FC Köln): Knee Injury; I. Rondic (1. FC Köln): Muscle Injury",
     "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
     "fazit": "Ausgewählter Markt: Sieg RB Leipzig. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
-   }
+   },
+   "ergebnis": "4:1"
   }
  ]
 }
