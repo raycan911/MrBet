@@ -1,233 +1,249 @@
 {
- "datum": "2026-12-13",
+ "datum": "2026-12-14",
  "kombi": [
   {
    "sport": "fussball",
-   "fixture_id": 1550232,
-   "markt": "btts",
+   "fixture_id": 1550227,
+   "markt": "home",
    "liga": "Serie A",
-   "anstoss": "12:30",
-   "anstoss_iso": "2026-12-13T12:30:00+01:00",
-   "heim": "Lazio",
-   "gast": "AS Roma",
-   "tipp": "Beide Teams treffen",
-   "quote": 1.5,
-   "kurz": "Beide Teams trafen in 4 von 5 Spielen bei Lazio und 2 von 5 Spielen bei AS Roma.",
+   "anstoss": "18:30",
+   "anstoss_iso": "2026-12-14T18:30:00+01:00",
+   "heim": "Atalanta",
+   "gast": "Genoa",
+   "tipp": "Sieg Atalanta",
+   "quote": 1.8,
+   "kurz": "Atalanta: 3 Siege aus 5 Spielen; Genoa kassierte 9 Gegentore in 5 Spielen.",
    "treffer": null,
    "fakten": {
     "form_heim": [
+     "2026-12-10: Riga 1:6 Atalanta",
      "2026-12-06: Lazio 2:2 Atalanta",
-     "2026-11-28: Torino 1:2 Lazio",
-     "2026-11-21: Lazio 3:0 Lecce",
-     "2026-11-08: Napoli 1:1 Lazio",
-     "2026-11-01: Lazio 2:1 Cagliari"
+     "2026-11-30: Lecce 1:2 Atalanta",
+     "2026-11-26: Borac Banja Luka 2:3 Atalanta",
+     "2026-11-22: Atalanta 4:4 Inter"
     ],
     "form_gast": [
-     "2026-12-08: AS Roma 0:0 Sporting CP",
-     "2026-12-04: Bologna 1:0 AS Roma",
-     "2026-11-29: AS Roma 4:0 Monza",
-     "2026-11-25: Paris Saint Germain 2:2 AS Roma",
-     "2026-11-21: Parma 1:5 AS Roma"
+     "2026-12-06: Genoa 2:2 Torino",
+     "2026-12-01: Inter 1:0 Genoa",
+     "2026-11-28: Inter 4:0 Genoa",
+     "2026-11-22: Sassuolo 0:2 Genoa",
+     "2026-11-08: Genoa 1:2 AC Milan"
     ],
     "direktvergleich": [
-     "2026-05-17: AS Roma 2:0 Lazio",
-     "2025-09-21: Lazio 0:1 AS Roma",
-     "2025-04-13: Lazio 1:1 AS Roma",
-     "2025-01-05: AS Roma 2:0 Lazio",
-     "2024-04-06: AS Roma 1:0 Lazio"
+     "2026-05-02: Atalanta 0:0 Genoa",
+     "2025-12-21: Genoa 0:1 Atalanta",
+     "2025-12-03: Atalanta 4:0 Genoa",
+     "2025-05-17: Genoa 2:3 Atalanta",
+     "2024-10-05: Atalanta 5:1 Genoa"
     ],
     "verletzungen_gemeldet": [
-     "F. Dele-Bashiru (Lazio): Red Card",
-     "A. Furlanetto (Lazio): Knee Injury",
-     "J. Sutalo (Lazio): Muscle Injury",
-     "G. Mancini (AS Roma): Ankle Injury",
-     "L. Pellegrini (AS Roma): Thigh Injury",
-     "D. Rensch (AS Roma): Muscle Injury",
-     "D. S. Vasquez Llach (AS Roma): Inactive",
-     "Wesley Franca (AS Roma): Groin Injury"
+     "M. Carnesecchi (Atalanta): Knee Injury",
+     "I. Hien (Atalanta): Muscle Injury",
+     "G. Raspadori (Atalanta): Muscle Injury",
+     "L. Colombo (Genoa): Knee Injury - ACL",
+     "J. Nuredini (Genoa): Injury",
+     "L. Ostigard (Genoa): Illness"
     ],
     "stats": {
      "form_heim": {
       "n": 5,
-      "serie": "U-S-S-U-S",
-      "tore": 10,
-      "gegentore": 5,
-      "btts": 4,
-      "over25": 4
+      "serie": "S-U-S-S-U",
+      "tore": 17,
+      "gegentore": 10,
+      "btts": 5,
+      "over25": 5
      },
      "form_gast": {
       "n": 5,
-      "serie": "U-N-S-U-S",
-      "tore": 11,
-      "gegentore": 4,
+      "serie": "U-N-N-S-N",
+      "tore": 5,
+      "gegentore": 9,
       "btts": 2,
       "over25": 3
+     },
+     "direktvergleich": {
+      "n": 5,
+      "heim_siege": 4,
+      "remis": 1,
+      "gast_siege": 0,
+      "btts": 2,
+      "over25": 3
+     }
+    },
+    "stand": "14.12.2026 07:47 UTC"
+   },
+   "analyse": {
+    "form": "Atalanta: 3 Siege, 2 Unentschieden und 0 Niederlagen in den letzten 5 ausgewerteten Spielen; 17 Tore erzielt, 10 Gegentore. Genoa: 1 Siege, 1 Unentschieden und 3 Niederlagen in den letzten 5 ausgewerteten Spielen; 5 Tore erzielt, 9 Gegentore.",
+    "direktvergleich": "In 5 ausgewerteten direkten Duellen: 4 Siege des heutigen Heimteams, 1 Unentschieden und 0 Siege des heutigen Auswärtsteams; beide Teams trafen 2 Mal, über 2,5 Tore gab es 3 Mal.",
+    "personal": "Die API meldet folgende Ausfälle: M. Carnesecchi (Atalanta): Knee Injury; I. Hien (Atalanta): Muscle Injury; G. Raspadori (Atalanta): Muscle Injury; L. Colombo (Genoa): Knee Injury - ACL",
+    "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
+    "fazit": "Ausgewählter Markt: Sieg Atalanta. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
+   }
+  },
+  {
+   "sport": "fussball",
+   "fixture_id": 1550231,
+   "markt": "home",
+   "liga": "Serie A",
+   "anstoss": "20:45",
+   "anstoss_iso": "2026-12-14T20:45:00+01:00",
+   "heim": "Juventus",
+   "gast": "Monza",
+   "tipp": "Sieg Juventus",
+   "quote": 1.36,
+   "kurz": "Juventus: 4 Siege aus 5 Spielen; Monza kassierte 7 Gegentore in 5 Spielen.",
+   "treffer": null,
+   "fakten": {
+    "form_heim": [
+     "2026-12-10: Hapoel Beer Sheva 1:5 Juventus",
+     "2026-12-06: Juventus 4:0 Udinese",
+     "2026-12-03: Juventus 2:1 Sassuolo",
+     "2026-11-29: Como 3:0 Juventus",
+     "2026-11-26: Juventus 4:1 Omonia Nicosia"
+    ],
+    "form_gast": [
+     "2026-12-05: Monza 2:0 Como",
+     "2026-11-29: AS Roma 4:0 Monza",
+     "2026-11-23: Monza 3:0 Fiorentina",
+     "2026-11-08: Monza 0:1 Atalanta",
+     "2026-10-31: Bologna 2:1 Monza"
+    ],
+    "direktvergleich": [
+     "2025-04-27: Juventus 2:0 Monza",
+     "2024-12-22: Monza 1:2 Juventus",
+     "2024-05-25: Juventus 2:0 Monza",
+     "2023-12-01: Monza 1:2 Juventus",
+     "2023-01-29: Juventus 0:2 Monza"
+    ],
+    "verletzungen_gemeldet": [
+     "J. Cabal (Juventus): Thigh Injury",
+     "K. Grabara (Juventus): Knee Injury - ACL",
+     "R. Kolo Muani (Juventus): Red Card",
+     "M. Locatelli (Juventus): Knee Injury",
+     "A. Milik (Juventus): Inactive",
+     "K. Thuram (Juventus): Knee Injury",
+     "K. Yildiz (Juventus): Foot Injury",
+     "E. Akinsanmiro (Monza): Injury",
+     "S. Birindelli (Monza): Broken Ankle",
+     "C. Ngonge (Monza): Injury"
+    ],
+    "stats": {
+     "form_heim": {
+      "n": 5,
+      "serie": "S-S-S-N-S",
+      "tore": 15,
+      "gegentore": 6,
+      "btts": 3,
+      "over25": 5
+     },
+     "form_gast": {
+      "n": 5,
+      "serie": "S-N-S-N-N",
+      "tore": 6,
+      "gegentore": 7,
+      "btts": 1,
+      "over25": 3
+     },
+     "direktvergleich": {
+      "n": 5,
+      "heim_siege": 4,
+      "remis": 0,
+      "gast_siege": 1,
+      "btts": 2,
+      "over25": 2
+     }
+    },
+    "stand": "14.12.2026 07:47 UTC"
+   },
+   "analyse": {
+    "form": "Juventus: 4 Siege, 0 Unentschieden und 1 Niederlagen in den letzten 5 ausgewerteten Spielen; 15 Tore erzielt, 6 Gegentore. Monza: 2 Siege, 0 Unentschieden und 3 Niederlagen in den letzten 5 ausgewerteten Spielen; 6 Tore erzielt, 7 Gegentore.",
+    "direktvergleich": "In 5 ausgewerteten direkten Duellen: 4 Siege des heutigen Heimteams, 0 Unentschieden und 1 Siege des heutigen Auswärtsteams; beide Teams trafen 2 Mal, über 2,5 Tore gab es 2 Mal.",
+    "personal": "Die API meldet folgende Ausfälle: J. Cabal (Juventus): Thigh Injury; K. Grabara (Juventus): Knee Injury - ACL; R. Kolo Muani (Juventus): Red Card; M. Locatelli (Juventus): Knee Injury",
+    "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
+    "fazit": "Ausgewählter Markt: Sieg Juventus. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
+   }
+  },
+  {
+   "sport": "fussball",
+   "fixture_id": 1557512,
+   "markt": "away",
+   "liga": "Premier League",
+   "anstoss": "21:00",
+   "anstoss_iso": "2026-12-14T21:00:00+01:00",
+   "heim": "Hull City",
+   "gast": "Tottenham",
+   "tipp": "Sieg Tottenham",
+   "quote": 1.85,
+   "kurz": "Tottenham: 2 Siege aus 5 Spielen; Hull City kassierte 4 Gegentore in 5 Spielen.",
+   "treffer": null,
+   "fakten": {
+    "form_heim": [
+     "2026-12-05: Bournemouth 0:2 Hull City",
+     "2026-12-02: Hull City 1:1 Nottingham Forest",
+     "2026-11-29: Crystal Palace 2:3 Hull City",
+     "2026-11-22: Hull City 2:0 Brighton",
+     "2026-11-07: Arsenal 1:0 Hull City"
+    ],
+    "form_gast": [
+     "2026-12-06: Tottenham 1:1 Arsenal",
+     "2026-12-03: Tottenham 1:1 Fulham",
+     "2026-11-29: Sunderland 0:2 Tottenham",
+     "2026-11-21: Tottenham 2:0 Ipswich",
+     "2026-11-07: Leeds 1:0 Tottenham"
+    ],
+    "direktvergleich": [
+     "2017-05-21: Hull City 1:7 Tottenham",
+     "2016-12-14: Tottenham 3:0 Hull City",
+     "2015-05-16: Tottenham 2:0 Hull City",
+     "2014-11-23: Hull City 1:2 Tottenham",
+     "2014-02-01: Hull City 1:1 Tottenham"
+    ],
+    "verletzungen_gemeldet": [
+     "J. Gelhardt (Hull City): Muscle Injury",
+     "T. Iroegbunam (Hull City): Hamstring Injury",
+     "E. Matazo (Hull City): Knee Injury",
+     "H. Morita (Hull City): Muscle Injury",
+     "E. Stroud (Hull City): Calf Injury",
+     "M. Targett (Hull City): Ankle Injury",
+     "R. Vaz (Hull City): Inactive",
+     "M. Mudryk (Tottenham): Ankle Injury",
+     "W. Odobert (Tottenham): Knee Injury - ACL",
+     "Savio (Tottenham): Muscle Injury"
+    ],
+    "stats": {
+     "form_heim": {
+      "n": 5,
+      "serie": "S-U-S-S-N",
+      "tore": 8,
+      "gegentore": 4,
+      "btts": 2,
+      "over25": 1
+     },
+     "form_gast": {
+      "n": 5,
+      "serie": "U-U-S-S-N",
+      "tore": 6,
+      "gegentore": 3,
+      "btts": 2,
+      "over25": 0
      },
      "direktvergleich": {
       "n": 5,
       "heim_siege": 0,
       "remis": 1,
       "gast_siege": 4,
-      "btts": 1,
-      "over25": 0
-     }
-    },
-    "stand": "13.12.2026 07:36 UTC"
-   },
-   "analyse": {
-    "form": "Lazio: 3 Siege, 2 Unentschieden und 0 Niederlagen in den letzten 5 ausgewerteten Spielen; 10 Tore erzielt, 5 Gegentore. AS Roma: 2 Siege, 2 Unentschieden und 1 Niederlagen in den letzten 5 ausgewerteten Spielen; 11 Tore erzielt, 4 Gegentore.",
-    "direktvergleich": "In 5 ausgewerteten direkten Duellen: 0 Siege des heutigen Heimteams, 1 Unentschieden und 4 Siege des heutigen Auswärtsteams; beide Teams trafen 1 Mal, über 2,5 Tore gab es 0 Mal.",
-    "personal": "Die API meldet folgende Ausfälle: F. Dele-Bashiru (Lazio): Red Card; A. Furlanetto (Lazio): Knee Injury; J. Sutalo (Lazio): Muscle Injury; G. Mancini (AS Roma): Ankle Injury",
-    "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
-    "fazit": "Ausgewählter Markt: Beide Teams treffen. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
-   }
-  },
-  {
-   "sport": "fussball",
-   "fixture_id": 1557507,
-   "markt": "draw",
-   "liga": "Premier League",
-   "anstoss": "15:00",
-   "anstoss_iso": "2026-12-13T15:00:00+01:00",
-   "heim": "Arsenal",
-   "gast": "Bournemouth",
-   "tipp": "Unentschieden",
-   "quote": 3.8,
-   "kurz": "Arsenal: 0 Siege und 4 Remis; Bournemouth: 2 Siege und 1 Remis in den jeweils letzten 5 ausgewerteten Spielen.",
-   "treffer": null,
-   "fakten": {
-    "form_heim": [
-     "2026-12-09: Arsenal 2:4 Real Madrid",
-     "2026-12-06: Tottenham 1:1 Arsenal",
-     "2026-12-02: Brentford 1:1 Arsenal",
-     "2026-11-29: Arsenal 2:2 Manchester City",
-     "2026-11-24: Arsenal 1:1 Borussia Dortmund"
-    ],
-    "form_gast": [
-     "2026-12-10: Bournemouth 2:3 Plzen",
-     "2026-12-05: Bournemouth 0:2 Hull City",
-     "2026-12-02: Bournemouth 0:0 Brighton",
-     "2026-11-29: Fulham 1:2 Bournemouth",
-     "2026-11-26: Celta Vigo 1:2 Bournemouth"
-    ],
-    "direktvergleich": [
-     "2026-04-11: Arsenal 1:2 Bournemouth",
-     "2026-01-03: Bournemouth 2:3 Arsenal",
-     "2025-05-03: Arsenal 1:2 Bournemouth",
-     "2024-10-19: Bournemouth 2:0 Arsenal",
-     "2024-07-25: Arsenal 1:1 Bournemouth"
-    ],
-    "verletzungen_gemeldet": [
-     "B. Saka (Arsenal): Thigh Injury",
-     "J. Araujo (Bournemouth): Thigh Injury",
-     "J. Sanchez (Bournemouth): Ankle Injury",
-     "A. Toth (Bournemouth): Muscle Injury"
-    ],
-    "stats": {
-     "form_heim": {
-      "n": 5,
-      "serie": "N-U-U-U-U",
-      "tore": 7,
-      "gegentore": 9,
-      "btts": 5,
-      "over25": 2
-     },
-     "form_gast": {
-      "n": 5,
-      "serie": "N-N-U-S-S",
-      "tore": 6,
-      "gegentore": 7,
       "btts": 3,
       "over25": 3
-     },
-     "direktvergleich": {
-      "n": 5,
-      "heim_siege": 1,
-      "remis": 1,
-      "gast_siege": 3,
-      "btts": 4,
-      "over25": 3
      }
     },
-    "stand": "13.12.2026 07:36 UTC"
+    "stand": "14.12.2026 07:47 UTC"
    },
    "analyse": {
-    "form": "Arsenal: 0 Siege, 4 Unentschieden und 1 Niederlagen in den letzten 5 ausgewerteten Spielen; 7 Tore erzielt, 9 Gegentore. Bournemouth: 2 Siege, 1 Unentschieden und 2 Niederlagen in den letzten 5 ausgewerteten Spielen; 6 Tore erzielt, 7 Gegentore.",
-    "direktvergleich": "In 5 ausgewerteten direkten Duellen: 1 Siege des heutigen Heimteams, 1 Unentschieden und 3 Siege des heutigen Auswärtsteams; beide Teams trafen 4 Mal, über 2,5 Tore gab es 3 Mal.",
-    "personal": "Die API meldet folgende Ausfälle: B. Saka (Arsenal): Thigh Injury; J. Araujo (Bournemouth): Thigh Injury; J. Sanchez (Bournemouth): Ankle Injury; A. Toth (Bournemouth): Muscle Injury",
+    "form": "Hull City: 3 Siege, 1 Unentschieden und 1 Niederlagen in den letzten 5 ausgewerteten Spielen; 8 Tore erzielt, 4 Gegentore. Tottenham: 2 Siege, 2 Unentschieden und 1 Niederlagen in den letzten 5 ausgewerteten Spielen; 6 Tore erzielt, 3 Gegentore.",
+    "direktvergleich": "In 5 ausgewerteten direkten Duellen: 0 Siege des heutigen Heimteams, 1 Unentschieden und 4 Siege des heutigen Auswärtsteams; beide Teams trafen 3 Mal, über 2,5 Tore gab es 3 Mal.",
+    "personal": "Die API meldet folgende Ausfälle: J. Gelhardt (Hull City): Muscle Injury; T. Iroegbunam (Hull City): Hamstring Injury; E. Matazo (Hull City): Knee Injury; H. Morita (Hull City): Muscle Injury",
     "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
-    "fazit": "Ausgewählter Markt: Unentschieden. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
-   }
-  },
-  {
-   "sport": "fussball",
-   "fixture_id": 1576263,
-   "markt": "away",
-   "liga": "2. Bundesliga",
-   "anstoss": "13:30",
-   "anstoss_iso": "2026-12-13T13:30:00+01:00",
-   "heim": "SpVgg Greuther Fürth",
-   "gast": "VfL Wolfsburg",
-   "tipp": "Sieg VfL Wolfsburg",
-   "quote": 1.91,
-   "kurz": "VfL Wolfsburg: 2 Siege aus 5 Spielen; SpVgg Greuther Fürth kassierte 9 Gegentore in 5 Spielen.",
-   "treffer": null,
-   "fakten": {
-    "form_heim": [
-     "2026-12-05: 1. FC Kaiserslautern 3:2 SpVgg Greuther Fürth",
-     "2026-11-29: SpVgg Greuther Fürth 0:0 Arminia Bielefeld",
-     "2026-11-21: Hannover 96 2:1 SpVgg Greuther Fürth",
-     "2026-11-12: SpVgg Greuther Fürth 3:1 Würzburger Kickers",
-     "2026-11-06: Dynamo Dresden 3:0 SpVgg Greuther Fürth"
-    ],
-    "form_gast": [
-     "2026-12-06: VfL Wolfsburg 0:3 1. FC Magdeburg",
-     "2026-11-29: Eintracht Braunschweig 1:1 VfL Wolfsburg",
-     "2026-11-21: VfL Wolfsburg 3:0 Holstein Kiel",
-     "2026-11-12: VfL Wolfsburg 2:0 Union Berlin",
-     "2026-11-07: Hertha BSC 2:1 VfL Wolfsburg"
-    ],
-    "direktvergleich": [
-     "2022-02-06: VfL Wolfsburg 4:1 SpVgg Greuther Furth",
-     "2021-09-11: SpVgg Greuther Furth 0:2 VfL Wolfsburg",
-     "2013-02-09: SpVgg Greuther Furth 0:1 VfL Wolfsburg",
-     "2012-09-22: VfL Wolfsburg 1:1 SpVgg Greuther Furth"
-    ],
-    "verletzungen_gemeldet": [],
-    "stats": {
-     "form_heim": {
-      "n": 5,
-      "serie": "N-U-N-S-N",
-      "tore": 6,
-      "gegentore": 9,
-      "btts": 3,
-      "over25": 4
-     },
-     "form_gast": {
-      "n": 5,
-      "serie": "N-U-S-S-N",
-      "tore": 7,
-      "gegentore": 6,
-      "btts": 2,
-      "over25": 3
-     },
-     "direktvergleich": {
-      "n": 4,
-      "heim_siege": 0,
-      "remis": 1,
-      "gast_siege": 3,
-      "btts": 2,
-      "over25": 1
-     }
-    },
-    "stand": "13.12.2026 07:36 UTC"
-   },
-   "analyse": {
-    "form": "SpVgg Greuther Fürth: 1 Siege, 1 Unentschieden und 3 Niederlagen in den letzten 5 ausgewerteten Spielen; 6 Tore erzielt, 9 Gegentore. VfL Wolfsburg: 2 Siege, 1 Unentschieden und 2 Niederlagen in den letzten 5 ausgewerteten Spielen; 7 Tore erzielt, 6 Gegentore.",
-    "direktvergleich": "In 4 ausgewerteten direkten Duellen: 0 Siege des heutigen Heimteams, 1 Unentschieden und 3 Siege des heutigen Auswärtsteams; beide Teams trafen 2 Mal, über 2,5 Tore gab es 1 Mal.",
-    "personal": "Für diese Partie sind in den gelieferten API-Daten keine Ausfälle gemeldet.",
-    "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
-    "fazit": "Ausgewählter Markt: Sieg VfL Wolfsburg. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
+    "fazit": "Ausgewählter Markt: Sieg Tottenham. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
    }
   }
  ]

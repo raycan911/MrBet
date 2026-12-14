@@ -13,7 +13,7 @@
    "tipp": "Beide Teams treffen",
    "quote": 1.5,
    "kurz": "Beide Teams trafen in 4 von 5 Spielen bei Lazio und 2 von 5 Spielen bei AS Roma.",
-   "treffer": null,
+   "treffer": true,
    "fakten": {
     "form_heim": [
      "2026-12-06: Lazio 2:2 Atalanta",
@@ -80,7 +80,8 @@
     "personal": "Die API meldet folgende Ausfälle: F. Dele-Bashiru (Lazio): Red Card; A. Furlanetto (Lazio): Knee Injury; J. Sutalo (Lazio): Muscle Injury; G. Mancini (AS Roma): Ankle Injury",
     "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
     "fazit": "Ausgewählter Markt: Beide Teams treffen. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
-   }
+   },
+   "ergebnis": "2:1"
   },
   {
    "sport": "fussball",
@@ -94,7 +95,7 @@
    "tipp": "Unentschieden",
    "quote": 3.8,
    "kurz": "Arsenal: 0 Siege und 4 Remis; Bournemouth: 2 Siege und 1 Remis in den jeweils letzten 5 ausgewerteten Spielen.",
-   "treffer": null,
+   "treffer": false,
    "fakten": {
     "form_heim": [
      "2026-12-09: Arsenal 2:4 Real Madrid",
@@ -157,7 +158,8 @@
     "personal": "Die API meldet folgende Ausfälle: B. Saka (Arsenal): Thigh Injury; J. Araujo (Bournemouth): Thigh Injury; J. Sanchez (Bournemouth): Ankle Injury; A. Toth (Bournemouth): Muscle Injury",
     "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
     "fazit": "Ausgewählter Markt: Unentschieden. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
-   }
+   },
+   "ergebnis": "4:1"
   },
   {
    "sport": "fussball",
@@ -171,7 +173,7 @@
    "tipp": "Sieg VfL Wolfsburg",
    "quote": 1.91,
    "kurz": "VfL Wolfsburg: 2 Siege aus 5 Spielen; SpVgg Greuther Fürth kassierte 9 Gegentore in 5 Spielen.",
-   "treffer": null,
+   "treffer": true,
    "fakten": {
     "form_heim": [
      "2026-12-05: 1. FC Kaiserslautern 3:2 SpVgg Greuther Fürth",
@@ -228,7 +230,8 @@
     "personal": "Für diese Partie sind in den gelieferten API-Daten keine Ausfälle gemeldet.",
     "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
     "fazit": "Ausgewählter Markt: Sieg VfL Wolfsburg. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
-   }
+   },
+   "ergebnis": "0:2"
   }
  ]
 }

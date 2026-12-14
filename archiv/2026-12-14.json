@@ -1,0 +1,250 @@
+{
+ "datum": "2026-12-14",
+ "kombi": [
+  {
+   "sport": "fussball",
+   "fixture_id": 1550227,
+   "markt": "home",
+   "liga": "Serie A",
+   "anstoss": "18:30",
+   "anstoss_iso": "2026-12-14T18:30:00+01:00",
+   "heim": "Atalanta",
+   "gast": "Genoa",
+   "tipp": "Sieg Atalanta",
+   "quote": 1.8,
+   "kurz": "Atalanta: 3 Siege aus 5 Spielen; Genoa kassierte 9 Gegentore in 5 Spielen.",
+   "treffer": null,
+   "fakten": {
+    "form_heim": [
+     "2026-12-10: Riga 1:6 Atalanta",
+     "2026-12-06: Lazio 2:2 Atalanta",
+     "2026-11-30: Lecce 1:2 Atalanta",
+     "2026-11-26: Borac Banja Luka 2:3 Atalanta",
+     "2026-11-22: Atalanta 4:4 Inter"
+    ],
+    "form_gast": [
+     "2026-12-06: Genoa 2:2 Torino",
+     "2026-12-01: Inter 1:0 Genoa",
+     "2026-11-28: Inter 4:0 Genoa",
+     "2026-11-22: Sassuolo 0:2 Genoa",
+     "2026-11-08: Genoa 1:2 AC Milan"
+    ],
+    "direktvergleich": [
+     "2026-05-02: Atalanta 0:0 Genoa",
+     "2025-12-21: Genoa 0:1 Atalanta",
+     "2025-12-03: Atalanta 4:0 Genoa",
+     "2025-05-17: Genoa 2:3 Atalanta",
+     "2024-10-05: Atalanta 5:1 Genoa"
+    ],
+    "verletzungen_gemeldet": [
+     "M. Carnesecchi (Atalanta): Knee Injury",
+     "I. Hien (Atalanta): Muscle Injury",
+     "G. Raspadori (Atalanta): Muscle Injury",
+     "L. Colombo (Genoa): Knee Injury - ACL",
+     "J. Nuredini (Genoa): Injury",
+     "L. Ostigard (Genoa): Illness"
+    ],
+    "stats": {
+     "form_heim": {
+      "n": 5,
+      "serie": "S-U-S-S-U",
+      "tore": 17,
+      "gegentore": 10,
+      "btts": 5,
+      "over25": 5
+     },
+     "form_gast": {
+      "n": 5,
+      "serie": "U-N-N-S-N",
+      "tore": 5,
+      "gegentore": 9,
+      "btts": 2,
+      "over25": 3
+     },
+     "direktvergleich": {
+      "n": 5,
+      "heim_siege": 4,
+      "remis": 1,
+      "gast_siege": 0,
+      "btts": 2,
+      "over25": 3
+     }
+    },
+    "stand": "14.12.2026 07:47 UTC"
+   },
+   "analyse": {
+    "form": "Atalanta: 3 Siege, 2 Unentschieden und 0 Niederlagen in den letzten 5 ausgewerteten Spielen; 17 Tore erzielt, 10 Gegentore. Genoa: 1 Siege, 1 Unentschieden und 3 Niederlagen in den letzten 5 ausgewerteten Spielen; 5 Tore erzielt, 9 Gegentore.",
+    "direktvergleich": "In 5 ausgewerteten direkten Duellen: 4 Siege des heutigen Heimteams, 1 Unentschieden und 0 Siege des heutigen Auswärtsteams; beide Teams trafen 2 Mal, über 2,5 Tore gab es 3 Mal.",
+    "personal": "Die API meldet folgende Ausfälle: M. Carnesecchi (Atalanta): Knee Injury; I. Hien (Atalanta): Muscle Injury; G. Raspadori (Atalanta): Muscle Injury; L. Colombo (Genoa): Knee Injury - ACL",
+    "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
+    "fazit": "Ausgewählter Markt: Sieg Atalanta. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
+   }
+  },
+  {
+   "sport": "fussball",
+   "fixture_id": 1550231,
+   "markt": "home",
+   "liga": "Serie A",
+   "anstoss": "20:45",
+   "anstoss_iso": "2026-12-14T20:45:00+01:00",
+   "heim": "Juventus",
+   "gast": "Monza",
+   "tipp": "Sieg Juventus",
+   "quote": 1.36,
+   "kurz": "Juventus: 4 Siege aus 5 Spielen; Monza kassierte 7 Gegentore in 5 Spielen.",
+   "treffer": null,
+   "fakten": {
+    "form_heim": [
+     "2026-12-10: Hapoel Beer Sheva 1:5 Juventus",
+     "2026-12-06: Juventus 4:0 Udinese",
+     "2026-12-03: Juventus 2:1 Sassuolo",
+     "2026-11-29: Como 3:0 Juventus",
+     "2026-11-26: Juventus 4:1 Omonia Nicosia"
+    ],
+    "form_gast": [
+     "2026-12-05: Monza 2:0 Como",
+     "2026-11-29: AS Roma 4:0 Monza",
+     "2026-11-23: Monza 3:0 Fiorentina",
+     "2026-11-08: Monza 0:1 Atalanta",
+     "2026-10-31: Bologna 2:1 Monza"
+    ],
+    "direktvergleich": [
+     "2025-04-27: Juventus 2:0 Monza",
+     "2024-12-22: Monza 1:2 Juventus",
+     "2024-05-25: Juventus 2:0 Monza",
+     "2023-12-01: Monza 1:2 Juventus",
+     "2023-01-29: Juventus 0:2 Monza"
+    ],
+    "verletzungen_gemeldet": [
+     "J. Cabal (Juventus): Thigh Injury",
+     "K. Grabara (Juventus): Knee Injury - ACL",
+     "R. Kolo Muani (Juventus): Red Card",
+     "M. Locatelli (Juventus): Knee Injury",
+     "A. Milik (Juventus): Inactive",
+     "K. Thuram (Juventus): Knee Injury",
+     "K. Yildiz (Juventus): Foot Injury",
+     "E. Akinsanmiro (Monza): Injury",
+     "S. Birindelli (Monza): Broken Ankle",
+     "C. Ngonge (Monza): Injury"
+    ],
+    "stats": {
+     "form_heim": {
+      "n": 5,
+      "serie": "S-S-S-N-S",
+      "tore": 15,
+      "gegentore": 6,
+      "btts": 3,
+      "over25": 5
+     },
+     "form_gast": {
+      "n": 5,
+      "serie": "S-N-S-N-N",
+      "tore": 6,
+      "gegentore": 7,
+      "btts": 1,
+      "over25": 3
+     },
+     "direktvergleich": {
+      "n": 5,
+      "heim_siege": 4,
+      "remis": 0,
+      "gast_siege": 1,
+      "btts": 2,
+      "over25": 2
+     }
+    },
+    "stand": "14.12.2026 07:47 UTC"
+   },
+   "analyse": {
+    "form": "Juventus: 4 Siege, 0 Unentschieden und 1 Niederlagen in den letzten 5 ausgewerteten Spielen; 15 Tore erzielt, 6 Gegentore. Monza: 2 Siege, 0 Unentschieden und 3 Niederlagen in den letzten 5 ausgewerteten Spielen; 6 Tore erzielt, 7 Gegentore.",
+    "direktvergleich": "In 5 ausgewerteten direkten Duellen: 4 Siege des heutigen Heimteams, 0 Unentschieden und 1 Siege des heutigen Auswärtsteams; beide Teams trafen 2 Mal, über 2,5 Tore gab es 2 Mal.",
+    "personal": "Die API meldet folgende Ausfälle: J. Cabal (Juventus): Thigh Injury; K. Grabara (Juventus): Knee Injury - ACL; R. Kolo Muani (Juventus): Red Card; M. Locatelli (Juventus): Knee Injury",
+    "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
+    "fazit": "Ausgewählter Markt: Sieg Juventus. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
+   }
+  },
+  {
+   "sport": "fussball",
+   "fixture_id": 1557512,
+   "markt": "away",
+   "liga": "Premier League",
+   "anstoss": "21:00",
+   "anstoss_iso": "2026-12-14T21:00:00+01:00",
+   "heim": "Hull City",
+   "gast": "Tottenham",
+   "tipp": "Sieg Tottenham",
+   "quote": 1.85,
+   "kurz": "Tottenham: 2 Siege aus 5 Spielen; Hull City kassierte 4 Gegentore in 5 Spielen.",
+   "treffer": null,
+   "fakten": {
+    "form_heim": [
+     "2026-12-05: Bournemouth 0:2 Hull City",
+     "2026-12-02: Hull City 1:1 Nottingham Forest",
+     "2026-11-29: Crystal Palace 2:3 Hull City",
+     "2026-11-22: Hull City 2:0 Brighton",
+     "2026-11-07: Arsenal 1:0 Hull City"
+    ],
+    "form_gast": [
+     "2026-12-06: Tottenham 1:1 Arsenal",
+     "2026-12-03: Tottenham 1:1 Fulham",
+     "2026-11-29: Sunderland 0:2 Tottenham",
+     "2026-11-21: Tottenham 2:0 Ipswich",
+     "2026-11-07: Leeds 1:0 Tottenham"
+    ],
+    "direktvergleich": [
+     "2017-05-21: Hull City 1:7 Tottenham",
+     "2016-12-14: Tottenham 3:0 Hull City",
+     "2015-05-16: Tottenham 2:0 Hull City",
+     "2014-11-23: Hull City 1:2 Tottenham",
+     "2014-02-01: Hull City 1:1 Tottenham"
+    ],
+    "verletzungen_gemeldet": [
+     "J. Gelhardt (Hull City): Muscle Injury",
+     "T. Iroegbunam (Hull City): Hamstring Injury",
+     "E. Matazo (Hull City): Knee Injury",
+     "H. Morita (Hull City): Muscle Injury",
+     "E. Stroud (Hull City): Calf Injury",
+     "M. Targett (Hull City): Ankle Injury",
+     "R. Vaz (Hull City): Inactive",
+     "M. Mudryk (Tottenham): Ankle Injury",
+     "W. Odobert (Tottenham): Knee Injury - ACL",
+     "Savio (Tottenham): Muscle Injury"
+    ],
+    "stats": {
+     "form_heim": {
+      "n": 5,
+      "serie": "S-U-S-S-N",
+      "tore": 8,
+      "gegentore": 4,
+      "btts": 2,
+      "over25": 1
+     },
+     "form_gast": {
+      "n": 5,
+      "serie": "U-U-S-S-N",
+      "tore": 6,
+      "gegentore": 3,
+      "btts": 2,
+      "over25": 0
+     },
+     "direktvergleich": {
+      "n": 5,
+      "heim_siege": 0,
+      "remis": 1,
+      "gast_siege": 4,
+      "btts": 3,
+      "over25": 3
+     }
+    },
+    "stand": "14.12.2026 07:47 UTC"
+   },
+   "analyse": {
+    "form": "Hull City: 3 Siege, 1 Unentschieden und 1 Niederlagen in den letzten 5 ausgewerteten Spielen; 8 Tore erzielt, 4 Gegentore. Tottenham: 2 Siege, 2 Unentschieden und 1 Niederlagen in den letzten 5 ausgewerteten Spielen; 6 Tore erzielt, 3 Gegentore.",
+    "direktvergleich": "In 5 ausgewerteten direkten Duellen: 0 Siege des heutigen Heimteams, 1 Unentschieden und 4 Siege des heutigen Auswärtsteams; beide Teams trafen 3 Mal, über 2,5 Tore gab es 3 Mal.",
+    "personal": "Die API meldet folgende Ausfälle: J. Gelhardt (Hull City): Muscle Injury; T. Iroegbunam (Hull City): Hamstring Injury; E. Matazo (Hull City): Knee Injury; H. Morita (Hull City): Muscle Injury",
+    "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
+    "fazit": "Ausgewählter Markt: Sieg Tottenham. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
+   }
+  }
+ ]
+}
