@@ -1,9 +1,9 @@
 {
- "stand": "2026-12-14",
- "scheine": 4,
+ "stand": "2026-12-15",
+ "scheine": 5,
  "scheine_treffer": 0,
- "tipps": 12,
- "tipps_treffer": 5,
+ "tipps": 15,
+ "tipps_treffer": 6,
  "verlauf": [
   {
    "datum": "2026-12-10",
@@ -19,6 +19,10 @@
   },
   {
    "datum": "2026-12-13",
+   "status": "verloren"
+  },
+  {
+   "datum": "2026-12-14",
    "status": "verloren"
   }
  ]

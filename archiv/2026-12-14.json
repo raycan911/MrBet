@@ -13,7 +13,7 @@
    "tipp": "Sieg Atalanta",
    "quote": 1.8,
    "kurz": "Atalanta: 3 Siege aus 5 Spielen; Genoa kassierte 9 Gegentore in 5 Spielen.",
-   "treffer": null,
+   "treffer": true,
    "fakten": {
     "form_heim": [
      "2026-12-10: Riga 1:6 Atalanta",
@@ -78,7 +78,8 @@
     "personal": "Die API meldet folgende Ausfälle: M. Carnesecchi (Atalanta): Knee Injury; I. Hien (Atalanta): Muscle Injury; G. Raspadori (Atalanta): Muscle Injury; L. Colombo (Genoa): Knee Injury - ACL",
     "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
     "fazit": "Ausgewählter Markt: Sieg Atalanta. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
-   }
+   },
+   "ergebnis": "3:0"
   },
   {
    "sport": "fussball",
@@ -92,7 +93,7 @@
    "tipp": "Sieg Juventus",
    "quote": 1.36,
    "kurz": "Juventus: 4 Siege aus 5 Spielen; Monza kassierte 7 Gegentore in 5 Spielen.",
-   "treffer": null,
+   "treffer": false,
    "fakten": {
     "form_heim": [
      "2026-12-10: Hapoel Beer Sheva 1:5 Juventus",
@@ -161,7 +162,8 @@
     "personal": "Die API meldet folgende Ausfälle: J. Cabal (Juventus): Thigh Injury; K. Grabara (Juventus): Knee Injury - ACL; R. Kolo Muani (Juventus): Red Card; M. Locatelli (Juventus): Knee Injury",
     "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
     "fazit": "Ausgewählter Markt: Sieg Juventus. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
-   }
+   },
+   "ergebnis": "1:2"
   },
   {
    "sport": "fussball",
@@ -175,7 +177,7 @@
    "tipp": "Sieg Tottenham",
    "quote": 1.85,
    "kurz": "Tottenham: 2 Siege aus 5 Spielen; Hull City kassierte 4 Gegentore in 5 Spielen.",
-   "treffer": null,
+   "treffer": false,
    "fakten": {
     "form_heim": [
      "2026-12-05: Bournemouth 0:2 Hull City",
@@ -244,7 +246,8 @@
     "personal": "Die API meldet folgende Ausfälle: J. Gelhardt (Hull City): Muscle Injury; T. Iroegbunam (Hull City): Hamstring Injury; E. Matazo (Hull City): Knee Injury; H. Morita (Hull City): Muscle Injury",
     "risiko": "Die Quote ist keine Garantie; Formdaten beschreiben nur vergangene Spiele.",
     "fazit": "Ausgewählter Markt: Sieg Tottenham. Die Zahlen beschreiben ausschließlich vergangene Spiele und sind keine Prognosegarantie."
-   }
+   },
+   "ergebnis": "2:0"
   }
  ]
 }

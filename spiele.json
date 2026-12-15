@@ -1,63 +1,6 @@
 {
- "datum": "2026-12-14",
- "stand": "2026-12-14T08:47+01:00",
+ "datum": "2026-12-15",
+ "stand": "2026-12-15T08:28+01:00",
  "quelle": "API-Football",
- "spiele": [
-  {
-   "fixture_id": 1550227,
-   "datum": "2026-12-14T18:30:00+01:00",
-   "anstoss": "18:30",
-   "liga": "Serie A",
-   "land": "Italy",
-   "heim": "Atalanta",
-   "gast": "Genoa",
-   "status": "NS",
-   "status_text": "Not Started",
-   "minute": null,
-   "tore_heim": null,
-   "tore_gast": null
-  },
-  {
-   "fixture_id": 1550231,
-   "datum": "2026-12-14T20:45:00+01:00",
-   "anstoss": "20:45",
-   "liga": "Serie A",
-   "land": "Italy",
-   "heim": "Juventus",
-   "gast": "Monza",
-   "status": "NS",
-   "status_text": "Not Started",
-   "minute": null,
-   "tore_heim": null,
-   "tore_gast": null
-  },
-  {
-   "fixture_id": 1557512,
-   "datum": "2026-12-14T21:00:00+01:00",
-   "anstoss": "21:00",
-   "liga": "Premier League",
-   "land": "England",
-   "heim": "Hull City",
-   "gast": "Tottenham",
-   "status": "NS",
-   "status_text": "Not Started",
-   "minute": null,
-   "tore_heim": null,
-   "tore_gast": null
-  },
-  {
-   "fixture_id": 1570487,
-   "datum": "2026-12-14T21:00:00+01:00",
-   "anstoss": "21:00",
-   "liga": "La Liga",
-   "land": "Spain",
-   "heim": "Espanyol",
-   "gast": "Celta Vigo",
-   "status": "NS",
-   "status_text": "Not Started",
-   "minute": null,
-   "tore_heim": null,
-   "tore_gast": null
-  }
- ]
+ "spiele": []
 }
