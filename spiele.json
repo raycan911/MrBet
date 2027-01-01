@@ -1,6 +1,21 @@
 {
- "datum": "2026-12-31",
- "stand": "2026-12-31T07:43+01:00",
+ "datum": "2027-01-01",
+ "stand": "2027-01-01T07:46+01:00",
  "quelle": "API-Football",
- "spiele": []
+ "spiele": [
+  {
+   "fixture_id": 1557552,
+   "datum": "2027-01-01T21:00:00+01:00",
+   "anstoss": "21:00",
+   "liga": "Premier League",
+   "land": "England",
+   "heim": "Leeds",
+   "gast": "Everton",
+   "status": "NS",
+   "status_text": "Not Started",
+   "minute": null,
+   "tore_heim": null,
+   "tore_gast": null
+  }
+ ]
 }
